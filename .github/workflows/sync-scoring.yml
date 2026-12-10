@@ -1,0 +1,24 @@
+name: Refresh ESPN scoring
+on:
+  workflow_dispatch:
+    inputs:
+      week:
+        description: Completed NFL week (optional override)
+        required: false
+  schedule:
+    - cron: '30 13 * * 2,3'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/sync_scoring.py
+        env:
+          COMPLETED_WEEK: ${{ inputs.week }}
+      - run: |
+          git config user.name 'FFDL scoring bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add scoring.json
+          git diff --cached --quiet || (git commit -m 'Refresh ESPN scoring' && git push)
