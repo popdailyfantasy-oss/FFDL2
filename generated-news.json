@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-24fd51cf3fb9d5ab07bc",
+      "category": "Injuries",
+      "title": "Amon-Ra St. Brown: status updated to questionable",
+      "summary": "Gibbs Me That Ass's Amon-Ra St. Brown is now listed as questionable.",
+      "body": [
+        "The recorded status for Amon-Ra St. Brown changed from out to questionable.",
+        "Gibbs Me That Ass should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T06:03:37Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-0f22c19f072f62135d97",
       "category": "Injuries",
       "title": "Amon-Ra St. Brown: status updated to out",
