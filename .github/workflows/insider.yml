@@ -1,0 +1,31 @@
+name: FFDL II Insider
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: ffdl-insider
+  cancel-in-progress: false
+jobs:
+  publish-news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Generate verified articles
+        run: python3 scripts/insider.py
+      - name: Save shared news archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add generated-news.json newsroom-state.json
+          if git diff --cached --quiet; then
+            echo "No news changes."
+          else
+            git commit -m "Update FFDL II Insider archive"
+            git push origin HEAD
+          fi
