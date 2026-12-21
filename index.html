@@ -63,7 +63,7 @@ iframe{display:block;max-width:100%;background:#151515}
 <link rel="stylesheet" href="newsroom.css?v=13.2">
 </head>
 <body>
-<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.4 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
+<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.4.1 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
@@ -120,7 +120,7 @@ function go(target){
 for(const nav of [$('nav'),$('contextnav')])nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 window.addEventListener('hashchange',()=>{page=pageFromHash();render()});
 function manager(){
- return '<div class="card manager-card"><div><h3>Manage your ESPN franchise</h3><p>Open the FFDL II Chrome extension to manage your verified franchise, lineups and waivers. Official transactions are completed on ESPN.</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions"><button id="launch" type="button">Open Franchise Manager</button><a href="https://fantasy.espn.com/football/league?leagueId=25556">Open ESPN directly</a></div></div>';
+ return '<div class="card manager-card"><div><h3>Manage your ESPN franchise</h3><p>Open the FFDL II Chrome extension to manage your verified franchise, lineups and waivers. Official transactions are completed on ESPN.</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions"><button id="launch" type="button">Open legacy manager (backup)</button><a href="https://fantasy.espn.com/football/league?leagueId=25556">Open ESPN directly</a></div></div>';
 }
 function pickList(filterTeam){
  const source=d?.draftPicks?.picks;
@@ -155,7 +155,7 @@ let availMode='available',positionFilter='',playerSort='points',playerPool=[],po
 const fmtStat=x=>typeof x==='number'&&Number.isFinite(x)?x.toFixed(2):'—';
 function option(value,label,chosen){return '<option value="'+esc(value)+'" '+(value===chosen?'selected':'')+'>'+esc(label)+'</option>'}
 function playersView(){
- return '<div class="card manager-card"><div><h3>Add players</h3><p>Browse the available player pool and submit claims on ESPN. Your ESPN franchise and league waiver rules determine whether a move is permitted.</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions"><a class="action-link" id="espn-add-link" href="'+addURL()+'" target="_blank" rel="noopener">Open ESPN Add Players</a><button type="button" id="launch" class="secondary-action">Open Franchise Manager</button></div></div>'
+ return '<div class="card manager-card"><div><h3>Add players</h3><p>Browse the available player pool and submit claims on ESPN. Your ESPN franchise and league waiver rules determine whether a move is permitted.</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions"><a class="action-link" id="espn-add-link" href="'+addURL()+'" target="_blank" rel="noopener">Open ESPN Add Players</a></div></div>'
  +'<div class="player-controls"><label for="availability">Player pool <select id="availability">'+[['available','Available players'],['rostered','Rostered players'],['all','All players']].map(([v,l])=>option(v,l,availMode)).join('')+'</select></label>'
  +'<label for="position-filter">Position <select id="position-filter">'+[['','All positions'],['QB','QB'],['RB','RB'],['WR','WR'],['TE','TE']].map(([v,l])=>option(v,l,positionFilter)).join('')+'</select></label>'
  +'<label for="player-sort">Sort by <select id="player-sort">'+[['points','2026 points'],['projection','This week projection'],['avg','Points per game'],['last','Last week points'],['owned','% rostered'],['name','Player name']].map(([v,l])=>option(v,l,playerSort)).join('')+'</select></label>'
@@ -285,7 +285,7 @@ function requestSession(force=false){
  window.postMessage({type:'FFDL134_SESSION_REQUEST',requestId},location.origin);
  sessionTimer=setTimeout(()=>{
   if(!pendingSession||pendingSession.requestId!==requestId)return;
-  pendingSession=null;espnSession=null;lastSessionAt=Date.now();sessionState='Extension connection unavailable. Install/enable V13.4 and open ESPN.';updateSessionUI();
+  pendingSession=null;espnSession=null;lastSessionAt=Date.now();sessionState='Extension connection unavailable. Install/enable the V13.4.1 extension and open ESPN.';updateSessionUI();
  },28000);
 }
 function acceptSession(m){
@@ -320,7 +320,7 @@ function sessionControls(){
  const active=espnSession;
  return '<div class="card manager-card"><div><h3>'+esc(active?'Manage '+active.teamName:'Connect your ESPN franchise')+'</h3><p class="muted">'+esc(active?'Detected from ESPN My Team navigation; ESPN remains the authority for roster moves.':sessionState)+'</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions">'
  +(active?'<a class="action-link" href="'+teamURL(active.teamId)+'" target="_blank" rel="noopener">Manage lineup / releases on ESPN</a><a class="action-link secondary-link" href="'+addURL()+'" target="_blank" rel="noopener">Add players / waivers on ESPN</a>':'<a class="action-link" href="https://fantasy.espn.com/football/league?leagueId=25556" target="_blank" rel="noopener">Open ESPN league</a>')
- +'<button id="recheck-session" type="button" class="secondary-action">'+(pendingSession?'Checking…':'Recheck ESPN')+'</button><button id="launch" type="button" class="secondary-action">Open Franchise Manager</button></div></div>';
+ +'<button id="recheck-session" type="button" class="secondary-action">'+(pendingSession?'Checking…':'Recheck ESPN')+'</button><button id="launch" type="button" class="secondary-action">Open legacy manager (backup)</button></div></div>';
 }
 function contractFor(playerId,teamId){
  const matches=(d?.players||[]).filter(x=>Number(x[0])===playerId&&Number(x[1])===teamId&&x[9]==='ACTIVE');
@@ -408,7 +408,7 @@ function render(){
    h+='<p id="matchStatus" role="status">Loading ESPN '+(page==='Playoff Center'?'postseason':'matchup')+' data…</p><div id="matches"></div>';break;
  }
  $('main').innerHTML=h;
- if($('launch'))$('launch').onclick=()=>{window.postMessage({type:'FFDL124_OPEN_MANAGER'},location.origin);$('bridgeStatus').textContent='Request sent. If no tab opens, click the installed extension icon.'};
+ if($('launch'))$('launch').onclick=()=>{window.postMessage({type:'FFDL124_OPEN_MANAGER'},location.origin);$('bridgeStatus').textContent='Legacy backup requested. The main FFDL II interface is this website. If no tab opens, check whether the extension is enabled.'};
  if($('matches'))loadMatches();
  if($('team'))$('team').onchange=e=>{team=e.target.value;manualFranchise=!espnSession||Number(team)!==espnSession.teamId;render()};
  if($('recheck-session')){$('recheck-session').disabled=!!pendingSession;$('recheck-session').onclick=()=>requestSession(true)}
