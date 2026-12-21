@@ -2,7 +2,7 @@
   "schema": 1,
   "season": 2026,
   "sheet": {
-    "updated": "2026-12-21T16:21:05Z",
+    "updated": "2026-12-21T17:21:06Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -1046,7 +1046,7 @@
         "name": "MarShawn Lloyd",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4597500": {
         "name": "Adonai Mitchell",
@@ -1100,7 +1100,7 @@
         "name": "Skyler Bell",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4685522": {
         "name": "Ty Simpson",
@@ -2652,7 +2652,7 @@
         "name": "MarShawn Lloyd",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4597500": {
         "name": "Adonai Mitchell",
@@ -2706,7 +2706,7 @@
         "name": "Skyler Bell",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4685522": {
         "name": "Ty Simpson",

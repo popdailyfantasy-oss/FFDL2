@@ -2,6 +2,38 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-9e2d17f3b4bc16d686ec",
+      "category": "Injuries",
+      "title": "MarShawn Lloyd: status updated to active",
+      "summary": "RIP Dart's MarShawn Lloyd is now listed as active.",
+      "body": [
+        "The recorded status for MarShawn Lloyd changed from out to active.",
+        "RIP Dart should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T17:22:01Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-337c885f0a6b10e47c32",
+      "category": "Injuries",
+      "title": "Skyler Bell: status updated to active",
+      "summary": "No Regarretts's Skyler Bell is now listed as active.",
+      "body": [
+        "The recorded status for Skyler Bell changed from out to active.",
+        "No Regarretts should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T17:22:01Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-24fd51cf3fb9d5ab07bc",
       "category": "Injuries",
       "title": "Amon-Ra St. Brown: status updated to questionable",
