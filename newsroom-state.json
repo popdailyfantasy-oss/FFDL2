@@ -2,7 +2,7 @@
   "schema": 1,
   "season": 2026,
   "sheet": {
-    "updated": "2026-12-21T17:21:06Z",
+    "updated": "2026-12-21T18:06:09Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -740,7 +740,7 @@
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4372016": {
         "name": "Jaylen Waddle",
@@ -1106,7 +1106,7 @@
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4429013": {
         "name": "Tank Bigsby",
@@ -1190,7 +1190,7 @@
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4431611": {
         "name": "Caleb Williams",
@@ -1358,7 +1358,7 @@
         "name": "Jaylen Wright",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE"
+        "status": "QUESTIONABLE"
       },
       "4870847": {
         "name": "Ja'Kobi Lane",
@@ -1376,7 +1376,7 @@
         "name": "Drew Allar",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4426502": {
         "name": "Drake London",
@@ -2346,7 +2346,7 @@
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4372016": {
         "name": "Jaylen Waddle",
@@ -2712,7 +2712,7 @@
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4429013": {
         "name": "Tank Bigsby",
@@ -2796,7 +2796,7 @@
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4431611": {
         "name": "Caleb Williams",
@@ -2964,7 +2964,7 @@
         "name": "Jaylen Wright",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE"
+        "status": "QUESTIONABLE"
       },
       "4870847": {
         "name": "Ja'Kobi Lane",
@@ -2982,7 +2982,7 @@
         "name": "Drew Allar",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "OUT"
+        "status": "ACTIVE"
       },
       "4426502": {
         "name": "Drake London",

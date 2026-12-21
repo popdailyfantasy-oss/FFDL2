@@ -2,6 +2,86 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-f45875c16524b2ea5fb9",
+      "category": "Injuries",
+      "title": "Kaden Wetjen: status updated to active",
+      "summary": "No Regarretts's Kaden Wetjen is now listed as active.",
+      "body": [
+        "The recorded status for Kaden Wetjen changed from out to active.",
+        "No Regarretts should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T18:15:46Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-a2a290ff9da8fe68200e",
+      "category": "Injuries",
+      "title": "Drew Allar: status updated to active",
+      "summary": "Doso  Squad's Drew Allar is now listed as active.",
+      "body": [
+        "The recorded status for Drew Allar changed from out to active.",
+        "Doso  Squad should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T18:15:46Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-5726c64cd94a63ba306f",
+      "category": "Injuries",
+      "title": "Ty Simpson: status updated to active",
+      "summary": "No Regarretts's Ty Simpson is now listed as active.",
+      "body": [
+        "The recorded status for Ty Simpson changed from out to active.",
+        "No Regarretts should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T18:15:46Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-1f825afd502a4c38f5d8",
+      "category": "Injuries",
+      "title": "Eli Heidenreich: status updated to active",
+      "summary": "Team Sullivan's Eli Heidenreich is now listed as active.",
+      "body": [
+        "The recorded status for Eli Heidenreich changed from out to active.",
+        "Team Sullivan should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T18:15:46Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-12fcf122fb5589f746a7",
+      "category": "Injuries",
+      "title": "Jaylen Wright: status updated to questionable",
+      "summary": "Doso  Squad's Jaylen Wright is now listed as questionable.",
+      "body": [
+        "The recorded status for Jaylen Wright changed from active to questionable.",
+        "Doso  Squad should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-21T18:15:46Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-9e2d17f3b4bc16d686ec",
       "category": "Injuries",
       "title": "MarShawn Lloyd: status updated to active",
