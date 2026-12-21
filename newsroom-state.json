@@ -1,0 +1,3049 @@
+{
+  "schema": 1,
+  "season": 2026,
+  "sheet": {
+    "updated": "2026-12-21T02:51:08Z",
+    "roster": {
+      "4426348": {
+        "name": "Jayden Daniels",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685702": {
+        "name": "Quinshon Judkins",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "OUT"
+      },
+      "4870808": {
+        "name": "Jeremiyah Love",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "INJURY_RESERVE"
+      },
+      "4262921": {
+        "name": "Justin Jefferson",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4880281": {
+        "name": "Jordyn Tyson",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4431459": {
+        "name": "Tyler Warren",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4702555": {
+        "name": "Jonah Coleman",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685413": {
+        "name": "Cade Klubnik",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4608686": {
+        "name": "Kyle Monangai",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685247": {
+        "name": "Braelon Allen",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4035687": {
+        "name": "Michael Pittman Jr.",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4426385": {
+        "name": "Zach Charbonnet",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "QUESTIONABLE"
+      },
+      "4701936": {
+        "name": "Matthew Golden",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "14880": {
+        "name": "Kirk Cousins",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4427095": {
+        "name": "DeMario Douglas",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "QUESTIONABLE"
+      },
+      "4879194": {
+        "name": "Josh Cameron",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4869961": {
+        "name": "Chris Bell",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685246": {
+        "name": "Kaytron Allen",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4371733": {
+        "name": "Kenny Gainwell",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "INJURY_RESERVE"
+      },
+      "3052587": {
+        "name": "Baker Mayfield",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "3128429": {
+        "name": "Courtland Sutton",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4430834": {
+        "name": "Jalen McMillan",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685382": {
+        "name": "Omarion Hampton",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4432710": {
+        "name": "TreVeyon Henderson",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "4431299": {
+        "name": "Rome Odunze",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4612826": {
+        "name": "Ladd McConkey",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4432665": {
+        "name": "Brock Bowers",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4035538": {
+        "name": "David Montgomery",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "4682648": {
+        "name": "Malachi Fields",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4832955": {
+        "name": "Emmett Johnson",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4837248": {
+        "name": "Fernando Mendoza",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "5220680": {
+        "name": "Ted Hurst III",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4366031": {
+        "name": "Tank Dell",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4586312": {
+        "name": "Jaylin Noel",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "16800": {
+        "name": "Davante Adams",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "4242355": {
+        "name": "Jake Ferguson",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "OUT"
+      },
+      "4241985": {
+        "name": "J.K. Dobbins",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4567750": {
+        "name": "Emeka Egbuka",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "3912547": {
+        "name": "Sam Darnold",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4688380": {
+        "name": "Cam Ward",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4596448": {
+        "name": "Bucky Irving",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "OUT"
+      },
+      "4047646": {
+        "name": "A.J. Brown",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "INJURY_RESERVE"
+      },
+      "4373678": {
+        "name": "Khalil Shakir",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4819231": {
+        "name": "Kaleb Johnson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4870653": {
+        "name": "KC Concepcion",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4685278": {
+        "name": "Luther Burden III",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4362249": {
+        "name": "Jayden Reed",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "INJURY_RESERVE"
+      },
+      "4430807": {
+        "name": "Bijan Robinson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "QUESTIONABLE"
+      },
+      "4361411": {
+        "name": "Pat Freiermuth",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "2577417": {
+        "name": "Dak Prescott",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4360438": {
+        "name": "Brandon Aiyuk",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4686422": {
+        "name": "Xavier Hutchinson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4428331": {
+        "name": "Rashee Rice",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4361370": {
+        "name": "Chris Olave",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4430539": {
+        "name": "Brenton Strange",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "3126486": {
+        "name": "Deebo Samuel Sr.",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "QUESTIONABLE"
+      },
+      "4887558": {
+        "name": "Emanuel Wilson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4430871": {
+        "name": "Sean Tucker",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4429025": {
+        "name": "Quentin Johnston",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4036378": {
+        "name": "Jordan Love",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4569987": {
+        "name": "Jaylen Warren",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4038815": {
+        "name": "Rico Dowdle",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4362628": {
+        "name": "Ja'Marr Chase",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4430878": {
+        "name": "Jaxon Smith-Njigba",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4877706": {
+        "name": "Jayden Higgins",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "INJURY_RESERVE"
+      },
+      "4361050": {
+        "name": "Isaiah Likely",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4361579": {
+        "name": "Javonte Williams",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4239993": {
+        "name": "Tee Higgins",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4595342": {
+        "name": "Oronde Gadsden",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "12483": {
+        "name": "Matthew Stafford",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4361529": {
+        "name": "Isiah Pacheco",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "OUT"
+      },
+      "4723820": {
+        "name": "Omar Cooper Jr.",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4569559": {
+        "name": "Devaughn Vele",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "3046439": {
+        "name": "Hunter Henry",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4711533": {
+        "name": "Ollie Gordon II",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "OUT"
+      },
+      "5083754": {
+        "name": "Ryan Flournoy",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4710855": {
+        "name": "Konata Mumpfield",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4431452": {
+        "name": "Drake Maye",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "OUT"
+      },
+      "4379399": {
+        "name": "James Cook III",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "3043078": {
+        "name": "Derrick Henry",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4426515": {
+        "name": "Puka Nacua",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "INJURY_RESERVE"
+      },
+      "4258173": {
+        "name": "Nico Collins",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4361307": {
+        "name": "Trey McBride",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4882093": {
+        "name": "Bhayshul Tuten",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4428209": {
+        "name": "Ricky Pearsall",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "INJURY_RESERVE"
+      },
+      "4831959": {
+        "name": "Eli Raridon",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4869748": {
+        "name": "Zavion Thomas",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4912218": {
+        "name": "Cyrus Allen",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4259545": {
+        "name": "D'Andre Swift",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4432620": {
+        "name": "Parker Washington",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4426354": {
+        "name": "George Pickens",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4038941": {
+        "name": "Justin Herbert",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4360635": {
+        "name": "Chig Okonkwo",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4600981": {
+        "name": "Pat Bryant",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "3139477": {
+        "name": "Patrick Mahomes",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4428718": {
+        "name": "Tre Tucker",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4568024": {
+        "name": "Josh Williams",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "3054850": {
+        "name": "Alvin Kamara",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4040715": {
+        "name": "Jalen Hurts",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4241416": {
+        "name": "Chuba Hubbard",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4685472": {
+        "name": "Tetairoa McMillan",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4432708": {
+        "name": "Marvin Harrison Jr.",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4047650": {
+        "name": "DK Metcalf",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4430027": {
+        "name": "Sam LaPorta",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "5081432": {
+        "name": "Antonio Williams",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4683151": {
+        "name": "Deion Burks",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4430737": {
+        "name": "Kyren Williams",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4570037": {
+        "name": "Terrance Ferguson",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4360078": {
+        "name": "Alec Pierce",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4360689": {
+        "name": "Tyler Shough",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "OUT"
+      },
+      "4362619": {
+        "name": "Chris Rodriguez Jr.",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4361432": {
+        "name": "Romeo Doubs",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4038441": {
+        "name": "Justice Hill",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4429096": {
+        "name": "Blake Corum",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4429086": {
+        "name": "Michael Mayer",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4569603": {
+        "name": "Malik Washington",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4685720": {
+        "name": "Bryce Young",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "5081397": {
+        "name": "Dylan Sampson",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4432762": {
+        "name": "Shedeur Sanders",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4699354": {
+        "name": "Harrison Wallace III",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "3918298": {
+        "name": "Josh Allen",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4697815": {
+        "name": "Rachaad White",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "5081508": {
+        "name": "Eli Heidenreich",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "OUT"
+      },
+      "4372016": {
+        "name": "Jaylen Waddle",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "5091739": {
+        "name": "Chris Brazzell II",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "INJURY_RESERVE"
+      },
+      "3116365": {
+        "name": "Mark Andrews",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "3042519": {
+        "name": "Aaron Jones Sr.",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4702559": {
+        "name": "Oscar Delp",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4696044": {
+        "name": "Kaelon Black",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4427366": {
+        "name": "Breece Hall",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "3121422": {
+        "name": "Terry McLaurin",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "INJURY_RESERVE"
+      },
+      "4426388": {
+        "name": "Jameson Williams",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4385690": {
+        "name": "Dalton Kincaid",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4036133": {
+        "name": "T.J. Hockenson",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4426338": {
+        "name": "Bo Nix",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4695883": {
+        "name": "Jalen Coker",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4596334": {
+        "name": "Keaton Mitchell",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4429501": {
+        "name": "Ray Davis",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "3915511": {
+        "name": "Joe Burrow",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4429059": {
+        "name": "Woody Marks",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4047365": {
+        "name": "Josh Jacobs",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "QUESTIONABLE"
+      },
+      "4870795": {
+        "name": "Makai Lemon",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4686468": {
+        "name": "Seth McGowan",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4433970": {
+        "name": "J.J. McCarthy",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4685441": {
+        "name": "Kendrick Law",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "INJURY_RESERVE"
+      },
+      "4362238": {
+        "name": "Chase Brown",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "QUESTIONABLE"
+      },
+      "3929630": {
+        "name": "Saquon Barkley",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "QUESTIONABLE"
+      },
+      "4569587": {
+        "name": "Wan'Dale Robinson",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "INJURY_RESERVE"
+      },
+      "3040151": {
+        "name": "George Kittle",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "2976212": {
+        "name": "Stefon Diggs",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4686658": {
+        "name": "Mike Washington Jr.",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4683062": {
+        "name": "Xavier Worthy",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "3116164": {
+        "name": "Mike Gesicki",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "2973405": {
+        "name": "Kalif Raymond",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "2991662": {
+        "name": "Mack Hollins",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4696981": {
+        "name": "Cam Skattebo",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "3046779": {
+        "name": "Jared Goff",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "3117251": {
+        "name": "Christian McCaffrey",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4239996": {
+        "name": "Travis Etienne Jr.",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4685415": {
+        "name": "Travis Hunter",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4595348": {
+        "name": "Malik Nabers",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4431574": {
+        "name": "Eli Stowers",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4689114": {
+        "name": "Jaxson Dart",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "4429615": {
+        "name": "Zay Flowers",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4360248": {
+        "name": "Kyle Pitts Sr.",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4360761": {
+        "name": "Michael Wilson",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "4575131": {
+        "name": "Jacory Croskey-Merritt",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4373626": {
+        "name": "Tyler Allgeier",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4635008": {
+        "name": "Keon Coleman",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4685512": {
+        "name": "Jadarian Price",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "3117256": {
+        "name": "Dalton Schultz",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4428850": {
+        "name": "Dontayvion Wicks",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "4686612": {
+        "name": "Tre' Harris",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "OUT"
+      },
+      "4429023": {
+        "name": "MarShawn Lloyd",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "OUT"
+      },
+      "4597500": {
+        "name": "Adonai Mitchell",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4429084": {
+        "name": "Anthony Richardson Sr.",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4429160": {
+        "name": "De'Von Achane",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "INJURY_RESERVE"
+      },
+      "4242335": {
+        "name": "Jonathan Taylor",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4569618": {
+        "name": "Garrett Wilson",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "16737": {
+        "name": "Mike Evans",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "QUESTIONABLE"
+      },
+      "4723086": {
+        "name": "Colston Loveland",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4572680": {
+        "name": "Tucker Kraft",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "INJURY_RESERVE"
+      },
+      "4683153": {
+        "name": "Skyler Bell",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4685522": {
+        "name": "Ty Simpson",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4429013": {
+        "name": "Tank Bigsby",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4429205": {
+        "name": "Jordan Addison",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4360310": {
+        "name": "Trevor Lawrence",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4032473": {
+        "name": "Rashid Shaheed",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "15818": {
+        "name": "Keenan Allen",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4569173": {
+        "name": "Rhamondre Stevenson",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4688813": {
+        "name": "Josh Downs",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "15864": {
+        "name": "Geno Smith",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4241478": {
+        "name": "DeVonta Smith",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4833029": {
+        "name": "Max Klare",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4428557": {
+        "name": "Tyjae Spears",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "INJURY_RESERVE"
+      },
+      "3068267": {
+        "name": "Austin Ekeler",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4889929": {
+        "name": "Quinn Ewers",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "5081338": {
+        "name": "Kaden Wetjen",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4431611": {
+        "name": "Caleb Williams",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4567048": {
+        "name": "Kenneth Walker III",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4429795": {
+        "name": "Jahmyr Gibbs",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3915416": {
+        "name": "DJ Moore",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4374302": {
+        "name": "Amon-Ra St. Brown",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4871023": {
+        "name": "Carnell Tate",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "QUESTIONABLE"
+      },
+      "5083076": {
+        "name": "Harold Fannin Jr.",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3916433": {
+        "name": "Jakobi Meyers",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4832800": {
+        "name": "Denzel Boston",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4685555": {
+        "name": "Nicholas Singleton",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4710714": {
+        "name": "De'Zhaun Stribling",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "INJURY_RESERVE"
+      },
+      "5088338": {
+        "name": "Elijah Sarratt",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4361741": {
+        "name": "Brock Purdy",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4248528": {
+        "name": "Christian Watson",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3916148": {
+        "name": "Tony Pollard",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4040761": {
+        "name": "Devin Singletary",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4912274": {
+        "name": "Sione Vaki",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "OUT"
+      },
+      "4243331": {
+        "name": "Cade Otton",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4601080": {
+        "name": "Raheim Sanders",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3916387": {
+        "name": "Lamar Jackson",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "INJURY_RESERVE"
+      },
+      "4890973": {
+        "name": "Ashton Jeanty",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4568490": {
+        "name": "RJ Harvey",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4432773": {
+        "name": "Brian Thomas Jr.",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4241389": {
+        "name": "CeeDee Lamb",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4685261": {
+        "name": "Germie Bernard",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "15847": {
+        "name": "Travis Kelce",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4430034": {
+        "name": "Xavier Legette",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "INJURY_RESERVE"
+      },
+      "4682745": {
+        "name": "Jaylen Wright",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4870847": {
+        "name": "Ja'Kobi Lane",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4869645": {
+        "name": "Caleb Douglas",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4714771": {
+        "name": "Drew Allar",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "OUT"
+      },
+      "4426502": {
+        "name": "Drake London",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "QUESTIONABLE"
+      },
+      "4678008": {
+        "name": "Jonathon Brooks",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4360569": {
+        "name": "Jordan Mason",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "3121023": {
+        "name": "Dallas Goedert",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "OUT"
+      },
+      "4432577": {
+        "name": "C.J. Stroud",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "3116389": {
+        "name": "Samaje Perine",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4430656": {
+        "name": "Myles Price",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4372780": {
+        "name": "Tommy Tremble",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4883647": {
+        "name": "Elic Ayomanor",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "2576925": {
+        "name": "Darren Waller",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "OUT"
+      }
+    },
+    "events": [
+      "0085e7028d9cd34a7db8",
+      "01ecc642344925583510",
+      "0360bab445d5a4ec77c2",
+      "059ad4cbe8d1031ccfe2",
+      "0644a4b92df29260d127",
+      "0823183c99cb37737530",
+      "0dc9206f02fd9d0d17e1",
+      "0e8468a2d417bdede241",
+      "0f85b23574366a48dc63",
+      "158d922fe93dbca6b6c0",
+      "1853ce429eea9c940ab8",
+      "1a48f19a31af5d89fa1a",
+      "1bfbf4f424c56e88c722",
+      "1d2fd0cbcaa9ca9b074c",
+      "2112388113f570c8059e",
+      "237956a5200d43fb209a",
+      "266135aa57fc1993d7ce",
+      "26b15db2f010288a30a7",
+      "2772270743cd5f73ec57",
+      "29942e645c4a18360129",
+      "2c350540c2b07e1252db",
+      "2e506f0f32a43686a0c3",
+      "2ec27c9a20e92788b8fe",
+      "2fd8dfb8fb9ef587b352",
+      "32bf670610a69a77593f",
+      "32edec8d589f513d717a",
+      "3851ec2ec16d624e8709",
+      "3af93516812444c7a5dd",
+      "3de942268ef75776815c",
+      "454ac38f71be116fc664",
+      "4642d7e1b9a32edda07a",
+      "47f44063abc2072c3cda",
+      "491357d657efc85c53da",
+      "502518e1a5bf4ed17408",
+      "53f14e8482813ffe521f",
+      "56b71125450e2fce99ad",
+      "5881b83904bc86bfbb01",
+      "59ec690434a6ddb73aac",
+      "5c7cc6979ead742c0f0b",
+      "6171d87c81f28e8b9980",
+      "62d1f5c92368b6be9a23",
+      "67563b1afcdb7c388081",
+      "68257179193ab7eee599",
+      "6a6d0113a5b6345fc7a7",
+      "6bb3070bbb63d6b6c7a0",
+      "6d57b026d7bc29cfd673",
+      "71f103f74387931e1645",
+      "75a7902ff06bd08d24ed",
+      "792d2e015f78a8bea3ae",
+      "7c3b50f7d528d69a0ad8",
+      "7c721c49383a75f4a753",
+      "7ca430575be5ba805955",
+      "7effd8df92698710a205",
+      "81bf4f473643e1621eab",
+      "8281e0bda9afd65c5893",
+      "84e81c1ab9c2ffb032ed",
+      "857331d062b1e4b042c6",
+      "85e753f13007e039b961",
+      "8692e8bd2bee4e3d03e0",
+      "884b825ee94b04508491",
+      "891da044793020fcacb9",
+      "8a2e532aa492bc1399f5",
+      "8c34e8b4334e584377b2",
+      "8e13bb6fd2a1ecc628df",
+      "8e9cc8acc1049f3389f7",
+      "9061832f8a37364e6187",
+      "94141712bd7ae5229457",
+      "9757ec750c3ab2366dff",
+      "991d858ac64a1b12ed5c",
+      "997a994914409c8e350a",
+      "9acf29ea1c40f5d1a4b8",
+      "9ed105e98347bfe26a37",
+      "a0c1a4d32f40d3c60618",
+      "a46fe3b58172e447a652",
+      "a51cd455bd74fdf0e591",
+      "a9b00b5e8bd38133436f",
+      "aea11c14a17baa5d7f8c",
+      "af8710f23f43263d7af0",
+      "b13c00229b8e47f4412a",
+      "b3da3f186cd45c28a79a",
+      "b6aa274632cae705d9d9",
+      "b8521db285579950ec54",
+      "c1afb8c67dacd09af0c1",
+      "c29991a1b11521e4b602",
+      "c2afa40f19237dad69a3",
+      "c2f36443c12124f2958b",
+      "ca0ed07c221e0a2b6363",
+      "cbd806a924c559068419",
+      "cc2663e85b0fcf666fcc",
+      "ccf97c0046097d70d1aa",
+      "cee5c5d0c571d06e5f22",
+      "cf2b1f0c57d808afd51d",
+      "d462518b92710987fb9a",
+      "d7178a35c065cc3642b2",
+      "d8aef02dbe4d7f6280f8",
+      "d9bd6a4f17282c056980",
+      "da64845938eb1496c7a4",
+      "dcd3a45ec58b6fb1fbb0",
+      "e3c211c6917c82ea3b9c",
+      "e49d48c6d3377840abc6",
+      "e5d9b90c865d8fd29737",
+      "e6c15d8364df0d77a239",
+      "e81ce48c10788efe3534",
+      "ea756076ca61cfb1080b",
+      "ec306f02ca446914e383",
+      "ec689048d14a2600a7fd",
+      "edbc464089354f9b436d",
+      "edbeee2553c49e5e4d23",
+      "f0d2781cbee908f18f0d",
+      "f65733f6b15364469d2f",
+      "f8281a9dc15a53377f55",
+      "fa5944cab3d302e1ac4d",
+      "fbe61aea1960d882bba5",
+      "fc46bec065db2317ad17"
+    ],
+    "draft": {
+      "2026-1": "Jeremiyah Love",
+      "2026-2": "Carnell Tate",
+      "2026-3": "Jordyn Tyson",
+      "2026-4": "Makai Lemon",
+      "2026-5": "Jadarian Price",
+      "2026-6": "Kenyon Sadiq",
+      "2026-7": "Omar Cooper Jr.",
+      "2026-8": "KC Concepcion",
+      "2026-9": "Emmett Johnson",
+      "2026-10": "Fernando Mendoza",
+      "2026-11": "Eli Stowers",
+      "2026-12": "Denzel Boston",
+      "2026-13": "Jonah Coleman",
+      "2026-14": "Nicholas Singleton",
+      "2026-15": "Chris Bell",
+      "2026-16": "Antonio Williams",
+      "2026-17": "Oscar Delp",
+      "2026-18": "Kaytron Allen",
+      "2026-19": "Mike Washington Jr.",
+      "2026-20": "Germie Bernard",
+      "2026-21": "Kaelon Black",
+      "2026-22": "Ja'kobi Lane",
+      "2026-23": "Ted Hurst",
+      "2026-24": "Zachariah Branch",
+      "2026-25": "Caleb Douglas",
+      "2026-26": "De'Zhaun Stribling",
+      "2026-27": "Malachi Fields",
+      "2026-28": "Seth Mcgowen",
+      "2026-29": "Chris Brazzell II",
+      "2026-30": "Jam Miller",
+      "2026-31": "Max Klare",
+      "2026-32": "Demond Claiborne",
+      "2026-33": "Elijah Sarratt",
+      "2026-34": "Carson Beck",
+      "2026-35": "Skyler Bell",
+      "2026-36": "Bryce Lance",
+      "2026-37": "Adam Randall",
+      "2026-38": "Justin Joly",
+      "2026-39": "Cade Klubnik",
+      "2026-40": "Kendrick Law",
+      "2026-41": "Eli Heidenreich",
+      "2026-42": "Eli Raridon",
+      "2026-43": "Ty Simpson",
+      "2026-44": "Zavion Thomas",
+      "2026-45": "Drew Allar",
+      "2026-46": "Deion Burks",
+      "2026-47": "Cyrus Allen",
+      "2026-48": "Brenen Thompson"
+    },
+    "draftReady": true
+  },
+  "injuries": {
+    "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+    "players": {
+      "4426348": {
+        "name": "Jayden Daniels",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685702": {
+        "name": "Quinshon Judkins",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "OUT"
+      },
+      "4870808": {
+        "name": "Jeremiyah Love",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "INJURY_RESERVE"
+      },
+      "4262921": {
+        "name": "Justin Jefferson",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4880281": {
+        "name": "Jordyn Tyson",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4431459": {
+        "name": "Tyler Warren",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4702555": {
+        "name": "Jonah Coleman",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685413": {
+        "name": "Cade Klubnik",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4608686": {
+        "name": "Kyle Monangai",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685247": {
+        "name": "Braelon Allen",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4035687": {
+        "name": "Michael Pittman Jr.",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4426385": {
+        "name": "Zach Charbonnet",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "QUESTIONABLE"
+      },
+      "4701936": {
+        "name": "Matthew Golden",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "14880": {
+        "name": "Kirk Cousins",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4427095": {
+        "name": "DeMario Douglas",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "QUESTIONABLE"
+      },
+      "4879194": {
+        "name": "Josh Cameron",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4869961": {
+        "name": "Chris Bell",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685246": {
+        "name": "Kaytron Allen",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4371733": {
+        "name": "Kenny Gainwell",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "INJURY_RESERVE"
+      },
+      "3052587": {
+        "name": "Baker Mayfield",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "3128429": {
+        "name": "Courtland Sutton",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4430834": {
+        "name": "Jalen McMillan",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE"
+      },
+      "4685382": {
+        "name": "Omarion Hampton",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4432710": {
+        "name": "TreVeyon Henderson",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "4431299": {
+        "name": "Rome Odunze",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4612826": {
+        "name": "Ladd McConkey",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4432665": {
+        "name": "Brock Bowers",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4035538": {
+        "name": "David Montgomery",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "4682648": {
+        "name": "Malachi Fields",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4832955": {
+        "name": "Emmett Johnson",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4837248": {
+        "name": "Fernando Mendoza",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "5220680": {
+        "name": "Ted Hurst III",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4366031": {
+        "name": "Tank Dell",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4586312": {
+        "name": "Jaylin Noel",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "16800": {
+        "name": "Davante Adams",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "INJURY_RESERVE"
+      },
+      "4242355": {
+        "name": "Jake Ferguson",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "OUT"
+      },
+      "4241985": {
+        "name": "J.K. Dobbins",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4567750": {
+        "name": "Emeka Egbuka",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "3912547": {
+        "name": "Sam Darnold",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE"
+      },
+      "4688380": {
+        "name": "Cam Ward",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4596448": {
+        "name": "Bucky Irving",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "OUT"
+      },
+      "4047646": {
+        "name": "A.J. Brown",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "INJURY_RESERVE"
+      },
+      "4373678": {
+        "name": "Khalil Shakir",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4819231": {
+        "name": "Kaleb Johnson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4870653": {
+        "name": "KC Concepcion",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4685278": {
+        "name": "Luther Burden III",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4362249": {
+        "name": "Jayden Reed",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "INJURY_RESERVE"
+      },
+      "4430807": {
+        "name": "Bijan Robinson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "QUESTIONABLE"
+      },
+      "4361411": {
+        "name": "Pat Freiermuth",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "2577417": {
+        "name": "Dak Prescott",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4360438": {
+        "name": "Brandon Aiyuk",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4686422": {
+        "name": "Xavier Hutchinson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4428331": {
+        "name": "Rashee Rice",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4361370": {
+        "name": "Chris Olave",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4430539": {
+        "name": "Brenton Strange",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "3126486": {
+        "name": "Deebo Samuel Sr.",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "QUESTIONABLE"
+      },
+      "4887558": {
+        "name": "Emanuel Wilson",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4430871": {
+        "name": "Sean Tucker",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4429025": {
+        "name": "Quentin Johnston",
+        "team": "Squietly Bijan’s Olive",
+        "teamId": "3",
+        "status": "ACTIVE"
+      },
+      "4036378": {
+        "name": "Jordan Love",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4569987": {
+        "name": "Jaylen Warren",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4038815": {
+        "name": "Rico Dowdle",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4362628": {
+        "name": "Ja'Marr Chase",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4430878": {
+        "name": "Jaxon Smith-Njigba",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4877706": {
+        "name": "Jayden Higgins",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "INJURY_RESERVE"
+      },
+      "4361050": {
+        "name": "Isaiah Likely",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4361579": {
+        "name": "Javonte Williams",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4239993": {
+        "name": "Tee Higgins",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4595342": {
+        "name": "Oronde Gadsden",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "12483": {
+        "name": "Matthew Stafford",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4361529": {
+        "name": "Isiah Pacheco",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "OUT"
+      },
+      "4723820": {
+        "name": "Omar Cooper Jr.",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4569559": {
+        "name": "Devaughn Vele",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "3046439": {
+        "name": "Hunter Henry",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4711533": {
+        "name": "Ollie Gordon II",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "OUT"
+      },
+      "5083754": {
+        "name": "Ryan Flournoy",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4710855": {
+        "name": "Konata Mumpfield",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE"
+      },
+      "4431452": {
+        "name": "Drake Maye",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "OUT"
+      },
+      "4379399": {
+        "name": "James Cook III",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "3043078": {
+        "name": "Derrick Henry",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4426515": {
+        "name": "Puka Nacua",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "INJURY_RESERVE"
+      },
+      "4258173": {
+        "name": "Nico Collins",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4361307": {
+        "name": "Trey McBride",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4882093": {
+        "name": "Bhayshul Tuten",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4428209": {
+        "name": "Ricky Pearsall",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "INJURY_RESERVE"
+      },
+      "4831959": {
+        "name": "Eli Raridon",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4869748": {
+        "name": "Zavion Thomas",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4912218": {
+        "name": "Cyrus Allen",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4259545": {
+        "name": "D'Andre Swift",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4432620": {
+        "name": "Parker Washington",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4426354": {
+        "name": "George Pickens",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4038941": {
+        "name": "Justin Herbert",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4360635": {
+        "name": "Chig Okonkwo",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4600981": {
+        "name": "Pat Bryant",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "3139477": {
+        "name": "Patrick Mahomes",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4428718": {
+        "name": "Tre Tucker",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4568024": {
+        "name": "Josh Williams",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "3054850": {
+        "name": "Alvin Kamara",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE"
+      },
+      "4040715": {
+        "name": "Jalen Hurts",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4241416": {
+        "name": "Chuba Hubbard",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4685472": {
+        "name": "Tetairoa McMillan",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4432708": {
+        "name": "Marvin Harrison Jr.",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4047650": {
+        "name": "DK Metcalf",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4430027": {
+        "name": "Sam LaPorta",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "5081432": {
+        "name": "Antonio Williams",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4683151": {
+        "name": "Deion Burks",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4430737": {
+        "name": "Kyren Williams",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4570037": {
+        "name": "Terrance Ferguson",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4360078": {
+        "name": "Alec Pierce",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4360689": {
+        "name": "Tyler Shough",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "OUT"
+      },
+      "4362619": {
+        "name": "Chris Rodriguez Jr.",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4361432": {
+        "name": "Romeo Doubs",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4038441": {
+        "name": "Justice Hill",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4429096": {
+        "name": "Blake Corum",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4429086": {
+        "name": "Michael Mayer",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4569603": {
+        "name": "Malik Washington",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "INJURY_RESERVE"
+      },
+      "4685720": {
+        "name": "Bryce Young",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "5081397": {
+        "name": "Dylan Sampson",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4432762": {
+        "name": "Shedeur Sanders",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "4699354": {
+        "name": "Harrison Wallace III",
+        "team": "Team Lionetti",
+        "teamId": "6",
+        "status": "ACTIVE"
+      },
+      "3918298": {
+        "name": "Josh Allen",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4697815": {
+        "name": "Rachaad White",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "5081508": {
+        "name": "Eli Heidenreich",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "OUT"
+      },
+      "4372016": {
+        "name": "Jaylen Waddle",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "5091739": {
+        "name": "Chris Brazzell II",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "INJURY_RESERVE"
+      },
+      "3116365": {
+        "name": "Mark Andrews",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "3042519": {
+        "name": "Aaron Jones Sr.",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4702559": {
+        "name": "Oscar Delp",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4696044": {
+        "name": "Kaelon Black",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4427366": {
+        "name": "Breece Hall",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "3121422": {
+        "name": "Terry McLaurin",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "INJURY_RESERVE"
+      },
+      "4426388": {
+        "name": "Jameson Williams",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4385690": {
+        "name": "Dalton Kincaid",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4036133": {
+        "name": "T.J. Hockenson",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4426338": {
+        "name": "Bo Nix",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4695883": {
+        "name": "Jalen Coker",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4596334": {
+        "name": "Keaton Mitchell",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "4429501": {
+        "name": "Ray Davis",
+        "team": "Team Sullivan",
+        "teamId": "7",
+        "status": "ACTIVE"
+      },
+      "3915511": {
+        "name": "Joe Burrow",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4429059": {
+        "name": "Woody Marks",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4047365": {
+        "name": "Josh Jacobs",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "QUESTIONABLE"
+      },
+      "4870795": {
+        "name": "Makai Lemon",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4686468": {
+        "name": "Seth McGowan",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4433970": {
+        "name": "J.J. McCarthy",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4685441": {
+        "name": "Kendrick Law",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "INJURY_RESERVE"
+      },
+      "4362238": {
+        "name": "Chase Brown",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "QUESTIONABLE"
+      },
+      "3929630": {
+        "name": "Saquon Barkley",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "QUESTIONABLE"
+      },
+      "4569587": {
+        "name": "Wan'Dale Robinson",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "INJURY_RESERVE"
+      },
+      "3040151": {
+        "name": "George Kittle",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "2976212": {
+        "name": "Stefon Diggs",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4686658": {
+        "name": "Mike Washington Jr.",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4683062": {
+        "name": "Xavier Worthy",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "3116164": {
+        "name": "Mike Gesicki",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "2973405": {
+        "name": "Kalif Raymond",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "2991662": {
+        "name": "Mack Hollins",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "4696981": {
+        "name": "Cam Skattebo",
+        "team": "Team Gardella",
+        "teamId": "8",
+        "status": "ACTIVE"
+      },
+      "3046779": {
+        "name": "Jared Goff",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "3117251": {
+        "name": "Christian McCaffrey",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4239996": {
+        "name": "Travis Etienne Jr.",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4685415": {
+        "name": "Travis Hunter",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4595348": {
+        "name": "Malik Nabers",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4431574": {
+        "name": "Eli Stowers",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4689114": {
+        "name": "Jaxson Dart",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "4429615": {
+        "name": "Zay Flowers",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4360248": {
+        "name": "Kyle Pitts Sr.",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4360761": {
+        "name": "Michael Wilson",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "4575131": {
+        "name": "Jacory Croskey-Merritt",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4373626": {
+        "name": "Tyler Allgeier",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4635008": {
+        "name": "Keon Coleman",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4685512": {
+        "name": "Jadarian Price",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "3117256": {
+        "name": "Dalton Schultz",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4428850": {
+        "name": "Dontayvion Wicks",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "INJURY_RESERVE"
+      },
+      "4686612": {
+        "name": "Tre' Harris",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "OUT"
+      },
+      "4429023": {
+        "name": "MarShawn Lloyd",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "OUT"
+      },
+      "4597500": {
+        "name": "Adonai Mitchell",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4429084": {
+        "name": "Anthony Richardson Sr.",
+        "team": "RIP Dart",
+        "teamId": "9",
+        "status": "ACTIVE"
+      },
+      "4429160": {
+        "name": "De'Von Achane",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "INJURY_RESERVE"
+      },
+      "4242335": {
+        "name": "Jonathan Taylor",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4569618": {
+        "name": "Garrett Wilson",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "16737": {
+        "name": "Mike Evans",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "QUESTIONABLE"
+      },
+      "4723086": {
+        "name": "Colston Loveland",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4572680": {
+        "name": "Tucker Kraft",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "INJURY_RESERVE"
+      },
+      "4683153": {
+        "name": "Skyler Bell",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4685522": {
+        "name": "Ty Simpson",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4429013": {
+        "name": "Tank Bigsby",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4429205": {
+        "name": "Jordan Addison",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4360310": {
+        "name": "Trevor Lawrence",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4032473": {
+        "name": "Rashid Shaheed",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "15818": {
+        "name": "Keenan Allen",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4569173": {
+        "name": "Rhamondre Stevenson",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4688813": {
+        "name": "Josh Downs",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "15864": {
+        "name": "Geno Smith",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4241478": {
+        "name": "DeVonta Smith",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4833029": {
+        "name": "Max Klare",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4428557": {
+        "name": "Tyjae Spears",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "INJURY_RESERVE"
+      },
+      "3068267": {
+        "name": "Austin Ekeler",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "4889929": {
+        "name": "Quinn Ewers",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "ACTIVE"
+      },
+      "5081338": {
+        "name": "Kaden Wetjen",
+        "team": "No Regarretts",
+        "teamId": "10",
+        "status": "OUT"
+      },
+      "4431611": {
+        "name": "Caleb Williams",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4567048": {
+        "name": "Kenneth Walker III",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4429795": {
+        "name": "Jahmyr Gibbs",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3915416": {
+        "name": "DJ Moore",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4374302": {
+        "name": "Amon-Ra St. Brown",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4871023": {
+        "name": "Carnell Tate",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "QUESTIONABLE"
+      },
+      "5083076": {
+        "name": "Harold Fannin Jr.",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3916433": {
+        "name": "Jakobi Meyers",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4832800": {
+        "name": "Denzel Boston",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4685555": {
+        "name": "Nicholas Singleton",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4710714": {
+        "name": "De'Zhaun Stribling",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "INJURY_RESERVE"
+      },
+      "5088338": {
+        "name": "Elijah Sarratt",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4361741": {
+        "name": "Brock Purdy",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4248528": {
+        "name": "Christian Watson",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3916148": {
+        "name": "Tony Pollard",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4040761": {
+        "name": "Devin Singletary",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4912274": {
+        "name": "Sione Vaki",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "OUT"
+      },
+      "4243331": {
+        "name": "Cade Otton",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "4601080": {
+        "name": "Raheim Sanders",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE"
+      },
+      "3916387": {
+        "name": "Lamar Jackson",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "INJURY_RESERVE"
+      },
+      "4890973": {
+        "name": "Ashton Jeanty",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4568490": {
+        "name": "RJ Harvey",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4432773": {
+        "name": "Brian Thomas Jr.",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4241389": {
+        "name": "CeeDee Lamb",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4685261": {
+        "name": "Germie Bernard",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "15847": {
+        "name": "Travis Kelce",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4430034": {
+        "name": "Xavier Legette",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "INJURY_RESERVE"
+      },
+      "4682745": {
+        "name": "Jaylen Wright",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4870847": {
+        "name": "Ja'Kobi Lane",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4869645": {
+        "name": "Caleb Douglas",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4714771": {
+        "name": "Drew Allar",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "OUT"
+      },
+      "4426502": {
+        "name": "Drake London",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "QUESTIONABLE"
+      },
+      "4678008": {
+        "name": "Jonathon Brooks",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4360569": {
+        "name": "Jordan Mason",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "3121023": {
+        "name": "Dallas Goedert",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "OUT"
+      },
+      "4432577": {
+        "name": "C.J. Stroud",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "3116389": {
+        "name": "Samaje Perine",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4430656": {
+        "name": "Myles Price",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4372780": {
+        "name": "Tommy Tremble",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "4883647": {
+        "name": "Elic Ayomanor",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "ACTIVE"
+      },
+      "2576925": {
+        "name": "Darren Waller",
+        "team": "Doso  Squad",
+        "teamId": "12",
+        "status": "OUT"
+      }
+    }
+  }
+}
