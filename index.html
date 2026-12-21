@@ -1,5 +1,237 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="ffdl-league" content="25556"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FFDL II | League Headquarters</title><style>
-*{box-sizing:border-box}body{margin:0;background:#111;color:#eee;font:15px system-ui,sans-serif}header{padding:32px max(5%,calc((100% - 1200px)/2));background:linear-gradient(120deg,#242019,#101010);border-bottom:1px solid #9e8248}h1{font: bold 42px Georgia;margin:0;color:#d6b76e}small,.muted{color:#b8b8b8}nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 5%;border-bottom:1px solid #333}button,select,input{background:#222;color:#eee;border:1px solid #555;border-radius:6px;padding:10px;font:inherit}button{cursor:pointer}button.active{background:#d6b76e;color:#111;border-color:#d6b76e}main{max-width:1200px;margin:auto;padding:24px}h2{font: bold 28px Georgia;color:#d6b76e}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.card{background:#1c1c1c;border:1px solid #39342a;border-radius:8px;padding:18px}.big{font-size:30px;color:#d6b76e;font-weight:bold}.scroll{overflow:auto;border:1px solid #333;border-radius:8px;margin:16px 0}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{text-align:left;padding:12px;border-bottom:1px solid #333}th{color:#d6b76e;background:#242424}tr:hover td{background:#222}footer{padding:20px 5%;color:#aaa;border-top:1px solid #333}a{color:#d6b76e}.tag{color:#ffad52}.trade{color:#67dce8}.warn{color:#ffad52}label{display:inline-block;margin:6px} @media(max-width:600px){header{padding:22px 16px}main{padding:16px}nav{padding:12px;gap:6px}nav button{font-size:13px;padding:8px}h1{font-size:34px}} </style><link rel="stylesheet" href="newsroom.css?v=13.2"><header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.2 Beta</p><small id="status">Loading league data…</small></header><nav id="nav"></nav><main id="main"></main><footer>FFDL II · <a href="https://fantasy.espn.com/football/league?leagueId=25556">ESPN league</a> · Commissioner administration remains in the private Google Sheet.</footer><script src="newsroom.js?v=13.2"></script><script>
-const FEED_URL='https://script.google.com/macros/s/AKfycbwuB36srY4wWkWz2QXqQ_bY7TeYkmNV-prkdJ8Qds-djBRn9hVvkFO46h1IXpe3yM-S/exec'; // Paste deployed Apps Script /exec URL here.
-let d,page=location.hash==='#news'||location.hash.startsWith('#news/')?'League News':'League Central',team='',q='';const pages=['League Central','My Franchise','Matchup Center','Franchises','Salary Cap','Player Database','Trade Block','Trade Calculator','IR Tracker','Transactions','Playoff Center','Rules','Draft & Archives','League News'];const $=id=>document.getElementById(id);const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=x=>x===''||x==null?'—':'$'+Number(x).toFixed(2);const name=id=>d.teams.find(r=>r[0]==id)?.[1]||'—';const owner=id=>d.mapping.find(r=>r[0]==id)?.[1]||name(id);const table=(h,rows)=>'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';const active=()=>d.players.filter(r=>r[9]==='ACTIVE');const playerRows=rows=>rows.map(r=>[r[2],name(r[1]),r[3],r[4],money(r[5]),r[6],r[7],r[8],r[9]]);const ph=['Player','Franchise','Pos','Years','Salary','Injury','Tag','Trade block','Status'];function render(){ $('nav').innerHTML=pages.map(p=>`<button class="${p===page?'active':''}" data-page="${esc(p)}">${esc(p)}</button>`).join('');if(page==='League News'){if(!$('newsroom')){$('main').innerHTML='<div id="newsroom"></div>';if(window.FFDLNews)FFDLNews.mount($('newsroom'));else $('newsroom').textContent='Newsroom files unavailable. Please refresh or contact the commissioner.'}return}if(!d){$('main').innerHTML='<p role="status">League data is loading or unavailable. League News remains accessible.</p>';return}let h='<h2>'+esc(page)+'</h2>';const caps=d.cap;switch(page){case 'League Central':h+='<div class="cards">'+[['Franchises',d.teams.length],['Active contracts',active().length],['Salary cap','$350'],['IR relief',money(caps.reduce((a,r)=>a+Number(r[3]),0))]].map(r=>`<div class="card"><small>${r[0]}</small><div class="big">${r[1]}</div></div>`).join('')+'</div><h2>Standings</h2><small>Sorted by wins, then points for; not official playoff seeding.</small>'+table(['#','Franchise','W','L','T','PF','PA'],[...d.teams].sort((a,b)=>b[2]-a[2]||b[5]-a[5]).map((r,i)=>[i+1,r[1],r[2],r[3],r[4],Number(r[5]).toFixed(2),Number(r[6]).toFixed(2)]));break;case 'My Franchise':h+='<div class="card"><h2>Manage your lineup</h2><p>Install the FFDL2 V12.4 Chrome extension on desktop, sign into ESPN, then click its toolbar icon or the button below. Official transactions are completed on ESPN.</p><button id="launch">Open Franchise Manager</button><p id="bridgeStatus" role="status"></p><p><a href="https://fantasy.espn.com/football/league?leagueId=25556">Open ESPN directly</a></p></div>';break;case 'Matchup Center':h+='<p id="matchStatus">Loading ESPN matchup data…</p><div id="matches"></div>';break;case 'Franchises':if(!team)team=String(d.teams[0][0]);h+='<label>Franchise <select id="team">'+d.teams.map(r=>`<option value="${r[0]}" ${team==r[0]?'selected':''}>${esc(r[1])}</option>`).join('')+'</select></label>';h+=table(['Owner','Remaining cap'],[[owner(team),money(caps.find(r=>r[0]==team)?.[5])]])+table(ph,playerRows(d.players.filter(r=>r[1]==team||r[10]==team)));break;case 'Salary Cap':h+=table(['Franchise','Obligations','IR relief','Adjusted','Available','Unresolved','Status'],[...caps].sort((a,b)=>b[5]-a[5]).map(r=>[r[1],...r.slice(2,6).map(money),r[6],r[7]]));break;case 'Player Database':h+='<label>Search <input id="query" placeholder="Player, position or team" value="'+esc(q)+'"></label><div id="results"></div>';break;case 'Trade Calculator':h+='<p>Experimental valuations · <a href="trade.html" target="_blank">Open full screen</a></p><iframe title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>';break;case 'Trade Block':h+=table(ph,playerRows(active().filter(r=>r[8]==='YES')));break;case 'IR Tracker':h+=table(['Franchise','Player','Injury','Relief','Status'],d.ir.map(r=>[name(r[0]),r[2],r[3],money(r[4]),r[5]]));break;case 'Transactions':h+='<p>Recorded contract events; not a complete ESPN transaction archive.</p>'+table(['Date','Player','Action','From','To','Salary'],[...d.events].reverse().map(r=>[r[0],r[2],r[3],name(r[4]),name(r[5]),money(r[6])]));break;case 'Unused Free Agency':h+='<p>One-year contracts to review at season end. Final UFA/RFA eligibility is not yet classified.</p>'+table(ph,playerRows(active().filter(r=>Number(r[4])===1)));break;case 'Rules':h+=table(['Rule','Current setting'],[['Salary cap','$350'],['IR relief','Two highest salaries among OUT or IR eligible players'],['In-season releases','One-year, non-franchise-tagged only'],['Waiver salary','Greater of winning bid or positional veteran minimum'],['Free agents','Waivers only; no instant adds'],['Trades','Existing contract and tag preserved']]);break;case 'Draft & Archives':{const p=d.draftPicks;h+=p?.picks?'<p>Ownership from the league sheet; unresolved and conditional picks require review.</p>'+table(['Year','Round','Original franchise','Current owner','Status'],p.picks.slice().sort((a,b)=>a.year-b.year||a.round-b.round||a.originalId-b.originalId).map(x=>[x.year,x.round,name(x.originalId),name(x.ownerId),x.status])):'<p>Live draft ownership unavailable.</p>';h+='<h2>Rookie draft history</h2>'+(d.rookieHistory?.rows?table(['Year','Pick','Round','Franchise','Salary','Player','Years','Trade recipient'],d.rookieHistory.rows.slice().sort((a,b)=>b[0]-a[0]||a[1]-b[1])):'<p>Live draft history unavailable.</p>');break;}case 'Playoff Center':h+='<p id="matchStatus">Loading ESPN postseason data…</p><div id="matches"></div>';break;} $('main').innerHTML=h;if($('launch'))$('launch').onclick=()=>{window.postMessage({type:'FFDL124_OPEN_MANAGER'},location.origin);$('bridgeStatus').textContent='Request sent. If no tab opens, click the installed extension icon.'};if($('matches'))loadMatches();if($('team'))$('team').onchange=e=>{team=e.target.value;render()};if($('query')){const update=()=>{$('results').innerHTML=table(ph,playerRows(d.players.filter(r=>[r[2],r[3],name(r[1])].join(' ').toLowerCase().includes(q.toLowerCase()))))};$('query').oninput=e=>{q=e.target.value;update()};update();}}$('nav').onclick=e=>{if(e.target.dataset.page){page=e.target.dataset.page;if(page==='League News'){if(location.hash!=='#news')history.replaceState(null,'','#news')}else if(location.hash==='#news'||location.hash.startsWith('#news/'))history.replaceState(null,'',location.pathname+location.search);render();if(page==='League News'&&window.FFDLNews)FFDLNews.showHeadlines()}};window.addEventListener('hashchange',()=>{if(location.hash==='#news'||location.hash.startsWith('#news/')){page='League News';render()}else if(page==='League News'){page='League Central';render()}});async function load(){let live=false;try{if(FEED_URL){const r=await fetch(FEED_URL,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(25000)});const x=await r.json();if(x.schema!==1||x.teams?.length!==12||!x.players?.length||x.cap?.length!==12)throw Error('Invalid feed');d=x;live=true;}}catch(e){}if(!live&&d){$('status').textContent='Refresh failed · retaining previous data · source sync: '+(d.sourceUpdated||'unknown');return}if(!live){try{d=await(await fetch('data.json',{cache:'no-store'})).json()}catch(e){$('status').textContent='Unable to load league data';return}}$('status').textContent=(live?'Live feed':'Workbook snapshot (not live)')+' · ESPN sync: '+(d.sourceUpdated||'unknown');render()}async function loadMatches(){try{const r=await fetch('https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/25556?view=mMatchup&view=mMatchupScore&view=mTeam&view=mSettings&view=mLiveScoring',{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const x=await r.json();if(!Array.isArray(x.schedule))throw Error('Missing schedule');if(!$('matches'))return;const period=x.status?.currentMatchupPeriod;const regular=x.settings?.scheduleSettings?.matchupPeriodCount;const post=page==='Playoff Center';if(post&&!Number.isInteger(regular))throw Error('Playoff boundary unavailable');const rows=x.schedule.filter(m=>post?m.matchupPeriodId>regular:period==null||m.matchupPeriodId===period);$('matchStatus').textContent=post?'ESPN postseason · regular season ends period '+regular+' · '+(rows.length?'published matchups':'matchups not yet published'):'ESPN matchup period '+(period??'all returned')+' · matchup totals';$('matches').innerHTML=table(['Week','Away','Points','Home','Points'],rows.map(m=>[m.matchupPeriodId,name(m.away?.teamId),m.matchupPeriodId>period?'—':m.away?.totalPointsLive??m.away?.totalPoints??'—',name(m.home?.teamId),m.matchupPeriodId>period?'—':m.home?.totalPointsLive??m.home?.totalPoints??'—']));}catch(e){if($('matchStatus'))$('matchStatus').textContent='Live matchup feed unavailable in this browser. Use the ESPN league link for scores.'}}render();load();setInterval(()=>{if(!document.hidden)load()},300000);setInterval(()=>{if(!document.hidden&&$('matches'))loadMatches()},30000);
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="ffdl-league" content="25556">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FFDL II | League Headquarters</title>
+<style>
+:root{color-scheme:dark;--gold:#d6b76e;--text:#eee;--muted:#b8b8b8;--panel:#1c1c1c;--border:#39342a}
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:var(--text);font:15px system-ui,sans-serif;line-height:1.5}
+header{padding:26px max(5%,calc((100% - 1200px)/2));background:linear-gradient(120deg,#242019,#101010);border-bottom:1px solid #9e8248}
+header h1{font:bold 42px Georgia;margin:0;color:var(--gold);letter-spacing:.02em}
+header p{margin:8px 0 6px}
+small,.muted{color:var(--muted)}
+header small#status{display:block;overflow-wrap:anywhere}
+nav.primary{background:#181818;border-bottom:1px solid #3b3428;padding:12px max(4%,calc((100% - 1200px)/2));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+button,select,input{background:#222;color:var(--text);border:1px solid #555;border-radius:6px;padding:10px;font:inherit}
+button{cursor:pointer}
+button:hover{border-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button.active{background:var(--gold);color:#111;border-color:var(--gold);font-weight:700}
+nav.primary button{min-width:0;min-height:48px;padding:9px 8px;font-weight:600;line-height:1.22}
+#contextnav{max-width:1200px;margin:0 auto;padding:14px 24px 0;display:flex;gap:8px;flex-wrap:wrap}
+#contextnav[hidden]{display:none}
+#contextnav button{background:transparent;border-color:#444;padding:7px 12px;font-size:14px;border-radius:5px}
+#contextnav button.active{color:var(--gold);background:#2c2519;border-color:#a68a50}
+main{max-width:1200px;margin:auto;padding:20px 24px 36px;min-height:55vh}
+h2{font:bold 28px Georgia;color:var(--gold);margin:0 0 18px}
+h3{font:bold 21px Georgia;color:var(--gold);margin:22px 0 10px}
+.card h3{margin:0 0 8px}
+p{margin:8px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0 18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:18px;min-width:0}
+.big{font-size:28px;color:var(--gold);font-weight:bold;overflow-wrap:anywhere}
+.manager-card{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.manager-card>div:first-child{flex:1 1 320px}
+.manager-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.manager-actions button{background:var(--gold);color:#111;font-weight:bold;border-color:var(--gold)}
+#bridgeStatus:empty{display:none}
+.section-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:12px 0}
+.section-top h3{margin:0}
+label{display:inline-flex;align-items:center;gap:8px;max-width:100%;flex-wrap:wrap}
+select{max-width:100%}
+.scroll{overflow:auto;border:1px solid #333;border-radius:8px;margin:12px 0 24px;max-width:100%;overscroll-behavior-inline:contain}
+.scroll:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #333}
+th{color:var(--gold);background:#242424}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#222}
+footer{padding:20px 5%;color:#aaa;border-top:1px solid #333}
+a{color:var(--gold)}
+.tag,.warn{color:#ffad52}
+.trade{color:#67dce8}
+.empty{border:1px dashed #555;border-radius:8px;padding:18px;color:var(--muted)}
+iframe{display:block;max-width:100%;background:#151515}
+@media(max-width:850px){nav.primary{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 16px}#contextnav{padding:12px 16px 0}main{padding:18px 16px 28px}}
+@media(max-width:480px){header{padding:20px 16px}header h1{font-size:34px}nav.primary{gap:6px;padding:10px 12px}nav.primary button{font-size:13px;min-height:44px}#contextnav{gap:6px;padding:12px 12px 0}#contextnav button{font-size:12px;padding:7px 9px}main{padding:16px 12px 24px}h2{font-size:25px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card{padding:14px}.big{font-size:24px}td,th{padding:10px}.manager-actions{align-items:flex-start;flex-direction:column}}
+</style>
+<link rel="stylesheet" href="newsroom.css?v=13.2">
+</head>
+<body>
+<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.3 Beta</p><small id="status" role="status">Loading league data…</small></header>
+<nav id="nav" class="primary" aria-label="Main sections"></nav>
+<nav id="contextnav" aria-label="Section pages" hidden></nav>
+<main id="main"></main>
+<footer>FFDL II · <a href="https://fantasy.espn.com/football/league?leagueId=25556">ESPN league</a> · Commissioner administration remains in the private Google Sheet.</footer>
+<script src="newsroom.js?v=13.2"></script>
+<script>
+const FEED_URL='https://script.google.com/macros/s/AKfycbwuB36srY4wWkWz2QXqQ_bY7TeYkmNV-prkdJ8Qds-djBRn9hVvkFO46h1IXpe3yM-S/exec'; // Deployed Apps Script web feed; also used by the Insider workflow.
+const sections=[
+  {title:'FFDL II Insider',views:[['League News','Newsroom','news']]},
+  {title:'My Team',views:[['My Franchise','Franchise overview','franchise'],['Salary Cap','League salary cap','salary-cap']]},
+  {title:'League Central',views:[['League Central','Standings','standings'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Rules','Rules','rules']]},
+  {title:'Players',views:[['Player Database','Player database','players'],['IR Tracker','Injury tracker','injuries']]},
+  {title:'Trades',views:[['Trade Block','Trade block','trade-block'],['Trade Calculator','Trade calculator','trade-calculator'],['Transactions','Transactions','transactions']]},
+  {title:'Draft & Offseason',views:[['Draft & Archives','Draft picks & history','draft']]}
+];
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=x=>x===''||x==null||!Number.isFinite(Number(x))?'—':'$'+Number(x).toFixed(2);
+const name=id=>d?.teams?.find(r=>r[0]==id)?.[1]||'—';
+const owner=id=>d?.mapping?.find(r=>r[0]==id)?.[1]||name(id);
+const table=(h,rows)=>rows.length?'<div class="scroll" tabindex="0" role="region" aria-label="'+esc(h.join(', '))+'"><table><thead><tr>'+h.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">No records to display.</p>';
+const active=()=>d.players.filter(r=>r[9]==='ACTIVE');
+const playerRows=rows=>rows.map(r=>[r[2],name(r[1]),r[3],r[4],money(r[5]),r[6],r[7],r[8],r[9]]);
+const ph=['Player','Franchise','Pos','Years','Salary','Injury','Tag','Trade block','Status'];
+const card=(label,value)=>'<div class="card"><small>'+esc(label)+'</small><div class="big">'+esc(value)+'</div></div>';
+const cards=items=>'<div class="cards">'+items.map(r=>card(...r)).join('')+'</div>';
+const allViews=sections.flatMap(s=>s.views);
+function pageFromHash(){
+ const hash=location.hash.slice(1);
+ if(hash==='news'||hash.startsWith('news/'))return 'League News';
+ if(hash==='franchises'||hash==='my-franchise')return 'My Franchise';
+ if(hash==='league-news')return 'League News';
+ return allViews.find(v=>v[2]===hash)?.[0]||'League News';
+}
+let d,page=pageFromHash(),team='',q='',historyYear='',matchRequest=0,loading=false;
+function sectionFor(p){return sections.find(s=>s.views.some(v=>v[0]===p))||sections[0]}
+function setMarkup(el,html){if(el.innerHTML!==html)el.innerHTML=html}
+function renderNavigation(){
+ const group=sectionFor(page);
+ setMarkup($('nav'),sections.map(s=>'<button type="button" class="'+(s===group?'active':'')+'" data-page="'+esc(s.views[0][0])+'"'+(s===group?' aria-current="page"':'')+'>'+esc(s.title)+'</button>').join(''));
+ $('contextnav').hidden=group.views.length<=1;
+ setMarkup($('contextnav'),group.views.length<=1?'':group.views.map(v=>'<button type="button" class="'+(v[0]===page?'active':'')+'" data-page="'+esc(v[0])+'" aria-pressed="'+(v[0]===page)+'">'+esc(v[1])+'</button>').join(''));
+}
+function go(target){
+ const view=allViews.find(v=>v[0]===target);
+ if(!view)return;
+ const hash='#'+view[2];
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ page=target;render();
+ if(page==='League News'&&window.FFDLNews)FFDLNews.showHeadlines();
+}
+for(const nav of [$('nav'),$('contextnav')])nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+window.addEventListener('hashchange',()=>{page=pageFromHash();render()});
+function manager(){
+ return '<div class="card manager-card"><div><h3>Manage your ESPN franchise</h3><p>Open the FFDL II Chrome extension to manage your verified franchise, lineups and waivers. Official transactions are completed on ESPN.</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions"><button id="launch" type="button">Open Franchise Manager</button><a href="https://fantasy.espn.com/football/league?leagueId=25556">Open ESPN directly</a></div></div>';
+}
+function pickList(filterTeam){
+ const source=d?.draftPicks?.picks;
+ if(!Array.isArray(source))return '<p class="empty">Live draft ownership unavailable.</p>';
+ const picks=source.filter(x=>filterTeam==null||x.ownerId==filterTeam).slice().sort((a,b)=>Number(a.year)-Number(b.year)||Number(a.round)-Number(b.round)||Number(a.originalId)-Number(b.originalId));
+ return (filterTeam==null?'<p class="muted">Ownership from the league sheet; unresolved and conditional picks require review.</p>':'')+table(['Year','Round','Original franchise','Current owner','Status'],picks.map(x=>[x.year,x.round,name(x.originalId),name(x.ownerId),x.status]));
+}
+function franchise(){
+ if(!d)return '<p role="status">Roster and salary information is loading or unavailable. You can still open the Franchise Manager.</p>';
+ if(!d.teams.some(r=>r[0]==team))team=String(d.teams[0]?.[0]??'');
+ const cap=d.cap.find(r=>r[0]==team);
+ const roster=d.players.filter(r=>r[1]==team||r[10]==team);
+ return '<div class="section-top"><h3>Browse franchise roster</h3><label for="team">Franchise <select id="team">'+d.teams.map(r=>'<option value="'+esc(r[0])+'" '+(team==r[0]?'selected':'')+'>'+esc(r[1])+'</option>').join('')+'</select></label></div>'
+ +'<p class="muted">Viewing '+esc(name(team))+' · Owner: '+esc(owner(team))+'</p>'
+ +cards([['Salary obligations',money(cap?.[2])],['IR relief',money(cap?.[3])],['Adjusted salary',money(cap?.[4])],['Available cap',money(cap?.[5])]])
+ +'<h3>Roster & contracts</h3>'+table(ph,playerRows(roster))
+ +'<h3>Draft picks owned</h3>'+pickList(team);
+}
+function draftHistory(){
+ const rows=d.rookieHistory?.rows;
+ if(!Array.isArray(rows))return '<p class="empty">Live draft history unavailable.</p>';
+ const years=[...new Set(rows.map(r=>String(r[0])))].sort((a,b)=>Number(b)-Number(a));
+ if(historyYear&&!years.includes(historyYear))historyYear='';
+ return '<div class="section-top"><h3>Rookie draft history</h3><label for="history-year">Draft year <select id="history-year"><option value="">All years</option>'+years.map(y=>'<option value="'+esc(y)+'" '+(historyYear===y?'selected':'')+'>'+esc(y)+'</option>').join('')+'</select></label></div>'
+ +table(['Year','Pick','Round','Franchise','Salary','Player','Years','Trade recipient'],rows.filter(r=>!historyYear||String(r[0])===historyYear).slice().sort((a,b)=>Number(b[0])-Number(a[0])||Number(a[1])-Number(b[1])));
+}
+function render(){
+ renderNavigation();
+ if(page==='League News'){
+  if(!$('newsroom')){
+   $('main').innerHTML='<div id="newsroom"></div>';
+   if(window.FFDLNews)FFDLNews.mount($('newsroom'));else $('newsroom').textContent='Newsroom files unavailable. Please refresh or contact the commissioner.';
+  }
+  return;
+ }
+ let h='<h2>'+esc(page==='League Central'?'League Central':page==='Draft & Archives'?'Draft & Offseason':page==='My Franchise'?'My Team':page)+'</h2>';
+ if(page==='My Franchise'){h+=manager()+franchise()}
+ else if(page==='Trade Calculator'){h+='<p>Experimental valuations · <a href="trade.html" target="_blank" rel="noopener">Open full screen</a></p><iframe title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>'}
+ else if(!d){h+='<p role="status">League data is loading or unavailable. FFDL II Insider and the Franchise Manager remain accessible.</p>'}
+ else switch(page){
+  case 'League Central':
+   h+=cards([['Franchises',d.teams.length],['Active contracts',active().length],['Salary cap','$350'],['IR relief',money(d.cap.reduce((a,r)=>a+Number(r[3]||0),0))]])+
+    '<h3>Standings</h3><small>Sorted by wins, then points for; not official playoff seeding.</small>'+
+    table(['#','Franchise','W','L','T','PF','PA'],[...d.teams].sort((a,b)=>b[2]-a[2]||b[5]-a[5]).map((r,i)=>[i+1,r[1],r[2],r[3],r[4],Number(r[5]).toFixed(2),Number(r[6]).toFixed(2)]));
+   break;
+  case 'Salary Cap':
+   h+=table(['Franchise','Obligations','IR relief','Adjusted','Available','Unresolved','Status'],[...d.cap].sort((a,b)=>b[5]-a[5]).map(r=>[r[1],...r.slice(2,6).map(money),r[6],r[7]]));break;
+  case 'Player Database':
+   h+='<label for="query">Search <input id="query" placeholder="Player, position or team" value="'+esc(q)+'"></label><div id="results"></div>';break;
+  case 'Trade Block':
+   h+=table(ph,playerRows(active().filter(r=>r[8]==='YES')));break;
+  case 'IR Tracker':
+   h+=table(['Franchise','Player','Injury','Relief','Status'],(d.ir||[]).map(r=>[name(r[0]),r[2],r[3],money(r[4]),r[5]]));break;
+  case 'Transactions':
+   h+='<p>Recorded contract events; not a complete ESPN transaction archive.</p>'+table(['Date','Player','Action','From','To','Salary'],[...(d.events||[])].reverse().map(r=>[r[0],r[2],r[3],name(r[4]),name(r[5]),money(r[6])]));break;
+  case 'Rules':
+   h+=table(['Rule','Current setting'],[['Salary cap','$350'],['IR relief','Two highest salaries among OUT or IR eligible players'],['In-season releases','One-year, non-franchise-tagged only'],['Waiver salary','Greater of winning bid or positional veteran minimum'],['Free agents','Waivers only; no instant adds'],['Trades','Existing contract and tag preserved']]);break;
+  case 'Draft & Archives':
+   h+='<h3>Draft picks owned</h3>'+pickList(null)+draftHistory();break;
+  case 'Matchup Center':
+  case 'Playoff Center':
+   h+='<p id="matchStatus" role="status">Loading ESPN '+(page==='Playoff Center'?'postseason':'matchup')+' data…</p><div id="matches"></div>';break;
+ }
+ $('main').innerHTML=h;
+ if($('launch'))$('launch').onclick=()=>{window.postMessage({type:'FFDL124_OPEN_MANAGER'},location.origin);$('bridgeStatus').textContent='Request sent. If no tab opens, click the installed extension icon.'};
+ if($('matches'))loadMatches();
+ if($('team'))$('team').onchange=e=>{team=e.target.value;render()};
+ if($('history-year'))$('history-year').onchange=e=>{historyYear=e.target.value;render()};
+ if($('query')){
+  const update=()=>{$('results').innerHTML=table(ph,playerRows(d.players.filter(r=>[r[2],r[3],name(r[1])].join(' ').toLowerCase().includes(q.toLowerCase()))))};
+  $('query').oninput=e=>{q=e.target.value;update()};update();
+ }
+}
+function validData(x){return x?.schema===1&&x.teams?.length===12&&Array.isArray(x.players)&&x.players.length>0&&x.cap?.length===12}
+async function load(){
+ if(loading)return;loading=true;let live=false;
+ try{
+  if(FEED_URL){
+   const r=await fetch(FEED_URL,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(25000)});
+   if(!r.ok)throw Error('Feed HTTP error');
+   const x=await r.json();if(!validData(x))throw Error('Invalid feed');d=x;live=true;
+  }
+ }catch(e){}
+ try{
+  if(!live&&d){$('status').textContent='Refresh failed · retaining previous data · source sync: '+(d.sourceUpdated||'unknown');return}
+  if(!live){
+   try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('Snapshot unavailable');const x=await r.json();if(!validData(x))throw Error('Invalid snapshot');d=x;}
+   catch(e){$('status').textContent='Unable to load league data';return}
+  }
+  $('status').textContent=(live?'Live feed':'Workbook snapshot (not live)')+' · ESPN sync: '+(d.sourceUpdated||'unknown');
+  // Do not reset a running trade calculator or an open news article during league refresh.
+  if(page!=='Trade Calculator'&&page!=='League News'){
+   const typing=$('query')&&document.activeElement===$('query');
+   const pos=typing?$('query').selectionStart:null;
+   render();if(typing&&$('query')){$('query').focus();$('query').setSelectionRange(pos,pos)}
+  }
+ }finally{loading=false}
+}
+async function loadMatches(){
+ const request=++matchRequest,requestedPage=page,container=$('matches');
+ const current=()=>request===matchRequest&&page===requestedPage&&$('matches')===container;
+ try{
+  const r=await fetch('https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/2026/segments/0/leagues/25556?view=mMatchup&view=mMatchupScore&view=mTeam&view=mSettings&view=mLiveScoring',{credentials:'omit',cache:'no-store'});
+  if(!r.ok)throw Error('HTTP '+r.status);
+  const x=await r.json();if(!Array.isArray(x.schedule))throw Error('Missing schedule');if(!current())return;
+  const period=x.status?.currentMatchupPeriod,regular=x.settings?.scheduleSettings?.matchupPeriodCount,post=requestedPage==='Playoff Center';
+  if(post&&!Number.isInteger(regular))throw Error('Playoff boundary unavailable');
+  const rows=x.schedule.filter(m=>post?m.matchupPeriodId>regular:period==null||m.matchupPeriodId===period);
+  $('matchStatus').textContent=post?'ESPN postseason · regular season ends period '+regular+' · '+(rows.length?'published matchups':'matchups not yet published'):'ESPN matchup period '+(period??'all returned')+' · matchup totals';
+  container.innerHTML=table(['Week','Away','Points','Home','Points'],rows.map(m=>[m.matchupPeriodId,name(m.away?.teamId),m.matchupPeriodId>period?'—':m.away?.totalPointsLive??m.away?.totalPoints??'—',name(m.home?.teamId),m.matchupPeriodId>period?'—':m.home?.totalPointsLive??m.home?.totalPoints??'—']));
+ }catch(e){if(current()&&$('matchStatus'))$('matchStatus').textContent='Live matchup feed unavailable in this browser. Use the ESPN league link for scores.'}
+}
+render();load();
+setInterval(()=>{if(!document.hidden)load()},300000);
+setInterval(()=>{if(!document.hidden&&$('matches'))loadMatches()},30000);
+</script>
+</body>
+</html>
