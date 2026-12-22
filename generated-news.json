@@ -2,6 +2,113 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-e61033e2918e8d0b399b",
+      "category": "Playoffs",
+      "title": "Team Hutchison defeats Team Gardella, 108.38–81.88",
+      "summary": "Postseason: ESPN records Team Hutchison as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Team Hutchison 108.38, Team Gardella 81.88.",
+        "Postseason: ESPN records Team Hutchison as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup losers consolation ladder."
+      ],
+      "publishedAt": "2026-12-22T14:37:55Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-9beac5d58f1c85d953d2",
+      "category": "Playoffs",
+      "title": "Ladd Zeppelin defeats No Regarretts, 85.96–52.80",
+      "summary": "Postseason: ESPN records Ladd Zeppelin as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Ladd Zeppelin 85.96, No Regarretts 52.80.",
+        "Postseason: ESPN records Ladd Zeppelin as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup losers consolation ladder."
+      ],
+      "publishedAt": "2026-12-22T14:37:55Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-9589e37eecb0e63b36d6",
+      "category": "Playoffs",
+      "title": "Squietly Bijan’s Olive defeats Doso  Squad, 120.46–79.00",
+      "summary": "Postseason: ESPN records Squietly Bijan’s Olive as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Doso  Squad 79.00, Squietly Bijan’s Olive 120.46.",
+        "Postseason: ESPN records Squietly Bijan’s Olive as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup winners bracket."
+      ],
+      "publishedAt": "2026-12-22T14:37:55Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-7f2a00d7cb3d9a3c15cd",
+      "category": "Playoffs",
+      "title": "Kashyyyk Wookiees defeats RIP Dart, 129.10–108.80",
+      "summary": "Postseason: ESPN records Kashyyyk Wookiees as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: RIP Dart 108.80, Kashyyyk Wookiees 129.10.",
+        "Postseason: ESPN records Kashyyyk Wookiees as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup winners bracket."
+      ],
+      "publishedAt": "2026-12-22T14:37:55Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-524cd216a28b9a3d516b",
+      "category": "Playoffs",
+      "title": "Postseason matchup preview",
+      "summary": "6 published FFDL II matchups to follow.",
+      "body": [
+        "The published slate includes:",
+        "Doso  Squad vs. RIP Dart",
+        "Kashyyyk Wookiees vs. Let Mahomies Cook",
+        "Ladd Zeppelin vs. Team Lionetti",
+        "Squietly Bijan’s Olive vs. Gibbs Me That Ass",
+        "Team Gardella vs. No Regarretts",
+        "Team Hutchison vs. Team Sullivan",
+        "Check ESPN for updated lineups, projections and scores."
+      ],
+      "publishedAt": "2026-12-22T14:37:55Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Matchup preview",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-1bb8cb39a020c9c38d69",
+      "category": "Playoffs",
+      "title": "Team Lionetti defeats Team Sullivan, 168.20–93.54",
+      "summary": "Postseason: ESPN records Team Lionetti as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Team Lionetti 168.20, Team Sullivan 93.54.",
+        "Postseason: ESPN records Team Lionetti as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup losers consolation ladder."
+      ],
+      "publishedAt": "2026-12-22T14:37:55Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-94287af3572d69aa798b",
       "category": "Matchups",
       "title": "League standings: Let Mahomies Cook tops the table",
@@ -191,6 +298,7 @@
     }
   ],
   "lastSuccessfulSources": [
+    "ESPN",
     "Sheet"
   ],
   "checkedDate": "2026-12-22"

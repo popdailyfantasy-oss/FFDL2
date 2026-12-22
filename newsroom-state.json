@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-22T06:36:05Z",
+    "updated": "2026-12-22T14:36:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -16,7 +16,7 @@
         "name": "Quinshon Judkins",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 21.2,
         "highSalary": true
       },
@@ -263,7 +263,7 @@
         "name": "Jake Ferguson",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 17.7
       },
       "4241985": {
@@ -299,7 +299,7 @@
         "name": "Bucky Irving",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 44,
         "highSalary": true
       },
@@ -519,7 +519,7 @@
         "name": "Isiah Pacheco",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 9
       },
       "4723820": {
@@ -547,7 +547,7 @@
         "name": "Ollie Gordon II",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 21
       },
       "5083754": {
@@ -1258,7 +1258,7 @@
         "name": "Tre' Harris",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 10
       },
       "4429023": {
@@ -1318,7 +1318,7 @@
         "name": "Colston Loveland",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "DOUBTFUL",
         "salary": 14.2
       },
       "4572680": {
@@ -1360,7 +1360,7 @@
         "name": "Trevor Lawrence",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 15
       },
       "4032473": {
@@ -1562,7 +1562,7 @@
         "name": "Sione Vaki",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 10
       },
       "4243331": {
@@ -1693,7 +1693,7 @@
         "name": "Dallas Goedert",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 13
       },
       "4432577": {
@@ -1735,7 +1735,7 @@
         "name": "Darren Waller",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "OUT",
+        "status": "QUESTIONABLE",
         "salary": 9.6
       }
     },
@@ -1908,1740 +1908,2397 @@
     "draftReady": true
   },
   "injuries": {
-    "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+    "source": "ESPN league 25556",
     "players": {
       "4426348": {
         "name": "Jayden Daniels",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 19.5
+        "week": 16,
+        "starter": true,
+        "projection": 13.68064673,
+        "position": "QB"
       },
       "4685702": {
         "name": "Quinshon Judkins",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "OUT",
-        "salary": 21.2,
-        "highSalary": true
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 12.221909,
+        "position": "RB"
       },
       "4870808": {
         "name": "Jeremiyah Love",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "INJURY_RESERVE",
-        "salary": 28.4,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 9.65046228,
+        "position": "RB"
       },
       "4262921": {
         "name": "Justin Jefferson",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 48,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 19.65094385,
+        "position": "WR"
       },
       "4880281": {
         "name": "Jordyn Tyson",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 23.7,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 8.08575297,
+        "position": "WR"
       },
       "4431459": {
         "name": "Tyler Warren",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 17.3
+        "week": 16,
+        "starter": true,
+        "projection": 10.18113007,
+        "position": "TE"
       },
       "4702555": {
         "name": "Jonah Coleman",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 14.7
+        "week": 16,
+        "starter": true,
+        "projection": 14.77839429,
+        "position": "RB"
       },
       "4685413": {
         "name": "Cade Klubnik",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 4.6
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4608686": {
         "name": "Kyle Monangai",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": false,
+        "projection": 11.65962414,
+        "position": "RB"
       },
       "4685247": {
         "name": "Braelon Allen",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": true,
+        "projection": 11.5395343,
+        "position": "RB"
       },
       "4035687": {
         "name": "Michael Pittman Jr.",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": false,
+        "projection": 3.27716673,
+        "position": "WR"
       },
       "4426385": {
         "name": "Zach Charbonnet",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "QUESTIONABLE",
-        "salary": 20,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 15.6636915,
+        "position": "RB"
       },
       "4701936": {
         "name": "Matthew Golden",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 16.6
+        "week": 16,
+        "starter": true,
+        "projection": 16.50995166,
+        "position": "WR"
       },
       "14880": {
         "name": "Kirk Cousins",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 17
+        "week": 16,
+        "starter": false,
+        "projection": 14.4495366,
+        "position": "QB"
       },
       "4427095": {
         "name": "DeMario Douglas",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 7.46878302,
+        "position": "WR"
       },
       "4879194": {
         "name": "Josh Cameron",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 5.26513042,
+        "position": "WR"
       },
       "4869961": {
         "name": "Chris Bell",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 8.00726501,
+        "position": "WR"
       },
       "4685246": {
         "name": "Kaytron Allen",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 8.4
+        "week": 16,
+        "starter": false,
+        "projection": 1.2944154,
+        "position": "RB"
       },
       "4371733": {
         "name": "Kenny Gainwell",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "INJURY_RESERVE",
-        "salary": 8.4
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "3052587": {
         "name": "Baker Mayfield",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 14
+        "week": 16,
+        "starter": false,
+        "projection": 15.68705995,
+        "position": "QB"
       },
       "3128429": {
         "name": "Courtland Sutton",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 6.33019656,
+        "position": "WR"
       },
       "4430834": {
         "name": "Jalen McMillan",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 5.22928864,
+        "position": "WR"
       },
       "4685382": {
         "name": "Omarion Hampton",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 27.4
+        "week": 16,
+        "starter": true,
+        "projection": 14.09534614,
+        "position": "RB"
       },
       "4432710": {
         "name": "TreVeyon Henderson",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "INJURY_RESERVE",
-        "salary": 23.5
+        "week": 16,
+        "starter": false,
+        "projection": 2.93291144,
+        "position": "RB"
       },
       "4431299": {
         "name": "Rome Odunze",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 23.2
+        "week": 16,
+        "starter": true,
+        "projection": 13.27816174,
+        "position": "WR"
       },
       "4612826": {
         "name": "Ladd McConkey",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 36,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 13.49548555,
+        "position": "WR"
       },
       "4432665": {
         "name": "Brock Bowers",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 18.8
+        "week": 16,
+        "starter": true,
+        "projection": 16.69322982,
+        "position": "TE"
       },
       "4035538": {
         "name": "David Montgomery",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "INJURY_RESERVE",
-        "salary": 32,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4682648": {
         "name": "Malachi Fields",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 8.2
+        "week": 16,
+        "starter": false,
+        "projection": 7.61139016,
+        "position": "WR"
       },
       "4832955": {
         "name": "Emmett Johnson",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 18.3
+        "week": 16,
+        "starter": true,
+        "projection": 5.09108404,
+        "position": "RB"
       },
       "4837248": {
         "name": "Fernando Mendoza",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 17
+        "week": 16,
+        "starter": true,
+        "projection": 21.19914842,
+        "position": "QB"
       },
       "5220680": {
         "name": "Ted Hurst III",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": true,
+        "projection": 10.34676642,
+        "position": "WR"
       },
       "4366031": {
         "name": "Tank Dell",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "QUESTIONABLE",
-        "salary": 32,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 8.82989575,
+        "position": "WR"
       },
       "4586312": {
         "name": "Jaylin Noel",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "INJURY_RESERVE",
-        "salary": 12
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "16800": {
         "name": "Davante Adams",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "INJURY_RESERVE",
-        "salary": 28,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 11.84937236,
+        "position": "WR"
       },
       "4242355": {
         "name": "Jake Ferguson",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "OUT",
-        "salary": 17.7
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 4.54012324,
+        "position": "TE"
       },
       "4241985": {
         "name": "J.K. Dobbins",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": false,
+        "projection": 6.70407409,
+        "position": "RB"
       },
       "4567750": {
         "name": "Emeka Egbuka",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 42,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 9.91443539,
+        "position": "WR"
       },
       "3912547": {
         "name": "Sam Darnold",
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": false,
+        "projection": 12.8469488,
+        "position": "QB"
       },
       "4688380": {
         "name": "Cam Ward",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 13.4
+        "week": 16,
+        "starter": true,
+        "projection": 20.84323033,
+        "position": "QB"
       },
       "4596448": {
         "name": "Bucky Irving",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "OUT",
-        "salary": 44,
-        "highSalary": true
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4047646": {
         "name": "A.J. Brown",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "INJURY_RESERVE",
-        "salary": 46,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4373678": {
         "name": "Khalil Shakir",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 16.6
+        "week": 16,
+        "starter": true,
+        "projection": 11.87921458,
+        "position": "WR"
       },
       "4819231": {
         "name": "Kaleb Johnson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 19.9
+        "week": 16,
+        "starter": false,
+        "projection": 0.98914599,
+        "position": "RB"
       },
       "4870653": {
         "name": "KC Concepcion",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 19.7
+        "week": 16,
+        "starter": false,
+        "projection": 11.19329155,
+        "position": "WR"
       },
       "4685278": {
         "name": "Luther Burden III",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 28
+        "week": 16,
+        "starter": true,
+        "projection": 13.24788261,
+        "position": "WR"
       },
       "4362249": {
         "name": "Jayden Reed",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "INJURY_RESERVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4430807": {
         "name": "Bijan Robinson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "QUESTIONABLE",
-        "salary": 30.5,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 19.08161068,
+        "position": "RB"
       },
       "4361411": {
         "name": "Pat Freiermuth",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": true,
+        "projection": 7.36576008,
+        "position": "TE"
       },
       "2577417": {
         "name": "Dak Prescott",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 14
+        "week": 16,
+        "starter": false,
+        "projection": 17.95869253,
+        "position": "QB"
       },
       "4360438": {
         "name": "Brandon Aiyuk",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 3.74927625,
+        "position": "WR"
       },
       "4686422": {
         "name": "Xavier Hutchinson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "QUESTIONABLE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 9.53944538,
+        "position": "WR"
       },
       "4428331": {
         "name": "Rashee Rice",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 25
+        "week": 16,
+        "starter": false,
+        "projection": 8.83406491,
+        "position": "WR"
       },
       "4361370": {
         "name": "Chris Olave",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 29,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 15.45405457,
+        "position": "WR"
       },
       "4430539": {
         "name": "Brenton Strange",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 18
+        "week": 16,
+        "starter": false,
+        "projection": 7.35359683,
+        "position": "TE"
       },
       "3126486": {
         "name": "Deebo Samuel Sr.",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "QUESTIONABLE",
-        "salary": 15
+        "week": 16,
+        "starter": true,
+        "projection": 12.63283983,
+        "position": "WR"
       },
       "4887558": {
         "name": "Emanuel Wilson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 8.4
+        "week": 16,
+        "starter": false,
+        "projection": 7.26769676,
+        "position": "RB"
       },
       "4430871": {
         "name": "Sean Tucker",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 30,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 17.9488611,
+        "position": "RB"
       },
       "4429025": {
         "name": "Quentin Johnston",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 7.94754895,
+        "position": "WR"
       },
       "4036378": {
         "name": "Jordan Love",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 36,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 17.92463903,
+        "position": "QB"
       },
       "4569987": {
         "name": "Jaylen Warren",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 20
+        "week": 16,
+        "starter": true,
+        "projection": 14.0089041,
+        "position": "RB"
       },
       "4038815": {
         "name": "Rico Dowdle",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 21.6
+        "week": 16,
+        "starter": false,
+        "projection": 9.64847281,
+        "position": "RB"
       },
       "4362628": {
         "name": "Ja'Marr Chase",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 62,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 20.58917467,
+        "position": "WR"
       },
       "4430878": {
         "name": "Jaxon Smith-Njigba",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 41,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 20.00772102,
+        "position": "WR"
       },
       "4877706": {
         "name": "Jayden Higgins",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "INJURY_RESERVE",
-        "salary": 16.1
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4361050": {
         "name": "Isaiah Likely",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 14
+        "week": 16,
+        "starter": true,
+        "projection": 13.93969089,
+        "position": "TE"
       },
       "4361579": {
         "name": "Javonte Williams",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 29,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 16.25505345,
+        "position": "RB"
       },
       "4239993": {
         "name": "Tee Higgins",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 26,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 13.96110798,
+        "position": "WR"
       },
       "4595342": {
         "name": "Oronde Gadsden",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": false,
+        "projection": 2.72348135,
+        "position": "TE"
       },
       "12483": {
         "name": "Matthew Stafford",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": false,
+        "projection": 10.55534786,
+        "position": "QB"
       },
       "4361529": {
         "name": "Isiah Pacheco",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "OUT",
-        "salary": 9
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 1.9751099,
+        "position": "RB"
       },
       "4723820": {
         "name": "Omar Cooper Jr.",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 7.93998527,
+        "position": "WR"
       },
       "4569559": {
         "name": "Devaughn Vele",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": false,
+        "projection": 7.31678337,
+        "position": "WR"
       },
       "3046439": {
         "name": "Hunter Henry",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": false,
+        "projection": 8.23492081,
+        "position": "TE"
       },
       "4711533": {
         "name": "Ollie Gordon II",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "OUT",
-        "salary": 21
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": true,
+        "projection": 13.27911877,
+        "position": "RB"
       },
       "5083754": {
         "name": "Ryan Flournoy",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": false,
+        "projection": 7.26632194,
+        "position": "WR"
       },
       "4710855": {
         "name": "Konata Mumpfield",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": false,
+        "projection": 6.37232511,
+        "position": "WR"
       },
       "4431452": {
         "name": "Drake Maye",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "OUT",
-        "salary": 13
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4379399": {
         "name": "James Cook III",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 41.6,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 15.9719839,
+        "position": "RB"
       },
       "3043078": {
         "name": "Derrick Henry",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 30
+        "week": 16,
+        "starter": false,
+        "projection": 15.38895107,
+        "position": "RB"
       },
       "4426515": {
         "name": "Puka Nacua",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "INJURY_RESERVE",
-        "salary": 50,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4258173": {
         "name": "Nico Collins",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 36,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 13.06789083,
+        "position": "WR"
       },
       "4361307": {
         "name": "Trey McBride",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 32,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 14.64874362,
+        "position": "TE"
       },
       "4882093": {
         "name": "Bhayshul Tuten",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 14
+        "week": 16,
+        "starter": true,
+        "projection": 18.24310532,
+        "position": "RB"
       },
       "4428209": {
         "name": "Ricky Pearsall",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "INJURY_RESERVE",
-        "salary": 14
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4831959": {
         "name": "Eli Raridon",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 3.9
+        "week": 16,
+        "starter": false,
+        "projection": 7.31859093,
+        "position": "TE"
       },
       "4869748": {
         "name": "Zavion Thomas",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 3.4
+        "week": 16,
+        "starter": false,
+        "projection": 3.14560985,
+        "position": "WR"
       },
       "4912218": {
         "name": "Cyrus Allen",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 2.4
+        "week": 16,
+        "starter": false,
+        "projection": 4.91869755,
+        "position": "WR"
       },
       "4259545": {
         "name": "D'Andre Swift",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 24
+        "week": 16,
+        "starter": true,
+        "projection": 15.94829312,
+        "position": "RB"
       },
       "4432620": {
         "name": "Parker Washington",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 29
+        "week": 16,
+        "starter": true,
+        "projection": 16.71670625,
+        "position": "WR"
       },
       "4426354": {
         "name": "George Pickens",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 36,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 14.43521468,
+        "position": "WR"
       },
       "4038941": {
         "name": "Justin Herbert",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": false,
+        "projection": 17.31594482,
+        "position": "QB"
       },
       "4360635": {
         "name": "Chig Okonkwo",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": false,
+        "projection": 6.78156166,
+        "position": "TE"
       },
       "4600981": {
         "name": "Pat Bryant",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 12.71190215,
+        "position": "WR"
       },
       "3139477": {
         "name": "Patrick Mahomes",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 17
+        "week": 16,
+        "starter": true,
+        "projection": 14.94344708,
+        "position": "QB"
       },
       "4428718": {
         "name": "Tre Tucker",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": false,
+        "projection": 8.99044603,
+        "position": "WR"
       },
       "4568024": {
         "name": "Josh Williams",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 8.20106923,
+        "position": "RB"
       },
       "3054850": {
         "name": "Alvin Kamara",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 8.4
+        "week": 16,
+        "starter": false,
+        "projection": 4.32535539,
+        "position": "RB"
       },
       "4040715": {
         "name": "Jalen Hurts",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "INJURY_RESERVE",
-        "salary": 47,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4241416": {
         "name": "Chuba Hubbard",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 28,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 18.88399482,
+        "position": "RB"
       },
       "4685472": {
         "name": "Tetairoa McMillan",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 22.2
+        "week": 16,
+        "starter": true,
+        "projection": 13.64857951,
+        "position": "WR"
       },
       "4432708": {
         "name": "Marvin Harrison Jr.",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 28.8,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 9.20574262,
+        "position": "WR"
       },
       "4047650": {
         "name": "DK Metcalf",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 19
+        "week": 16,
+        "starter": true,
+        "projection": 10.73055351,
+        "position": "WR"
       },
       "4430027": {
         "name": "Sam LaPorta",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 33,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 9.83347771,
+        "position": "TE"
       },
       "5081432": {
         "name": "Antonio Williams",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 13.2
+        "week": 16,
+        "starter": false,
+        "projection": 8.75119578,
+        "position": "WR"
       },
       "4683151": {
         "name": "Deion Burks",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 2.8
+        "week": 16,
+        "starter": false,
+        "projection": 2.16490359,
+        "position": "WR"
       },
       "4430737": {
         "name": "Kyren Williams",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 38,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 9.1980305,
+        "position": "RB"
       },
       "4570037": {
         "name": "Terrance Ferguson",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "INJURY_RESERVE",
-        "salary": 8.8
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "TE"
       },
       "4360078": {
         "name": "Alec Pierce",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "INJURY_RESERVE",
-        "salary": 25
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4360689": {
         "name": "Tyler Shough",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "OUT",
-        "salary": 15.8
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4362619": {
         "name": "Chris Rodriguez Jr.",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 9.2
+        "week": 16,
+        "starter": false,
+        "projection": 1.79499261,
+        "position": "RB"
       },
       "4361432": {
         "name": "Romeo Doubs",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 11
+        "week": 16,
+        "starter": false,
+        "projection": 8.54513633,
+        "position": "WR"
       },
       "4038441": {
         "name": "Justice Hill",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 8.4
+        "week": 16,
+        "starter": false,
+        "projection": 10.06845694,
+        "position": "RB"
       },
       "4429096": {
         "name": "Blake Corum",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": true,
+        "projection": 15.87252979,
+        "position": "RB"
       },
       "4429086": {
         "name": "Michael Mayer",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": false,
+        "projection": 8.11637365,
+        "position": "TE"
       },
       "4569603": {
         "name": "Malik Washington",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "INJURY_RESERVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4685720": {
         "name": "Bryce Young",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": true,
+        "projection": 15.11143041,
+        "position": "QB"
       },
       "5081397": {
         "name": "Dylan Sampson",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 8.8
+        "week": 16,
+        "starter": false,
+        "projection": 8.65959874,
+        "position": "RB"
       },
       "4432762": {
         "name": "Shedeur Sanders",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 14.9575645,
+        "position": "QB"
       },
       "4699354": {
         "name": "Harrison Wallace III",
         "team": "Team Lionetti",
         "teamId": "6",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": true,
+        "projection": 10.1828394,
+        "position": "WR"
       },
       "3918298": {
         "name": "Josh Allen",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 40,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 20.82112615,
+        "position": "QB"
       },
       "4697815": {
         "name": "Rachaad White",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 30,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 2.73858958,
+        "position": "RB"
       },
       "5081508": {
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 4.1
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4372016": {
         "name": "Jaylen Waddle",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 24
+        "week": 16,
+        "starter": true,
+        "projection": 9.80992964,
+        "position": "WR"
       },
       "5091739": {
         "name": "Chris Brazzell II",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "INJURY_RESERVE",
-        "salary": 7.4
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "3116365": {
         "name": "Mark Andrews",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 26,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 4.18051171,
+        "position": "TE"
       },
       "3042519": {
         "name": "Aaron Jones Sr.",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 25
+        "week": 16,
+        "starter": true,
+        "projection": 10.53124677,
+        "position": "RB"
       },
       "4702559": {
         "name": "Oscar Delp",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 13.1
+        "week": 16,
+        "starter": false,
+        "projection": 1.63965968,
+        "position": "TE"
       },
       "4696044": {
         "name": "Kaelon Black",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 11.2
+        "week": 16,
+        "starter": false,
+        "projection": 5.13443088,
+        "position": "RB"
       },
       "4427366": {
         "name": "Breece Hall",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 41,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 13.06964766,
+        "position": "RB"
       },
       "3121422": {
         "name": "Terry McLaurin",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "INJURY_RESERVE",
-        "salary": 30,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4426388": {
         "name": "Jameson Williams",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 24
+        "week": 16,
+        "starter": true,
+        "projection": 13.10465698,
+        "position": "WR"
       },
       "4385690": {
         "name": "Dalton Kincaid",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": true,
+        "projection": 7.71365854,
+        "position": "TE"
       },
       "4036133": {
         "name": "T.J. Hockenson",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": true,
+        "projection": 11.5672082,
+        "position": "TE"
       },
       "4426338": {
         "name": "Bo Nix",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 17
+        "week": 16,
+        "starter": false,
+        "projection": 17.14607021,
+        "position": "QB"
       },
       "4695883": {
         "name": "Jalen Coker",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": true,
+        "projection": 11.22293716,
+        "position": "WR"
       },
       "4596334": {
         "name": "Keaton Mitchell",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 9
+        "week": 16,
+        "starter": false,
+        "projection": 2.75707852,
+        "position": "RB"
       },
       "4429501": {
         "name": "Ray Davis",
         "team": "Team Sullivan",
         "teamId": "7",
         "status": "ACTIVE",
-        "salary": 9
+        "week": 16,
+        "starter": false,
+        "projection": 1.76081523,
+        "position": "RB"
       },
       "3915511": {
         "name": "Joe Burrow",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 37,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 19.46290559,
+        "position": "QB"
       },
       "4429059": {
         "name": "Woody Marks",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 5.3
+        "week": 16,
+        "starter": false,
+        "projection": 10.17087648,
+        "position": "RB"
       },
       "4047365": {
         "name": "Josh Jacobs",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "QUESTIONABLE",
-        "salary": 31,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 15.86135901,
+        "position": "RB"
       },
       "4870795": {
         "name": "Makai Lemon",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 22.6
+        "week": 16,
+        "starter": true,
+        "projection": 7.53872056,
+        "position": "WR"
       },
       "4686468": {
         "name": "Seth McGowan",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 7.7
+        "week": 16,
+        "starter": false,
+        "projection": 4.55559575,
+        "position": "RB"
       },
       "4433970": {
         "name": "J.J. McCarthy",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 7.9
+        "week": 16,
+        "starter": false,
+        "projection": 14.68986418,
+        "position": "QB"
       },
       "4685441": {
         "name": "Kendrick Law",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "INJURY_RESERVE",
-        "salary": 4.1
+        "week": 16,
+        "starter": false,
+        "projection": null,
+        "position": "WR"
       },
       "4362238": {
         "name": "Chase Brown",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "QUESTIONABLE",
-        "salary": 45,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 15.05899283,
+        "position": "RB"
       },
       "3929630": {
         "name": "Saquon Barkley",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "QUESTIONABLE",
-        "salary": 39,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 12.43170642,
+        "position": "RB"
       },
       "4569587": {
         "name": "Wan'Dale Robinson",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "INJURY_RESERVE",
-        "salary": 23,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "3040151": {
         "name": "George Kittle",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 16.2
+        "week": 16,
+        "starter": true,
+        "projection": 12.29214022,
+        "position": "TE"
       },
       "2976212": {
         "name": "Stefon Diggs",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": true,
+        "projection": 10.37108174,
+        "position": "WR"
       },
       "4686658": {
         "name": "Mike Washington Jr.",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 9
+        "week": 16,
+        "starter": false,
+        "projection": 7.23535437,
+        "position": "RB"
       },
       "4683062": {
         "name": "Xavier Worthy",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": true,
+        "projection": 4.96128108,
+        "position": "WR"
       },
       "3116164": {
         "name": "Mike Gesicki",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": false,
+        "projection": 6.62232425,
+        "position": "TE"
       },
       "2973405": {
         "name": "Kalif Raymond",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 9.35374311,
+        "position": "WR"
       },
       "2991662": {
         "name": "Mack Hollins",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": true,
+        "projection": 9.53913422,
+        "position": "WR"
       },
       "4696981": {
         "name": "Cam Skattebo",
         "team": "Team Gardella",
         "teamId": "8",
         "status": "ACTIVE",
-        "salary": 14.9
+        "week": 16,
+        "starter": false,
+        "projection": 9.89744078,
+        "position": "RB"
       },
       "3046779": {
         "name": "Jared Goff",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 28.9,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 17.47772369,
+        "position": "QB"
       },
       "3117251": {
         "name": "Christian McCaffrey",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 43,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 19.24195541,
+        "position": "RB"
       },
       "4239996": {
         "name": "Travis Etienne Jr.",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 22
+        "week": 16,
+        "starter": false,
+        "projection": 14.92319298,
+        "position": "RB"
       },
       "4685415": {
         "name": "Travis Hunter",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 24.5,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 2.89977708,
+        "position": "WR"
       },
       "4595348": {
         "name": "Malik Nabers",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 25.7,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 15.01159261,
+        "position": "WR"
       },
       "4431574": {
         "name": "Eli Stowers",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "QUESTIONABLE",
-        "salary": 16.4
+        "week": 16,
+        "starter": false,
+        "projection": 1.34802857,
+        "position": "TE"
       },
       "4689114": {
         "name": "Jaxson Dart",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "INJURY_RESERVE",
-        "salary": 6.6
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4429615": {
         "name": "Zay Flowers",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 32,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 13.98643314,
+        "position": "WR"
       },
       "4360248": {
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 22
+        "week": 16,
+        "starter": true,
+        "projection": 8.02574129,
+        "position": "TE"
       },
       "4360761": {
         "name": "Michael Wilson",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "INJURY_RESERVE",
-        "salary": 23.3
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4575131": {
         "name": "Jacory Croskey-Merritt",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 16
+        "week": 16,
+        "starter": true,
+        "projection": 9.8168786,
+        "position": "RB"
       },
       "4373626": {
         "name": "Tyler Allgeier",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 12.3
+        "week": 16,
+        "starter": true,
+        "projection": 8.1501767,
+        "position": "RB"
       },
       "4635008": {
         "name": "Keon Coleman",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 6.10078502,
+        "position": "WR"
       },
       "4685512": {
         "name": "Jadarian Price",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "INJURY_RESERVE",
-        "salary": 22
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "3117256": {
         "name": "Dalton Schultz",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": false,
+        "projection": 8.11750992,
+        "position": "TE"
       },
       "4428850": {
         "name": "Dontayvion Wicks",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "INJURY_RESERVE",
-        "salary": 10
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4686612": {
         "name": "Tre' Harris",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "OUT",
-        "salary": 10
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 6.8840913,
+        "position": "WR"
       },
       "4429023": {
         "name": "MarShawn Lloyd",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 9
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4597500": {
         "name": "Adonai Mitchell",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": true,
+        "projection": 8.45031025,
+        "position": "WR"
       },
       "4429084": {
         "name": "Anthony Richardson Sr.",
         "team": "RIP Dart",
         "teamId": "9",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": true,
+        "projection": 17.60893084,
+        "position": "QB"
       },
       "4429160": {
         "name": "De'Von Achane",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "INJURY_RESERVE",
-        "salary": 35,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4242335": {
         "name": "Jonathan Taylor",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 42,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 17.55741854,
+        "position": "RB"
       },
       "4569618": {
         "name": "Garrett Wilson",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 42,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 12.52543626,
+        "position": "WR"
       },
       "16737": {
         "name": "Mike Evans",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "QUESTIONABLE",
-        "salary": 22,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 12.40598451,
+        "position": "WR"
       },
       "4723086": {
         "name": "Colston Loveland",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
-        "salary": 14.2
+        "status": "DOUBTFUL",
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "TE"
       },
       "4572680": {
         "name": "Tucker Kraft",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "INJURY_RESERVE",
-        "salary": 22
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "TE"
       },
       "4683153": {
         "name": "Skyler Bell",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 5.3
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4685522": {
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 3.6
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4429013": {
         "name": "Tank Bigsby",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 14.7
+        "week": 16,
+        "starter": true,
+        "projection": 2.04060256,
+        "position": "RB"
       },
       "4429205": {
         "name": "Jordan Addison",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": true,
+        "projection": 11.3239689,
+        "position": "WR"
       },
       "4360310": {
         "name": "Trevor Lawrence",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
-        "salary": 15
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 19.42403134,
+        "position": "QB"
       },
       "4032473": {
         "name": "Rashid Shaheed",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": true,
+        "projection": 5.05590673,
+        "position": "WR"
       },
       "15818": {
         "name": "Keenan Allen",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": true,
+        "projection": 6.2149984,
+        "position": "WR"
       },
       "4569173": {
         "name": "Rhamondre Stevenson",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": true,
+        "projection": 15.76453506,
+        "position": "RB"
       },
       "4688813": {
         "name": "Josh Downs",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 8.4539087,
+        "position": "WR"
       },
       "15864": {
         "name": "Geno Smith",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": false,
+        "projection": 15.96155964,
+        "position": "QB"
       },
       "4241478": {
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "QUESTIONABLE",
-        "salary": 27,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 15.05207807,
+        "position": "WR"
       },
       "4833029": {
         "name": "Max Klare",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 6.6
+        "week": 16,
+        "starter": true,
+        "projection": 2.94306187,
+        "position": "TE"
       },
       "4428557": {
         "name": "Tyjae Spears",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "INJURY_RESERVE",
-        "salary": 11.2
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "3068267": {
         "name": "Austin Ekeler",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 8.4
+        "week": 16,
+        "starter": false,
+        "projection": 6.22358079,
+        "position": "RB"
       },
       "4889929": {
         "name": "Quinn Ewers",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": true,
+        "projection": 0.0,
+        "position": "QB"
       },
       "5081338": {
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": true,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4431611": {
         "name": "Caleb Williams",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 19.9
+        "week": 16,
+        "starter": false,
+        "projection": 19.65271366,
+        "position": "QB"
       },
       "4567048": {
         "name": "Kenneth Walker III",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 44,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 19.52394917,
+        "position": "RB"
       },
       "4429795": {
         "name": "Jahmyr Gibbs",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 25,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 26.48804624,
+        "position": "RB"
       },
       "3915416": {
         "name": "DJ Moore",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 23,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 12.70175258,
+        "position": "WR"
       },
       "4374302": {
         "name": "Amon-Ra St. Brown",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "QUESTIONABLE",
-        "salary": 42,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 18.60060246,
+        "position": "WR"
       },
       "4871023": {
         "name": "Carnell Tate",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "QUESTIONABLE",
-        "salary": 26.8,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "5083076": {
         "name": "Harold Fannin Jr.",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 19
+        "week": 16,
+        "starter": true,
+        "projection": 11.63095482,
+        "position": "TE"
       },
       "3916433": {
         "name": "Jakobi Meyers",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 17.7
+        "week": 16,
+        "starter": false,
+        "projection": 11.5294214,
+        "position": "WR"
       },
       "4832800": {
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 15.8
+        "week": 16,
+        "starter": false,
+        "projection": 11.56141787,
+        "position": "WR"
       },
       "4685555": {
         "name": "Nicholas Singleton",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 14.1
+        "week": 16,
+        "starter": false,
+        "projection": 3.26541713,
+        "position": "RB"
       },
       "4710714": {
         "name": "De'Zhaun Stribling",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "INJURY_RESERVE",
-        "salary": 8.8
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "5088338": {
         "name": "Elijah Sarratt",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 5.9
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4361741": {
         "name": "Brock Purdy",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": true,
+        "projection": 19.18610773,
+        "position": "QB"
       },
       "4248528": {
         "name": "Christian Watson",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 14
+        "week": 16,
+        "starter": true,
+        "projection": 16.29861208,
+        "position": "WR"
       },
       "3916148": {
         "name": "Tony Pollard",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 18
+        "week": 16,
+        "starter": true,
+        "projection": 22.07766971,
+        "position": "RB"
       },
       "4040761": {
         "name": "Devin Singletary",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4912274": {
         "name": "Sione Vaki",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "OUT",
-        "salary": 10
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 2.51558189,
+        "position": "RB"
       },
       "4243331": {
         "name": "Cade Otton",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 9.6
+        "week": 16,
+        "starter": false,
+        "projection": 8.28174942,
+        "position": "TE"
       },
       "4601080": {
         "name": "Raheim Sanders",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 10
+        "week": 16,
+        "starter": false,
+        "projection": 0.45221237,
+        "position": "RB"
       },
       "3916387": {
         "name": "Lamar Jackson",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "INJURY_RESERVE",
-        "salary": 38,
-        "highSalary": true
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4890973": {
         "name": "Ashton Jeanty",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 30.2,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 18.94070956,
+        "position": "RB"
       },
       "4568490": {
         "name": "RJ Harvey",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 20.5
+        "week": 16,
+        "starter": true,
+        "projection": 12.40291384,
+        "position": "RB"
       },
       "4432773": {
         "name": "Brian Thomas Jr.",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 15.1
+        "week": 16,
+        "starter": false,
+        "projection": 5.2030579,
+        "position": "WR"
       },
       "4241389": {
         "name": "CeeDee Lamb",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 48,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 19.494807,
+        "position": "WR"
       },
       "4685261": {
         "name": "Germie Bernard",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 11.6
+        "week": 16,
+        "starter": false,
+        "projection": 7.31695482,
+        "position": "WR"
       },
       "15847": {
         "name": "Travis Kelce",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 23,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 12.00483776,
+        "position": "TE"
       },
       "4430034": {
         "name": "Xavier Legette",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "INJURY_RESERVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "WR"
       },
       "4682745": {
         "name": "Jaylen Wright",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "QUESTIONABLE",
-        "salary": 11.7
+        "week": 16,
+        "starter": false,
+        "projection": 3.49736587,
+        "position": "RB"
       },
       "4870847": {
         "name": "Ja'Kobi Lane",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 10.6
+        "week": 16,
+        "starter": false,
+        "projection": 6.94690651,
+        "position": "WR"
       },
       "4869645": {
         "name": "Caleb Douglas",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 9.1
+        "week": 16,
+        "starter": true,
+        "projection": 10.36351799,
+        "position": "WR"
       },
       "4714771": {
         "name": "Drew Allar",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 3.2
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
+        "position": "QB"
       },
       "4426502": {
         "name": "Drake London",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "QUESTIONABLE",
-        "salary": 42,
-        "highSalary": true
+        "week": 16,
+        "starter": true,
+        "projection": 15.63982697,
+        "position": "WR"
       },
       "4678008": {
         "name": "Jonathon Brooks",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 18
+        "week": 16,
+        "starter": false,
+        "projection": 4.58272466,
+        "position": "RB"
       },
       "4360569": {
         "name": "Jordan Mason",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 15
+        "week": 16,
+        "starter": false,
+        "projection": 7.92432413,
+        "position": "RB"
       },
       "3121023": {
         "name": "Dallas Goedert",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "OUT",
-        "salary": 13
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 7.54064584,
+        "position": "TE"
       },
       "4432577": {
         "name": "C.J. Stroud",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 13
+        "week": 16,
+        "starter": true,
+        "projection": 18.20940042,
+        "position": "QB"
       },
       "3116389": {
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 11
+        "week": 16,
+        "starter": false,
+        "projection": 6.9447512,
+        "position": "RB"
       },
       "4430656": {
         "name": "Myles Price",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": false,
+        "projection": 3.34560963,
+        "position": "WR"
       },
       "4372780": {
         "name": "Tommy Tremble",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 12
+        "week": 16,
+        "starter": true,
+        "projection": 6.73515465,
+        "position": "TE"
       },
       "4883647": {
         "name": "Elic Ayomanor",
         "team": "Doso  Squad",
         "teamId": "12",
         "status": "ACTIVE",
-        "salary": 9.4
+        "week": 16,
+        "starter": false,
+        "projection": 11.96186452,
+        "position": "WR"
       },
       "2576925": {
         "name": "Darren Waller",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "OUT",
-        "salary": 9.6
+        "status": "QUESTIONABLE",
+        "week": 16,
+        "starter": false,
+        "projection": 6.09914607,
+        "position": "TE"
       }
     }
   },
@@ -3730,5 +4387,6 @@
       "t": 0,
       "pf": 1548.2
     }
-  }
+  },
+  "matchupFloor": 15
 }
