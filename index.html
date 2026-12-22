@@ -5,6 +5,7 @@
 <meta name="ffdl-league" content="25556">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FFDL II | League Headquarters</title>
+<script src="site-theme.js?v=15.0"></script>
 <style>
 :root{color-scheme:dark;--gold:#d6b76e;--text:#eee;--muted:#b8b8b8;--panel:#1c1c1c;--border:#39342a}
 *{box-sizing:border-box}
@@ -62,18 +63,19 @@ iframe{display:block;max-width:100%;background:#151515}
 .opposing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin:16px 0 22px}.opposing-grid button{min-height:48px;text-align:left;white-space:normal}.opposing-grid button.selected{background:#d3b36b;color:#171717;border-color:#d3b36b;font-weight:bold}.opposing-grid small{color:inherit}.opposing-grid button:focus-visible{outline:2px solid #d3b36b;outline-offset:3px}
 </style>
 <link rel="stylesheet" href="newsroom.css?v=13.2">
-<link rel="stylesheet" href="trade-center.css?v=13.5">
+<link rel="stylesheet" href="trade-center.css?v=15.0">
 <link rel="stylesheet" href="compliance.css?v=13.6">
 <link rel="stylesheet" href="offseason.css?v=14.0">
+<link rel="stylesheet" href="site-theme.css?v=15.0">
 </head>
 <body>
-<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V14.0 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
+<header><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V15.0 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
 <footer>FFDL II · <a href="https://fantasy.espn.com/football/league?leagueId=25556">ESPN league</a> · Commissioner administration remains in the private Google Sheet.</footer>
 <script src="newsroom.js?v=13.7"></script>
-<script src="trade-center.js?v=13.5"></script>
+<script src="trade-center.js?v=15.0"></script>
 <script src="compliance.js?v=13.6"></script>
 <script src="offseason.js?v=14.0"></script>
 <script>
@@ -414,7 +416,7 @@ function render(){
  let h='<h2>'+esc(page==='League Central'?'League Central':page==='Draft & Archives'?'Draft & Offseason':page==='My Franchise'?'My Team':page==='Player Database'?'Players':page)+'</h2>';
  if(page==='My Franchise'){h+=sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a> <a class="action-link" href="#offseason">Offseason preview →</a></p>'+unifiedFranchise()}
  else if(page==='Player Database'){h+=playersView()}
- else if(page==='Trade Calculator'){h+='<p>Experimental valuations · <a href="trade.html" target="_blank" rel="noopener">Open full screen</a></p><iframe title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>'}
+ else if(page==='Trade Calculator'){h+='<div class="section-top"><p class="muted">Experimental asset values · Existing valuation model unchanged</p><a href="trade-lab.html" target="_blank" rel="noopener">Open full screen</a></div><iframe id="trade-lab-frame" title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>'}
  else if(!d){h+='<p role="status">League data is loading or unavailable. FFDL II Insider and the Franchise Manager remain accessible.</p>'}
  else switch(page){
   case 'League Central':
@@ -439,6 +441,7 @@ function render(){
    h+='<p id="matchStatus" role="status">Loading ESPN '+(page==='Playoff Center'?'postseason':'matchup')+' data…</p><div id="matches"></div>';break;
  }
  $('main').innerHTML=h;
+ if($('trade-lab-frame'))window.FFDLTheme?.attachCalculator($('trade-lab-frame'));
  if($('launch'))$('launch').onclick=()=>{window.postMessage({type:'FFDL124_OPEN_MANAGER'},location.origin);$('bridgeStatus').textContent='Legacy backup requested. The main FFDL II interface is this website. If no tab opens, check whether the extension is enabled.'};
  if($('matches'))loadMatches();
  if($('team'))$('team').onchange=e=>{team=e.target.value;manualFranchise=!espnSession||Number(team)!==espnSession.teamId;render()};

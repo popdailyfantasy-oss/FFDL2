@@ -1,0 +1,43 @@
+/* Theme variables are shared by league modules. Black/gold remains default. */
+:root{--ui-bg:#111;--ui-raised:#242424;--ui-input:#222;--ui-border:#414141;--ui-selected:#30291c;--ui-button:#d6b76e;--ui-button-text:#111;--ui-success:#95d7a3;--ui-success-bg:#1d2b21;--ui-warning:#ffba72;--ui-warning-bg:#292318;--ui-danger:#ffaaa0;--ui-danger-bg:#3a2020}
+:root[data-theme=light]{color-scheme:light;--gold:#795a1b;--text:#20242b;--muted:#5d6269;--panel:#fff;--border:#d8d2c6;--ui-bg:#f5f3ee;--ui-raised:#eeebe3;--ui-input:#fff;--ui-border:#c9c4b9;--ui-selected:#f3e8c9;--ui-button:#86641e;--ui-button-text:#fff;--ui-success:#246637;--ui-success-bg:#e6f3e8;--ui-warning:#835009;--ui-warning-bg:#fff2d9;--ui-danger:#a62d26;--ui-danger-bg:#fbe8e5}
+body{background:var(--ui-bg);color:var(--text)}
+.theme-toggle{display:inline-flex;align-items:center;gap:6px;float:right;position:relative;z-index:1;font-size:13px;padding:8px 12px;margin:0 0 8px 12px;color:var(--gold)}
+.theme-toggle::before{content:"☀";font-size:17px;line-height:1}
+:root[data-theme=light] .theme-toggle::before{content:"☾"}
+:root[data-theme=light] header{background:linear-gradient(120deg,#e8dfc8,#fff);border-color:#c9b47e}
+:root[data-theme=light] nav.primary{background:#eae5d9;border-color:var(--border)}
+:root[data-theme=light] button,:root[data-theme=light] select,:root[data-theme=light] input{background:var(--ui-input);color:var(--text);border-color:var(--ui-border)}
+:root[data-theme=light] button.active,:root[data-theme=light] .manager-actions button:not(.secondary-action),:root[data-theme=light] .action-link,:root[data-theme=light] .tc-primary,:root[data-theme=light] .opposing-grid button.selected{background:var(--ui-button);color:var(--ui-button-text);border-color:var(--ui-button)}
+:root[data-theme=light] #contextnav button{border-color:var(--ui-border)}
+:root[data-theme=light] #contextnav button.active{background:var(--ui-selected);color:var(--gold);border-color:#ad8a44}
+:root[data-theme=light] .secondary-link,:root[data-theme=light] .manager-actions button.secondary-action{background:var(--ui-raised);color:var(--gold)}
+:root[data-theme=light] .scroll,:root[data-theme=light] .empty,:root[data-theme=light] .news-empty{border-color:var(--ui-border)}
+:root[data-theme=light] td,:root[data-theme=light] th{border-color:#dedbd3}
+:root[data-theme=light] th{background:var(--ui-raised);color:var(--gold)}
+:root[data-theme=light] tr:hover td{background:#f1eee6}
+:root[data-theme=light] .lineup-group th{background:var(--ui-selected);color:var(--gold)}
+:root[data-theme=light] footer{color:var(--muted);border-color:var(--border)}
+:root[data-theme=light] .tag,:root[data-theme=light] .warn{color:var(--ui-warning)}
+:root[data-theme=light] .trade{color:#136775}
+:root[data-theme=light] .news-story{background:var(--panel);border-color:var(--border)}
+:root[data-theme=light] .news-feature{background:linear-gradient(135deg,#f0e4c6,#fff)}
+:root[data-theme=light] .news-head{border-color:var(--gold)}
+:root[data-theme=light] .news-kicker,:root[data-theme=light] .news-meta{color:var(--gold)}
+:root[data-theme=light] .news-breaking{background:var(--ui-danger-bg)}
+:root[data-theme=light] .news-breaking strong{color:var(--ui-danger)}
+:root[data-theme=light] .news-story a:focus-visible,:root[data-theme=light] .news-controls button:focus-visible{outline-color:var(--gold)}
+:root[data-theme=light] #compliance-center{--cc-gold:var(--gold);--cc-muted:var(--muted);--cc-green:var(--ui-success);--cc-amber:var(--ui-warning);--cc-red:var(--ui-danger)}
+:root[data-theme=light] #compliance-center .cc-pass{background:var(--ui-success-bg)}
+:root[data-theme=light] #compliance-center .cc-review,:root[data-theme=light] #compliance-center .cc-note{background:var(--ui-warning-bg)}
+:root[data-theme=light] #compliance-center .cc-violation{background:var(--ui-danger-bg)}
+:root[data-theme=light] #compliance-center .cc-issues li{border-color:var(--border)}
+:root[data-theme=light] #compliance-center .cc-issues li span{color:var(--text)}
+:root[data-theme=light] #compliance-center .cc-source{border-color:var(--border)}
+:root[data-theme=light] #offseason-center{--os-gold:var(--gold);--os-muted:var(--muted);--os-green:var(--ui-success);--os-amber:var(--ui-warning);--os-red:var(--ui-danger)}
+:root[data-theme=light] #offseason-center .os-banner,:root[data-theme=light] #offseason-center .os-review{background:var(--ui-warning-bg)}
+:root[data-theme=light] #offseason-center .os-banner p{color:var(--text)}
+:root[data-theme=light] #offseason-center .os-good{background:var(--ui-success-bg)}
+:root[data-theme=light] #offseason-center .os-neutral{background:var(--ui-raised);color:var(--muted)}
+:root[data-theme=light] iframe{background:var(--ui-bg)}
+@media(max-width:480px){.theme-toggle{padding:6px 9px;font-size:12px}}

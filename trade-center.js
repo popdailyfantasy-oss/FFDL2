@@ -125,7 +125,7 @@ function journal(){
 function remember(p){
  try{const old=journal().filter(x=>x.id!==p.id);old.unshift({id:p.id,code:encode(p),stage:p.stage,revision:p.revision,created:p.created,teams:p.sides.map(s=>s.team)});localStorage.setItem(STORE,JSON.stringify(old.slice(0,25)))}catch{}
 }
-let root=null,ctx={},importText='',teams=[0,0],selected=[[],[]],search=['',''],note='',imported=null,locked=false,counter=false,manualTeams=false,lastHash='',message='',shareValue='',shareText='';
+let root=null,ctx={},importText='',teams=[0,0],selected=[[],[]],search=['',''],filters=['all','all'],sorts=['name','name'],note='',imported=null,locked=false,counter=false,manualTeams=false,lastHash='',message='',shareValue='',shareText='';
 const teamName=id=>ctx.catalog?.teamMap.get(id)?.name||'Team '+id;
 const actor=()=>teamId(ctx.session?.teamId)&&typeof ctx.session.observedAt==='number'&&Math.abs(Date.now()-ctx.session.observedAt)<=120000?ctx.session.teamId:null;
 const source=()=>({live:!!ctx.live,updated:ctx.data?.sourceUpdated});
@@ -155,26 +155,33 @@ function currentCheck(){return check(ctx.catalog,teams,selected,source(),locked?
 function assetDetails(a){return a.kind==='pick'?'Draft pick':a.pos+' · '+dollars(a.salary)+' / '+a.years+' yr · '+a.tag+(a.block?' · Trade block':'')+' · '+a.injury}
 function selectedHTML(i){
  const list=selected[i].map(key=>{
-  const a=ctx.catalog.assets.get(key),s=imported?.sides[i].assets.find(x=>x.key===key);
-  return '<li><span>'+E(a?.name||s?.name||key)+'</span>'+(!locked?'<button type="button" data-remove="'+E(key)+'" data-side="'+i+'" aria-label="Remove '+E(a?.name||s?.name||key)+'">×</button>':'')+'</li>'
+  const a=ctx.catalog.assets.get(key),saved=imported?.sides[i].assets.find(x=>x.key===key),title=a?.name||saved?.name||key;
+  return '<li><span><strong>'+E(title)+'</strong><small>'+E(locked&&saved&&saved.salary!=null&&!sameTerms(saved,a)?dollars(saved.salary)+' / '+saved.years+' yr · Original proposal terms — '+(a?'current: '+assetDetails(a):'unavailable in current feed'):a?assetDetails(a):saved?.salary!=null?dollars(saved.salary)+' / '+saved.years+' yr · Original proposal terms':'Unavailable in current feed')+'</small></span>'+(!locked?'<button type="button" data-remove="'+E(key)+'" data-side="'+i+'" aria-label="Remove '+E(title)+'">Remove</button>':'')+'</li>'
  }).join('');
- return list?'<ul class="tc-selected">'+list+'</ul>':'<p class="tc-muted">No assets selected.</p>';
+ return list?'<ul class="tc-selected">'+list+'</ul>':'<p class="tc-empty">Select players or draft picks below.</p>';
+}
+function getOptions(i){
+ const q=search[i].trim().toLowerCase(),filter=filters[i],sort=sorts[i];
+ return [...ctx.catalog.assets.values()].filter(a=>a.owner===teams[i]&&(a.name+' '+(a.pos||'')+' '+a.kind).toLowerCase().includes(q)&&(filter==='all'||filter==='players'&&a.kind==='player'||filter==='picks'&&a.kind==='pick'||filter==='block'&&a.block||filter===a.pos)).sort((a,b)=>a.kind!==b.kind?(a.kind==='player'?-1:1):a.kind==='pick'?a.year-b.year||a.round-b.round||a.original-b.original:sort==='salary'?((b.salary??-1)-(a.salary??-1)||a.name.localeCompare(b.name)):sort==='years'?((b.years??-1)-(a.years??-1)||a.name.localeCompare(b.name)):a.name.localeCompare(b.name));
 }
 function optionsHTML(i){
- const q=search[i].trim().toLowerCase(),list=[...ctx.catalog.assets.values()].filter(a=>a.owner===teams[i]&&(a.name+' '+(a.pos||'')+' '+a.kind).toLowerCase().includes(q)).sort((a,b)=>a.kind===b.kind?(a.kind==='pick'?a.year-b.year||a.round-b.round||a.original-b.original:a.name.localeCompare(b.name)):a.kind==='player'?-1:1);
- if(!list.length)return '<p class="tc-muted">No matching available records.</p>';
- return list.map(a=>'<label class="tc-asset'+(!a.valid?' tc-disabled':'')+'"><input type="checkbox" data-key="'+E(a.key)+'" data-side="'+i+'" '+(selected[i].includes(a.key)?'checked':'')+' '+(locked||!a.valid?'disabled':'')+'><span><strong>'+E(a.name)+'</strong><small>'+E(assetDetails(a))+'</small>'+(!a.valid?'<small class="tc-warn">'+E(a.reason)+'</small>':'')+'</span></label>').join('');
+ const list=getOptions(i);
+ if(!list.length)return '<p class="tc-empty">No matching available records.</p>';
+ return list.map(a=>'<label class="tc-asset'+(!a.valid?' tc-disabled':'')+'"><input id="tc-asset-'+i+'-'+E(a.key.replace(/:/g,'-'))+'" type="checkbox" data-key="'+E(a.key)+'" data-side="'+i+'" '+(selected[i].includes(a.key)?'checked':'')+' '+(locked||!a.valid?'disabled':'')+'><span class="tc-asset-info"><strong>'+E(a.name)+'</strong><small>'+E(assetDetails(a))+'</small>'+(!a.valid?'<small class="tc-warn">'+E(a.reason)+'</small>':'')+'</span><span class="tc-asset-kind">'+E(a.kind==='pick'?'PICK':a.pos||'PLAYER')+'</span></label>').join('');
 }
 function teamPanel(i){
  const t=teams[i],options=[...ctx.catalog.teamMap.values()].map(x=>'<option value="'+x.id+'" '+(x.id===t?'selected':'')+'>'+E(x.name)+'</option>').join('');
- return '<section class="card tc-side"><label for="tc-team-'+i+'">Franchise '+(i===0?'A':'B')+' <select id="tc-team-'+i+'" '+(locked||counter?'disabled':'')+'>'+options+'</select></label><h3>'+E(teamName(t))+' sends</h3><div id="tc-selected-'+i+'">'+selectedHTML(i)+'</div><label for="tc-search-'+i+'">Search assets <input id="tc-search-'+i+'" value="'+E(search[i])+'" placeholder="Find a player or pick"></label><div class="tc-assets" id="tc-assets-'+i+'">'+optionsHTML(i)+'</div></section>';
+ const assets=selected[i].map(k=>ctx.catalog.assets.get(k)).filter(Boolean),players=assets.filter(a=>a.kind==='player'),picks=assets.filter(a=>a.kind==='pick');
+ const opt=(values,current)=>values.map(([v,l])=>'<option value="'+E(v)+'" '+(v===current?'selected':'')+'>'+E(l)+'</option>').join('');
+ return '<section class="card tc-side"><div class="tc-side-head"><label for="tc-team-'+i+'">Franchise '+(i===0?'A':'B')+' <select id="tc-team-'+i+'" '+(locked||counter?'disabled':'')+'>'+options+'</select></label><h3>'+E(teamName(t))+' sends</h3><span class="tc-count">'+players.length+' players · '+picks.length+' picks</span></div><div id="tc-selected-'+i+'" class="tc-package">'+selectedHTML(i)+'</div><div class="tc-picker"><label for="tc-search-'+i+'">Search assets <input id="tc-search-'+i+'" value="'+E(search[i])+'" placeholder="Find player or pick"></label><div class="tc-filters"><label>Asset type <select id="tc-filter-'+i+'">'+opt([['all','All assets'],['players','Players'],['QB','QB'],['RB','RB'],['WR','WR'],['TE','TE'],['picks','Draft picks'],['block','Trade block']],filters[i])+'</select></label><label>Sort players <select id="tc-sort-'+i+'">'+opt([['name','Name'],['salary','Salary'],['years','Contract length']],sorts[i])+'</select></label></div></div><div class="tc-assets" id="tc-assets-'+i+'">'+optionsHTML(i)+'</div></section>';
 }
 function capHTML(check){
  const body=check.results.map(r=>{
   const b=r.current,a=r.after;
-  const compare=(k,fn=dollars)=>'<tr><th scope="row">'+E(k)+'</th><td>'+E(fn(b?.[keys[k]]))+'</td><td>'+E(fn(a?.[keys[k]]))+'</td></tr>';
   const keys={'Salary obligations':'gross','IR relief':'relief','Adjusted cap':'adjusted','Available cap':'available','Total roster':'count'};
-  return '<section class="card"><h3>'+E(r.name)+'</h3><p class="'+(r.reconciled?'tc-good':'tc-warn')+'">'+(r.reconciled?'Current sheet totals reconcile':'Cap baseline needs review')+'</p><table class="tc-cap"><thead><tr><th>Impact</th><th>Before</th><th>After</th></tr></thead><tbody>'+compare('Salary obligations')+compare('IR relief')+compare('Adjusted cap')+compare('Available cap')+compare('Total roster',v=>int(v)?v:'—')+'</tbody></table><p class="tc-muted">MYCs after: '+(a?'4yr '+a.myc[4]+' / 3yr '+a.myc[3]+' / 2yr '+a.myc[2]:'—')+' · in-season overages permitted.</p></section>';
+  const compare=(k,fn=dollars)=>{const before=b?.[keys[k]],after=a?.[keys[k]],delta=int(before)&&int(after)?after-before:null,change=delta===null?'—':(delta>0?'+':'')+fn(delta);return '<tr><th scope="row">'+E(k)+'</th><td>'+E(fn(before))+'</td><td>'+E(fn(after))+'</td><td>'+E(change)+'</td></tr>'};
+  const metric=(label,old,next,fn)=>'<div><small>'+E(label)+'</small><strong>'+E(fn(next))+'</strong><span class="tc-muted">Before '+E(fn(old))+'</span></div>';
+  return '<section class="card tc-impact"><h3>'+E(r.name)+'</h3><div class="tc-metrics">'+metric('Cap room after trade',b?.available,a?.available,dollars)+metric('Roster after trade',b?.count,a?.count,v=>int(v)?v+' / 22':'—')+'</div><p class="'+(r.reconciled?'tc-good':'tc-warn')+'">'+(r.reconciled?'Current sheet totals reconcile':'Cap baseline needs review')+'</p><details id="tc-impact-'+E(r.team)+'"><summary>Full cap and contract breakdown</summary><div class="tc-cap-scroll"><table class="tc-cap"><thead><tr><th>Impact</th><th>Before</th><th>After</th><th>Change</th></tr></thead><tbody>'+compare('Salary obligations')+compare('IR relief')+compare('Adjusted cap')+compare('Available cap')+compare('Total roster',v=>int(v)?String(v):'—')+'</tbody></table></div><p class="tc-muted">MYCs after: '+(a?'4yr '+a.myc[4]+' / 3yr '+a.myc[3]+' / 2yr '+a.myc[2]:'—')+' · in-season overages permitted.</p></details></section>';
  }).join('');
  const list=[...check.structural,...check.issues];
  return '<div class="tc-grid">'+body+'</div><div class="tc-validation '+(check.ok?'tc-pass':'tc-review')+'" role="status"><strong>'+E(check.ok?'Projected cap and total roster checks pass':'Review required')+'</strong>'+(list.length?'<ul>'+list.map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>':'')+'<p>In-season model: $350 cap, two highest eligible OUT/IR salaries, 18–22 total players including IR. ESPN roster slots, locks, pending transactions and all commissioner requirements still need confirmation.</p></div>';
@@ -214,20 +221,22 @@ function draw(){
  defaultTeams();
  if(!ctx.catalog.teamMap.size){root.innerHTML='<p class="empty">League data is loading or unavailable. Trade proposals require roster and salary records.</p>';return}
  const v=currentCheck(),me=actor();
+ const openDetails=new Set([...root.querySelectorAll('details[open][id]')].map(x=>x.id));
  const scrolls=[0,1].map(i=>$('tc-assets-'+i)?.scrollTop||0);
  const focus=document.activeElement?.id,selection=focus&&root.contains(document.activeElement)&&typeof document.activeElement.selectionStart==='number'?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
- root.innerHTML='<div class="tc-top"><div><h2>Trade proposals</h2><p class="tc-muted">Build a two-franchise package, review contracts and cap impact, then exchange proposal links. Official trades stay with ESPN and the commissioner.</p></div><div class="tc-actions"><a href="#trade-calculator">Trade calculator</a><button type="button" id="tc-new">New trade</button></div></div>'
- +'<div class="card tc-import"><label for="tc-import">Open a proposal link or code</label><textarea id="tc-import" rows="2" placeholder="Paste a link or FFDL135 code">'+E(importText)+'</textarea><button id="tc-open" type="button">Open proposal</button></div>'
+ root.innerHTML='<div class="tc-top"><div><h2>Trade proposals</h2><p class="tc-muted">Build a package, review its impact, then share with the other owner. Official trades stay with ESPN and the commissioner.</p></div><div class="tc-actions"><a class="tc-link" href="#trade-calculator">Trade calculator</a><button type="button" id="tc-new">New trade</button></div></div>'
+ +'<details id="tc-import-panel" class="card tc-disclosure"'+(openDetails.has('tc-import-panel')?' open':'')+'><summary>Open a received proposal</summary><div class="tc-import"><label for="tc-import">Proposal link or code</label><textarea id="tc-import" rows="2" placeholder="Paste a link or FFDL135 code">'+E(importText)+'</textarea><button id="tc-open" type="button">Open proposal</button></div><p id="tc-import-error" role="status" class="tc-warn"></p></details>'
  +'<p class="tc-identity">'+E(me?'Detected ESPN franchise: '+teamName(me):'Public planning mode')+' · '+E(ctx.live?'Live sheet connected':'Snapshot / no live sheet')+'</p>'
- +reviewLabel()+'<div class="tc-grid">'+teamPanel(0)+teamPanel(1)+'</div>'
+ +reviewLabel()+'<div class="tc-stage-head"><h3>Trade package</h3><span class="tc-muted">Assets each team sends</span></div><div class="tc-grid tc-package-grid">'+teamPanel(0)+teamPanel(1)+'</div>'
  +'<label class="tc-note" for="tc-note">Offer note (optional)<textarea id="tc-note" maxlength="600" rows="2" '+(locked?'readonly':'')+'>'+E(note)+'</textarea></label>'
- +'<h3>Projected trade impact</h3>'+capHTML(v)+actionsHTML(v)
+ +'<div class="tc-stage-head"><h3>Projected trade impact</h3><span class="tc-muted">After exchange</span></div>'+capHTML(v)+'<section class="card tc-action-panel"><h3>'+(locked?'Proposal response':'Create proposal')+'</h3>'+actionsHTML(v)+'</section>'
  +'<p id="tc-message" role="status" class="tc-message">'+E(message)+'</p>'
  +(shareValue?'<section class="card"><label for="tc-copy-output">Shareable proposal link</label><textarea id="tc-copy-output" rows="3" readonly>'+E(shareValue)+'</textarea><button type="button" id="tc-copy">Copy link</button><details><summary>Proposal code</summary><textarea id="tc-code-output" rows="3" readonly>'+E('FFDL135:'+shareValue.split('#trade-proposal/')[1])+'</textarea><button type="button" id="tc-copy-code">Copy code</button></details>'+(shareText?'<label for="tc-summary-output">Shareable trade summary</label><textarea id="tc-summary-output" rows="6" readonly>'+E(shareText)+'</textarea><button type="button" id="tc-copy-summary">Copy summary</button>':'')+'</section>':'')
- +'<details class="card tc-local"><summary>Proposals saved on this browser</summary><p class="tc-muted">No shared inbox. Opening or copying a proposal does not notify the other owner.</p>'+journalHTML()+'</details>';
+ +'<details id="tc-local-panel" class="card tc-local"'+(openDetails.has('tc-local-panel')?' open':'')+'><summary>Proposals saved on this browser</summary><p class="tc-muted">No shared inbox. Opening or copying a proposal does not notify the other owner.</p>'+journalHTML()+'</details>';
  bind(v);
+ for(const id of openDetails)if($(id))$(id).open=true;
  for(let i=0;i<2;i++)if($('tc-assets-'+i))$('tc-assets-'+i).scrollTop=scrolls[i];
- if(selection&&$(focus)){ $(focus).focus();try{$(focus).setSelectionRange(...selection)}catch{}}
+ if(focus&&$(focus)){ $(focus).focus({preventScroll:true});if(selection)try{$(focus).setSelectionRange(...selection)}catch{}}
 }
 function publishStatus(s){message=s;if($('tc-message'))$('tc-message').textContent=s}
 async function copyText(value,field){
@@ -235,12 +244,12 @@ async function copyText(value,field){
  catch{const el=$(field);if(el){el.focus();el.select()}publishStatus('Clipboard unavailable. Select and copy the displayed text manually.')}
 }
 function reset(){
- imported=null;locked=false;counter=false;manualTeams=false;importText='';selected=[[],[]];search=['',''];note='';message='';shareValue='';shareText='';teams=[0,0];
+ imported=null;locked=false;counter=false;manualTeams=false;importText='';selected=[[],[]];search=['',''];filters=['all','all'];sorts=['name','name'];note='';message='';shareValue='';shareText='';teams=[0,0];
  if(location.hash!=='#trade-center')history.replaceState(null,'','#trade-center');lastHash=location.hash;draw()
 }
 function openProposal(p,changeHash=true){
  validate(p);if(ctx.catalog.teamMap.size&&p.season!==ctx.catalog.season)throw Error('This proposal belongs to a different season.');imported=p;
- importText='';teams=p.sides.map(s=>s.team);selected=p.sides.map(s=>s.assets.map(a=>a.key));note=p.note;search=['',''];locked=true;counter=false;manualTeams=true;message='';shareValue='';shareText='';
+ importText='';teams=p.sides.map(s=>s.team);selected=p.sides.map(s=>s.assets.map(a=>a.key));note=p.note;search=['',''];filters=['all','all'];sorts=['name','name'];locked=true;counter=false;manualTeams=true;message='';shareValue='';shareText='';
  if(changeHash)history.replaceState(null,'','#trade-proposal/'+encode(p));
  lastHash=location.hash;remember(p);draw()
 }
@@ -263,13 +272,16 @@ function make(stage){
 function bind(v){
  for(let i=0;i<2;i++){
   $('tc-team-'+i).onchange=e=>{const value=Number(e.target.value);if(value===teams[1-i]){publishStatus('Select two different franchises.');draw();return}teams[i]=value;selected[i]=[];manualTeams=true;shareValue='';shareText='';draw()};
-  $('tc-search-'+i).oninput=e=>{search[i]=e.target.value;$('tc-assets-'+i).innerHTML=optionsHTML(i);bindAssets()};
+  const updateOptions=()=>{$('tc-assets-'+i).innerHTML=optionsHTML(i);$('tc-assets-'+i).scrollTop=0;bindAssets()};
+  $('tc-search-'+i).oninput=e=>{search[i]=e.target.value;updateOptions()};
+  $('tc-filter-'+i).onchange=e=>{filters[i]=e.target.value;updateOptions()};
+  $('tc-sort-'+i).onchange=e=>{sorts[i]=e.target.value;updateOptions()};
  }
  bindAssets();
  $('tc-note').oninput=e=>{note=e.target.value;if(shareValue){shareValue='';shareText='';draw()}};
  $('tc-import').oninput=e=>{importText=e.target.value};
  $('tc-new').onclick=reset;
- $('tc-open').onclick=()=>{try{openProposal(decode($('tc-import').value))}catch(e){publishStatus(e.message)}};
+ $('tc-open').onclick=()=>{try{openProposal(decode($('tc-import').value))}catch(e){publishStatus(e.message);if($('tc-import-error'))$('tc-import-error').textContent=e.message}};
  if($('tc-draft'))$('tc-draft').onclick=()=>make('draft');
  if($('tc-offer'))$('tc-offer').onclick=()=>make('offer');
  if($('tc-counter'))$('tc-counter').onclick=()=>{locked=false;counter=true;message='';shareValue='';shareText='';draw()};
