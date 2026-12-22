@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-a85f1e5a59f2a7f17fd4",
+      "category": "Injuries",
+      "title": "DeMario Douglas: status updated to active",
+      "summary": "Team Hutchison's DeMario Douglas is now listed as active.",
+      "body": [
+        "The recorded status for DeMario Douglas changed from questionable to active.",
+        "Team Hutchison should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
+      ],
+      "publishedAt": "2026-12-22T00:12:50Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Status update",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-f45875c16524b2ea5fb9",
       "category": "Injuries",
       "title": "Kaden Wetjen: status updated to active",
@@ -149,5 +165,5 @@
   "lastSuccessfulSources": [
     "Sheet"
   ],
-  "checkedDate": "2026-12-21"
+  "checkedDate": "2026-12-22"
 }
