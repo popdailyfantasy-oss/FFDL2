@@ -2,6 +2,34 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-94287af3572d69aa798b",
+      "category": "Matchups",
+      "title": "League standings: Let Mahomies Cook tops the table",
+      "summary": "Let Mahomies Cook sits at 12-2-0; Gibbs Me That Ass leads in total fantasy points. See all 12 franchises.",
+      "body": [
+        "Let Mahomies Cook leads the displayed win/points-for ordering at 12-2-0. Gibbs Me That Ass has the highest recorded season points for (1935.08).",
+        "1. Let Mahomies Cook — 12-2-0 · 1848.72 points for.",
+        "2. Gibbs Me That Ass — 11-3-0 · 1935.08 points for.",
+        "3. Squietly Bijan’s Olive — 10-4-0 · 1592.22 points for.",
+        "4. Kashyyyk Wookiees — 9-5-0 · 1846.86 points for.",
+        "5. RIP Dart — 8-6-0 · 1465.30 points for.",
+        "6. Doso  Squad — 7-7-0 · 1548.20 points for.",
+        "7. Team Sullivan — 7-7-0 · 1348.32 points for.",
+        "8. Team Lionetti — 6-8-0 · 1454.52 points for.",
+        "9. No Regarretts — 4-10-0 · 1323.12 points for.",
+        "10. Ladd Zeppelin — 4-10-0 · 1301.38 points for.",
+        "11. Team Gardella — 3-11-0 · 1296.54 points for.",
+        "12. Team Hutchison — 3-11-0 · 1247.74 points for.",
+        "Ordered by wins, then recorded points for. This is a standings snapshot, not official playoff seeding or confirmation of specific matchup results."
+      ],
+      "publishedAt": "2026-12-22T06:41:05Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Standings report",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-a85f1e5a59f2a7f17fd4",
       "category": "Injuries",
       "title": "DeMario Douglas: status updated to active",
