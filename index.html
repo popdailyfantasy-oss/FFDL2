@@ -64,9 +64,10 @@ iframe{display:block;max-width:100%;background:#151515}
 <link rel="stylesheet" href="newsroom.css?v=13.2">
 <link rel="stylesheet" href="trade-center.css?v=13.5">
 <link rel="stylesheet" href="compliance.css?v=13.6">
+<link rel="stylesheet" href="offseason.css?v=14.0">
 </head>
 <body>
-<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.7 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
+<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V14.0 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
@@ -74,6 +75,7 @@ iframe{display:block;max-width:100%;background:#151515}
 <script src="newsroom.js?v=13.7"></script>
 <script src="trade-center.js?v=13.5"></script>
 <script src="compliance.js?v=13.6"></script>
+<script src="offseason.js?v=14.0"></script>
 <script>
 const FEED_URL='https://script.google.com/macros/s/AKfycbwuB36srY4wWkWz2QXqQ_bY7TeYkmNV-prkdJ8Qds-djBRn9hVvkFO46h1IXpe3yM-S/exec'; // Deployed Apps Script web feed; also used by the Insider workflow.
 const sections=[
@@ -82,7 +84,7 @@ const sections=[
   {title:'League Central',views:[['League Central','Standings','standings'],['Opposing Teams','Opposing Teams','opposing-teams'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Salary Cap','Salary cap','salary-cap'],['Compliance Center','Compliance','compliance'],['Rules','Rules','rules']]},
   {title:'Players',views:[['Player Database','Add players','players'],['Transactions','Transactions','transactions']]},
   {title:'Trades',views:[['Trade Center','Trade proposals','trade-center'],['Trade Block','Trade block','trade-block'],['Trade Calculator','Trade calculator','trade-calculator']]},
-  {title:'Draft & Offseason',views:[['Draft & Archives','Rookie draft','draft']]}
+  {title:'Draft & Offseason',views:[['Draft & Archives','Rookie draft','draft'],['Offseason Headquarters','Offseason HQ','offseason']]}
 ];
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -120,7 +122,7 @@ function go(target){
  const hash='#'+view[2];
  if(location.hash!==hash)history.pushState(null,'',hash);
  page=target;render();
- if(page==='My Franchise'||page==='Player Database'||page==='Trade Center'||page==='Compliance Center')requestSession();
+ if(page==='My Franchise'||page==='Player Database'||page==='Trade Center'||page==='Compliance Center'||page==='Offseason Headquarters')requestSession();
  if(page==='League News'&&window.FFDLNews)FFDLNews.showHeadlines();
 }
 for(const nav of [$('nav'),$('contextnav')])nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
@@ -276,7 +278,7 @@ function sessionLabel(){
 }
 function updateSessionUI(){
  if($('sessionHeader'))$('sessionHeader').textContent=sessionLabel();
- if(page==='My Franchise'||page==='Trade Center'||page==='Compliance Center'||page==='Opposing Teams')render();
+ if(page==='My Franchise'||page==='Trade Center'||page==='Compliance Center'||page==='Opposing Teams'||page==='Offseason Headquarters')render();
  else if(page==='Player Database'&&$('espn-add-link'))$('espn-add-link').href=addURL();
 }
 function validSession(data){
@@ -384,6 +386,12 @@ function unifiedFranchise(){
 
 function render(){
  renderNavigation();
+ if(page==='Offseason Headquarters'){
+  if(!$('offseason-center'))$('main').innerHTML='<div id="offseason-center"></div>';
+  if(window.FFDLOffseason)FFDLOffseason.mount($('offseason-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load});
+  else $('offseason-center').textContent='Offseason Headquarters files unavailable. Please refresh or contact the commissioner.';
+  return;
+ }
  if(page==='Compliance Center'){
   if(!$('compliance-center'))$('main').innerHTML='<div id="compliance-center"></div>';
   if(window.FFDLCompliance)FFDLCompliance.mount($('compliance-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load});
@@ -404,7 +412,7 @@ function render(){
   return;
  }
  let h='<h2>'+esc(page==='League Central'?'League Central':page==='Draft & Archives'?'Draft & Offseason':page==='My Franchise'?'My Team':page==='Player Database'?'Players':page)+'</h2>';
- if(page==='My Franchise'){h+=sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a></p>'+unifiedFranchise()}
+ if(page==='My Franchise'){h+=sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a> <a class="action-link" href="#offseason">Offseason preview →</a></p>'+unifiedFranchise()}
  else if(page==='Player Database'){h+=playersView()}
  else if(page==='Trade Calculator'){h+='<p>Experimental valuations · <a href="trade.html" target="_blank" rel="noopener">Open full screen</a></p><iframe title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>'}
  else if(!d){h+='<p role="status">League data is loading or unavailable. FFDL II Insider and the Franchise Manager remain accessible.</p>'}
@@ -459,7 +467,7 @@ async function load(){
  }catch(e){}
  try{
   feedIsLive=live;
-  if(!live&&d){if(page==='My Franchise'||page==='Trade Center'||page==='Compliance Center'||page==='Opposing Teams')render();$('status').textContent='Refresh failed · retaining previous data · source sync: '+(d.sourceUpdated||'unknown');return}
+  if(!live&&d){if(page==='My Franchise'||page==='Trade Center'||page==='Compliance Center'||page==='Opposing Teams'||page==='Offseason Headquarters')render();$('status').textContent='Refresh failed · retaining previous data · source sync: '+(d.sourceUpdated||'unknown');return}
   if(!live){
    try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('Snapshot unavailable');const x=await r.json();if(!validData(x))throw Error('Invalid snapshot');d=x;}
    catch(e){$('status').textContent='Unable to load league data';return}

@@ -1,0 +1,30 @@
+/* FFDL II Offseason Headquarters */
+#offseason-center{--os-gold:#d6b76e;--os-muted:#b8b8b8;--os-green:#9cdbad;--os-amber:#f2ce82;--os-red:#ffaaa0}
+#offseason-center .os-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin:0 0 12px}
+#offseason-center .os-heading h2,#offseason-center .os-heading h3{margin:0}
+#offseason-center .os-heading p{margin:7px 0 0}
+#offseason-center .os-banner{border-left:4px solid var(--os-gold);background:#2d271c;padding:14px 16px;margin:12px 0}
+#offseason-center .os-banner strong{color:var(--os-gold);font-size:.92rem}
+#offseason-center .os-banner p{margin:6px 0 0;color:#ded9cf}
+#offseason-center .os-source{font-size:.82rem;color:var(--os-muted);overflow-wrap:anywhere}
+#offseason-center .os-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px}
+#offseason-center .os-metric{border-top:3px solid var(--os-gold);padding:14px;min-width:0}
+#offseason-center .os-metric .big{font-size:1.6rem;line-height:1.3;margin-top:6px;font-variant-numeric:tabular-nums}
+#offseason-center .os-badge{display:inline-block;padding:4px 8px;border:1px solid currentColor;border-radius:4px;font-size:.78rem;font-weight:700;white-space:nowrap}
+#offseason-center .os-good{color:var(--os-green);background:#1d3023}
+#offseason-center .os-neutral{color:#c3c3c3;background:#292929}
+#offseason-center .os-warn{color:var(--os-amber)}
+#offseason-center .os-alert{color:var(--os-red);font-weight:700}
+#offseason-center .os-review{color:var(--os-amber);border:1px solid #79613d;background:#2f291f;padding:12px;margin:12px 0}
+#offseason-center .os-review ul{margin:8px 0 0;padding-left:20px;font-size:.9rem;line-height:1.6}
+#offseason-center .os-team{background:transparent;border:0;color:var(--os-gold);font:inherit;font-weight:700;text-align:left;padding:4px 0;white-space:nowrap}
+#offseason-center .os-team[aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+#offseason-center .os-table{min-width:950px}
+#offseason-center .os-detail{padding:18px;margin:12px 0 24px}
+#offseason-center .os-detail h3:not(.os-heading h3){margin-top:22px}
+#offseason-center .os-detail .scroll{margin-bottom:14px}
+#offseason-center .os-rfa{padding-top:6px;border-top:1px solid var(--border)}
+#offseason-center .os-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 16px;margin:12px 0}
+#offseason-center .os-filters label{display:flex;flex-direction:column;align-items:flex-start;font-size:.85rem;gap:5px}
+#offseason-center .os-filters input{max-width:100%}
+@media(max-width:720px){#offseason-center .os-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#offseason-center .os-metric{padding:12px}#offseason-center .os-metric .big{font-size:1.3rem}#offseason-center .os-detail{padding:12px}#offseason-center .os-filters label{width:100%}#offseason-center .os-filters select,#offseason-center .os-filters input{width:100%}}
