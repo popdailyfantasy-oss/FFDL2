@@ -62,21 +62,23 @@ iframe{display:block;max-width:100%;background:#151515}
 </style>
 <link rel="stylesheet" href="newsroom.css?v=13.2">
 <link rel="stylesheet" href="trade-center.css?v=13.5">
+<link rel="stylesheet" href="compliance.css?v=13.6">
 </head>
 <body>
-<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.5 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
+<header><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V13.6 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
 <footer>FFDL II · <a href="https://fantasy.espn.com/football/league?leagueId=25556">ESPN league</a> · Commissioner administration remains in the private Google Sheet.</footer>
 <script src="newsroom.js?v=13.2"></script>
 <script src="trade-center.js?v=13.5"></script>
+<script src="compliance.js?v=13.6"></script>
 <script>
 const FEED_URL='https://script.google.com/macros/s/AKfycbwuB36srY4wWkWz2QXqQ_bY7TeYkmNV-prkdJ8Qds-djBRn9hVvkFO46h1IXpe3yM-S/exec'; // Deployed Apps Script web feed; also used by the Insider workflow.
 const sections=[
   {title:'FFDL II Insider',views:[['League News','Newsroom','news']]},
   {title:'My Team',views:[['My Franchise','Franchise overview','franchise']]},
-  {title:'League Central',views:[['League Central','Standings','standings'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Salary Cap','Salary cap','salary-cap'],['Rules','Rules','rules']]},
+  {title:'League Central',views:[['League Central','Standings','standings'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Salary Cap','Salary cap','salary-cap'],['Compliance Center','Compliance','compliance'],['Rules','Rules','rules']]},
   {title:'Players',views:[['Player Database','Add players','players'],['Transactions','Transactions','transactions']]},
   {title:'Trades',views:[['Trade Center','Trade proposals','trade-center'],['Trade Block','Trade block','trade-block'],['Trade Calculator','Trade calculator','trade-calculator']]},
   {title:'Draft & Offseason',views:[['Draft & Archives','Rookie draft','draft']]}
@@ -117,7 +119,7 @@ function go(target){
  const hash='#'+view[2];
  if(location.hash!==hash)history.pushState(null,'',hash);
  page=target;render();
- if(page==='My Franchise'||page==='Player Database'||page==='Trade Center')requestSession();
+ if(page==='My Franchise'||page==='Player Database'||page==='Trade Center'||page==='Compliance Center')requestSession();
  if(page==='League News'&&window.FFDLNews)FFDLNews.showHeadlines();
 }
 for(const nav of [$('nav'),$('contextnav')])nav.addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
@@ -270,7 +272,7 @@ function sessionLabel(){
 }
 function updateSessionUI(){
  if($('sessionHeader'))$('sessionHeader').textContent=sessionLabel();
- if(page==='My Franchise'||page==='Trade Center')render();
+ if(page==='My Franchise'||page==='Trade Center'||page==='Compliance Center')render();
  else if(page==='Player Database'&&$('espn-add-link'))$('espn-add-link').href=addURL();
 }
 function validSession(data){
@@ -378,6 +380,12 @@ function unifiedFranchise(){
 
 function render(){
  renderNavigation();
+ if(page==='Compliance Center'){
+  if(!$('compliance-center'))$('main').innerHTML='<div id="compliance-center"></div>';
+  if(window.FFDLCompliance)FFDLCompliance.mount($('compliance-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load});
+  else $('compliance-center').textContent='Compliance Center files unavailable. Please refresh or contact the commissioner.';
+  return;
+ }
  if(page==='Trade Center'){
   if(!$('trade-center'))$('main').innerHTML='<div id="trade-center"></div>';
   if(window.FFDLTrade)FFDLTrade.mount($('trade-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load,recheck:()=>requestSession(true)});
@@ -444,7 +452,7 @@ async function load(){
  }catch(e){}
  try{
   feedIsLive=live;
-  if(!live&&d){if(page==='My Franchise'||page==='Trade Center')render();$('status').textContent='Refresh failed · retaining previous data · source sync: '+(d.sourceUpdated||'unknown');return}
+  if(!live&&d){if(page==='My Franchise'||page==='Trade Center'||page==='Compliance Center')render();$('status').textContent='Refresh failed · retaining previous data · source sync: '+(d.sourceUpdated||'unknown');return}
   if(!live){
    try{const r=await fetch('data.json',{cache:'no-store'});if(!r.ok)throw Error('Snapshot unavailable');const x=await r.json();if(!validData(x))throw Error('Invalid snapshot');d=x;}
    catch(e){$('status').textContent='Unable to load league data';return}
