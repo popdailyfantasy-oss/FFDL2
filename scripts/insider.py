@@ -44,6 +44,9 @@ def stamp(x):
 def item_text(x):
     return str(x or "").strip()
 
+def injury_status(x):
+    return {"O":"OUT","IR":"INJURY_RESERVE","Q":"QUESTIONABLE","D":"DOUBTFUL"}.get(item_text(x).upper(),item_text(x).upper())
+
 def label(x):
     return x.replace("_", " ").lower()
 
@@ -62,7 +65,7 @@ def write(path, val):
     tmp.replace(path)
 
 def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent":"FFDL-II-Insider/13.2", "Accept":"application/json"}), timeout=35) as response:
+    with urlopen(Request(url, headers={"User-Agent":"FFDL-II-Insider/13.7", "Accept":"application/json"}), timeout=35) as response:
         data = response.read(12_000_001)
         if len(data)>12_000_000: raise ValueError("Response too large")
         return json.loads(data)
@@ -92,19 +95,98 @@ class News:
         self.articles[uid]=a; self.added+=1
 
     def injuries(self, roster, source, revision):
+        # Track every designation, but publish only significant deterioration.
+        # One article per Eastern calendar day, revised in place; no historical backfill.
         track=self.state.setdefault("injuries",{})
         previous=track.get("players",{}) if track.get("source")==source else {}
+        day=self.now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        digest_state=self.state.get("injuryDigest",{})
+        changes=digest_state.get("changes",{}) if digest_state.get("day")==day else {}
+        serious={"OUT","INJURY_RESERVE","SUSPENSION","SUSPENDED","PHYSICALLY_UNABLE_TO_PERFORM","PUP","NON_FOOTBALL_INJURY","NON_FOOTBALL_ILLNESS"}
+        severity={**{k:0 for k in GOOD|{"PROBABLE","DAY_TO_DAY"}}, "QUESTIONABLE":1,"DOUBTFUL":2,**{k:3 for k in serious}}
+        severity["INJURY_RESERVE"]=4
+        changed=False
         for pid, rec in roster.items():
             old=previous.get(pid)
-            current=rec["status"]
-            if not old or old["status"]==current or current not in KNOWN or old["status"] not in KNOWN: continue
-            player, team = rec["name"], rec["team"]
-            self.publish(["injury",pid,current,revision],"Injuries",f"{player}: status updated to {label(current)}",
-                f"{team}'s {player} is now listed as {label(current)}.",[
-                f"The recorded status for {player} changed from {label(old['status'])} to {label(current)}.",
-                f"{team} should check ESPN for lineup eligibility and any subsequent updates. This report reflects the listed designation, not a diagnosis or a return timetable."
-                ],source,breaking=current in {"OUT","INJURY_RESERVE"},kind="Status update")
+            current=injury_status(rec["status"])
+            before=injury_status(old["status"]) if old else ""
+            if not old or current not in severity or before not in severity: continue
+            if severity[current]<=severity[before] or current=="QUESTIONABLE": continue
+            reasons=[]
+            if source==ESPN_SOURCE:
+                same_week=rec.get("week") is not None and rec.get("week")==old.get("week")
+                if rec.get("starter") or (same_week and old.get("starter")):
+                    reasons.append("listed in the current or earlier same-week starting lineup")
+                threshold=18 if rec.get("position")=="QB" else 12
+                projections=[v for v in [rec.get("projection"),old.get("projection") if same_week else None] if isinstance(v,(int,float)) and math.isfinite(v)]
+                if projections and max(projections)>=threshold:
+                    reasons.append(f"ESPN weekly projection reached {max(projections):.1f} points")
+            elif current in {"OUT","INJURY_RESERVE"} and rec.get("highSalary"):
+                reasons.append("among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable)")
+            if not reasons: continue
+            changes[pid]={"player":rec["name"],"team":rec["team"],"before":before,"after":current,"reasons":reasons,"source":source}
+            changed=True
         track.update({"source":source,"players":roster})
+        if not changed:return
+        self.state["injuryDigest"]={"day":day,"changes":changes}
+        items=sorted(changes.values(),key=lambda x:(-severity.get(x["after"],0),x["player"].casefold()))
+        first=items[0]; count=len(items)
+        title=(f"{first['player']}: {label(first['after'])}" if count==1 else f"Injury report: {first['player']} and {count-1} other notable update"+("s" if count>2 else ""))
+        body=[f"{x['team']} — {x['player']}: {label(x['before'])} to {label(x['after'])}. Coverage basis: {'; '.join(x['reasons'])}." for x in items]
+        body.append("Only significant worsening designations are included. Status is not a diagnosis or a return timetable. Check ESPN before setting lineups.")
+        self.publish(["injury-digest",day],"Injuries",title,
+            f"{count} significant status change"+("s" if count!=1 else "")+" reported today across FFDL II.",
+            body,"; ".join(sorted({x["source"] for x in items})),
+            breaking=any(x["after"] in {"OUT","INJURY_RESERVE"} for x in items),kind="Daily injury report",revise=True)
+
+    def standings(self,data,teams):
+        # Sheet has actual cumulative records, but no confirmed matchup pairings.
+        records={}
+        try:
+            for r in data["teams"]:
+                tid=ident(r[0]); w,l,t=(number(v) for v in r[2:5]); pf=number(r[5])
+                if any(v<0 or int(v)!=v for v in (w,l,t)) or pf<0: return
+                records[tid]={"name":teams[tid],"w":int(w),"l":int(l),"t":int(t),"pf":pf}
+        except (KeyError,TypeError,ValueError,IndexError): return
+        if len(records)!=12 or sum(r["w"] for r in records.values())!=sum(r["l"] for r in records.values()) or sum(r["t"] for r in records.values())%2: return
+        previous=self.state.get("standings",{})
+        if previous and any(tid not in previous or any(r[k]<previous[tid][k] for k in ("w","l","t")) for tid,r in records.items()):return
+        key=sorted((tid,r["w"],r["l"],r["t"]) for tid,r in records.items())
+        changed=not previous or any(any(r[k]!=previous[tid][k] for k in ("w","l","t")) for tid,r in records.items())
+        if not changed:return
+        order=sorted(records.values(),key=lambda r:(-r["w"],-r["pf"],r["name"].casefold()))
+        leader=order[0]; points=max(order,key=lambda r:r["pf"])
+        def rec(r):return f"{r['w']}-{r['l']}-{r['t']}"
+        body=[f"{leader['name']} leads the displayed win/points-for ordering at {rec(leader)}. {points['name']} has the highest recorded season points for ({points['pf']:.2f})."]
+        if previous:
+            updates=[f"{r['name']}: {rec(previous[tid])} to {rec(r)}" for tid,r in records.items() if any(r[k]!=previous[tid][k] for k in ("w","l","t"))]
+            body.append("Record changes since the last published standings report: "+ "; ".join(updates)+".")
+        body.extend([f"{i+1}. {r['name']} — {rec(r)} · {r['pf']:.2f} points for." for i,r in enumerate(order)])
+        body.append("Ordered by wins, then recorded points for. This is a standings snapshot, not official playoff seeding or confirmation of specific matchup results.")
+        self.publish(["standings",key],"Matchups",f"League standings: {leader['name']} tops the table",
+            f"{leader['name']} sits at {rec(leader)}; {points['name']} leads in total fantasy points. See all 12 franchises.",body,SHEET,False,"Standings report")
+        self.state["standings"]=records
+
+    def roster_activity(self, roster, prior, updated, complete):
+        # Compare only complete count-reconciled sheet snapshots; never infer waiver/trade method.
+        if not prior or not prior.get("rosterComplete") or not complete:return
+        before=prior.get("roster",{})
+        day=self.now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+        daily=self.state.get("rosterDigest",{})
+        changes=daily.get("changes",{}) if daily.get("day")==day else {}
+        new=0
+        for action,ids,source in (("Added to roster",roster.keys()-before.keys(),roster),("No longer on roster",before.keys()-roster.keys(),before)):
+            for pid in sorted(ids):
+                r=source[pid];key=digest(action,pid,r["teamId"],iso(updated))
+                if key in changes:continue
+                changes[key]=f"{r['team']} — {r['name']}: {action.lower()}."
+                new+=1
+        if not new:return
+        self.state["rosterDigest"]={"day":day,"changes":changes}
+        self.publish(["roster-digest",day],"Roster Moves","Around the league: roster activity",
+            f"{len(changes)} roster entries or departures recorded today.",
+            list(changes.values())+["These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."],
+            SHEET,False,"Roster activity",revise=True)
 
     def sheet(self, data, injury_fallback):
         if data.get("schema")!=1 or int(data.get("season",0))!=self.season: raise ValueError("Wrong sheet schema or season")
@@ -121,8 +203,13 @@ class News:
             pid,tid=ident(r[0]),ident(r[1])
             if tid not in teams or pid in roster or not item_text(r[2]): raise ValueError("Invalid player mapping")
             counts[tid]+=1
-            roster[pid]={"name":item_text(r[2]),"team":teams[tid],"teamId":tid,"status":item_text(r[6]).upper()}
+            roster[pid]={"name":item_text(r[2]),"team":teams[tid],"teamId":tid,"status":item_text(r[6]).upper(),"salary":r[5] if isinstance(r[5],(int,float)) and math.isfinite(r[5]) else None}
         if not all(counts.values()): raise ValueError("Incomplete sheet roster")
+        for tid in teams:
+            members=[r for r in roster.values() if r["teamId"]==tid and r["salary"] is not None]
+            top=sorted(members,key=lambda r:-r["salary"])[:5]
+            for rec in top:
+                if rec["salary"]>=10: rec["highSalary"]=True
         event_rows=data.get("events")
         if not isinstance(event_rows,list): raise ValueError("Missing event list")
         keys=[]; confirmed=set()
@@ -179,7 +266,11 @@ class News:
                            "Contract length may be assigned after the draft; refer to the league sheet for official terms."],SHEET,False,"Draft selection")
                 except (TypeError,ValueError,IndexError): continue
             draft={**draft,**updated_draft}; draft_ready=True
-        self.state["sheet"]={"updated":iso(updated),"roster":roster,"events":sorted(set(keys)|set(prior["events"] if prior else [])),"draft":draft,"draftReady":draft_ready}
+        complete=all(len(r)>7 and r[7]==counts.get(ident(r[0])) for r in data["teams"])
+        complete=complete and all(len(r)>10 and r[10]==r[1] for r in data["players"] if len(r)>=10 and r[9]=="ACTIVE")
+        self.roster_activity(roster,prior,updated,complete)
+        self.state["sheet"]={"rosterComplete":complete,"updated":iso(updated),"roster":roster,"events":sorted(set(keys)|set(prior["events"] if prior else [])),"draft":draft,"draftReady":draft_ready}
+        self.standings(data,teams)
         if injury_fallback: self.injuries(roster,SHEET,iso(updated))
 
     def espn(self,data):
@@ -254,7 +345,16 @@ class News:
                 for e in entries:
                     p=e["playerPoolEntry"]["player"]; pid=ident(p["id"])
                     if pid in roster or not item_text(p["fullName"]): raise ValueError("Invalid ESPN roster")
-                    roster[pid]={"name":p["fullName"],"team":teams[tid],"teamId":tid,"status":item_text(p.get("injuryStatus")).upper()}
+                    week=data.get("scoringPeriodId")
+                    projection=None
+                    for stat in p.get("stats",[]) or []:
+                        if isinstance(stat,dict) and week is not None and stat.get("seasonId")==self.season and stat.get("scoringPeriodId")==week and stat.get("statSourceId")==1 and stat.get("statSplitTypeId")==1:
+                            try: projection=number(stat.get("appliedTotal"))
+                            except ValueError: pass
+                            break
+                    position={1:"QB",2:"RB",3:"WR",4:"TE"}.get(p.get("defaultPositionId"),"")
+                    roster[pid]={"name":p["fullName"],"team":teams[tid],"teamId":tid,"status":item_text(p.get("injuryStatus")).upper(),
+                        "week":week,"starter":e.get("lineupSlotId") in {0,2,4,6,23},"projection":projection,"position":position}
         except (KeyError,TypeError,ValueError): return False
         if not roster or not all(r["status"] for r in roster.values()): return False
         self.injuries(roster,ESPN_SOURCE,iso(self.now)); return True
