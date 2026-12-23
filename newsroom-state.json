@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-22T20:21:05Z",
+    "updated": "2026-12-23T00:36:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -379,7 +379,7 @@
         "name": "Xavier Hutchinson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9.4
       },
       "4428331": {
@@ -766,7 +766,7 @@
         "name": "Antonio Williams",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 13.2
       },
       "4683151": {
@@ -924,7 +924,7 @@
         "name": "Aaron Jones Sr.",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 25
       },
       "4702559": {
@@ -975,7 +975,7 @@
         "name": "T.J. Hockenson",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 9.6
       },
       "4426338": {
@@ -1092,7 +1092,7 @@
         "name": "Stefon Diggs",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 9.4
       },
       "4686658": {
@@ -1402,7 +1402,7 @@
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 27,
         "highSalary": true
       },
@@ -1541,7 +1541,7 @@
         "name": "Christian Watson",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 14
       },
       "3916148": {
@@ -1693,7 +1693,7 @@
         "name": "Dallas Goedert",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 13
       },
       "4432577": {
@@ -1707,7 +1707,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 11
       },
       "4430656": {
@@ -2424,7 +2424,7 @@
         "name": "Xavier Hutchinson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 9.53944538,
@@ -2954,7 +2954,7 @@
         "name": "Antonio Williams",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
         "projection": 8.75119578,
@@ -3174,7 +3174,7 @@
         "name": "Aaron Jones Sr.",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
         "projection": 10.53124677,
@@ -3244,7 +3244,7 @@
         "name": "T.J. Hockenson",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
         "projection": 11.5672082,
@@ -3404,7 +3404,7 @@
         "name": "Stefon Diggs",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
         "projection": 10.37108174,
@@ -3834,7 +3834,7 @@
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 15.05207807,
@@ -4024,7 +4024,7 @@
         "name": "Christian Watson",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
         "projection": 16.29861208,
@@ -4234,7 +4234,7 @@
         "name": "Dallas Goedert",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 7.54064584,
@@ -4254,7 +4254,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
         "projection": 15.14882856,
