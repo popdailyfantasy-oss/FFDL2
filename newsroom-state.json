@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-23T14:21:06Z",
+    "updated": "2026-12-23T20:06:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -256,14 +256,13 @@
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "INJURY_RESERVE",
-        "salary": 28,
-        "highSalary": true
+        "salary": 28
       },
       "4242355": {
         "name": "Jake Ferguson",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "QUESTIONABLE",
+        "status": "INJURY_RESERVE",
         "salary": 17.7
       },
       "4241985": {
@@ -288,6 +287,14 @@
         "status": "ACTIVE",
         "salary": 16
       },
+      "4241474": {
+        "name": "Brian Robinson Jr.",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE",
+        "salary": 30,
+        "highSalary": true
+      },
       "4688380": {
         "name": "Cam Ward",
         "team": "Squietly Bijan’s Olive",
@@ -299,7 +306,7 @@
         "name": "Bucky Irving",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 44,
         "highSalary": true
       },
@@ -674,13 +681,6 @@
         "status": "ACTIVE",
         "salary": 13
       },
-      "4360635": {
-        "name": "Chig Okonkwo",
-        "team": "Let Mahomies Cook",
-        "teamId": "5",
-        "status": "ACTIVE",
-        "salary": 9.6
-      },
       "4600981": {
         "name": "Pat Bryant",
         "team": "Let Mahomies Cook",
@@ -709,12 +709,26 @@
         "status": "ACTIVE",
         "salary": 15
       },
-      "3054850": {
-        "name": "Alvin Kamara",
+      "4686728": {
+        "name": "Gunnar Helm",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
-        "salary": 8.4
+        "salary": 15
+      },
+      "4360516": {
+        "name": "Tyrone Tracy Jr.",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE",
+        "salary": 9
+      },
+      "4429299": {
+        "name": "Tahj Brooks",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE",
+        "salary": 9
       },
       "4040715": {
         "name": "Jalen Hurts",
@@ -1202,7 +1216,7 @@
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 22
       },
       "4360761": {
@@ -1318,7 +1332,7 @@
         "name": "Colston Loveland",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 14.2
       },
       "4572680": {
@@ -1749,11 +1763,13 @@
       "0dc9206f02fd9d0d17e1",
       "0e8468a2d417bdede241",
       "0f85b23574366a48dc63",
+      "117eefe83e4c6697165e",
       "158d922fe93dbca6b6c0",
       "1853ce429eea9c940ab8",
       "1a48f19a31af5d89fa1a",
       "1bfbf4f424c56e88c722",
       "1d2fd0cbcaa9ca9b074c",
+      "1efd328582faabe1d0a6",
       "2112388113f570c8059e",
       "237956a5200d43fb209a",
       "266135aa57fc1993d7ce",
@@ -1781,6 +1797,7 @@
       "5c7cc6979ead742c0f0b",
       "6171d87c81f28e8b9980",
       "62d1f5c92368b6be9a23",
+      "658d216dd0de9fe020ac",
       "67563b1afcdb7c388081",
       "68257179193ab7eee599",
       "6a6d0113a5b6345fc7a7",
@@ -1806,6 +1823,7 @@
       "8e13bb6fd2a1ecc628df",
       "8e9cc8acc1049f3389f7",
       "9061832f8a37364e6187",
+      "92ba9db3a471116a3f9e",
       "94141712bd7ae5229457",
       "9757ec750c3ab2366dff",
       "991d858ac64a1b12ed5c",
@@ -1815,6 +1833,7 @@
       "a0c1a4d32f40d3c60618",
       "a46fe3b58172e447a652",
       "a51cd455bd74fdf0e591",
+      "a5e8121c0234ee8b7bda",
       "a9b00b5e8bd38133436f",
       "aea11c14a17baa5d7f8c",
       "af8710f23f43263d7af0",
@@ -1852,6 +1871,7 @@
       "f65733f6b15364469d2f",
       "f8281a9dc15a53377f55",
       "fa5944cab3d302e1ac4d",
+      "fa99fda74b9ac8c4e98c",
       "fbe61aea1960d882bba5",
       "fc46bec065db2317ad17"
     ],
@@ -1927,7 +1947,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 12.221909,
+        "projection": 12.2218479,
         "position": "RB"
       },
       "4870808": {
@@ -1937,7 +1957,7 @@
         "status": "INJURY_RESERVE",
         "week": 16,
         "starter": false,
-        "projection": 9.64948763,
+        "projection": 9.64948893,
         "position": "RB"
       },
       "4262921": {
@@ -1957,7 +1977,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 8.08457207,
+        "projection": 8.08457214,
         "position": "WR"
       },
       "4431459": {
@@ -1967,7 +1987,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 10.18298609,
+        "projection": 10.18298523,
         "position": "TE"
       },
       "4702555": {
@@ -1997,7 +2017,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 11.6595382,
+        "projection": 11.19348508,
         "position": "RB"
       },
       "4685247": {
@@ -2027,7 +2047,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 15.66373874,
+        "projection": 15.6636915,
         "position": "RB"
       },
       "4701936": {
@@ -2037,7 +2057,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 16.50683533,
+        "projection": 16.50549311,
         "position": "WR"
       },
       "14880": {
@@ -2057,7 +2077,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 7.46878302,
+        "projection": 7.46878643,
         "position": "WR"
       },
       "4879194": {
@@ -2077,7 +2097,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.00726501,
+        "projection": 8.00726881,
         "position": "WR"
       },
       "4685246": {
@@ -2137,7 +2157,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 15.33530728,
+        "projection": 15.33533382,
         "position": "RB"
       },
       "4432710": {
@@ -2157,7 +2177,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 13.27816174,
+        "projection": 12.4717477,
         "position": "WR"
       },
       "4612826": {
@@ -2206,7 +2226,7 @@
         "teamId": "2",
         "status": "ACTIVE",
         "week": 16,
-        "starter": true,
+        "starter": false,
         "projection": 5.09108404,
         "position": "RB"
       },
@@ -2237,7 +2257,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 8.82989575,
+        "projection": 8.82696965,
         "position": "WR"
       },
       "4586312": {
@@ -2257,17 +2277,17 @@
         "status": "INJURY_RESERVE",
         "week": 16,
         "starter": false,
-        "projection": 11.84937236,
+        "projection": 11.84940599,
         "position": "WR"
       },
       "4242355": {
         "name": "Jake Ferguson",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "QUESTIONABLE",
+        "status": "INJURY_RESERVE",
         "week": 16,
         "starter": false,
-        "projection": 4.54020706,
+        "projection": 0.0,
         "position": "TE"
       },
       "4241985": {
@@ -2276,8 +2296,8 @@
         "teamId": "2",
         "status": "ACTIVE",
         "week": 16,
-        "starter": false,
-        "projection": 6.70407348,
+        "starter": true,
+        "projection": 6.70406444,
         "position": "RB"
       },
       "4567750": {
@@ -2300,6 +2320,16 @@
         "projection": 12.8469488,
         "position": "QB"
       },
+      "4241474": {
+        "name": "Brian Robinson Jr.",
+        "team": "Ladd Zeppelin",
+        "teamId": "2",
+        "status": "ACTIVE",
+        "week": 16,
+        "starter": false,
+        "projection": 5.3776955,
+        "position": "RB"
+      },
       "4688380": {
         "name": "Cam Ward",
         "team": "Squietly Bijan’s Olive",
@@ -2314,7 +2344,7 @@
         "name": "Bucky Irving",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "week": 16,
         "starter": false,
         "projection": 0.0,
@@ -2347,7 +2377,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 0.98892573,
+        "projection": 0.98883085,
         "position": "RB"
       },
       "4870653": {
@@ -2367,7 +2397,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 13.24788261,
+        "projection": 13.15584242,
         "position": "WR"
       },
       "4362249": {
@@ -2387,7 +2417,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 18.60704915,
+        "projection": 18.6146117,
         "position": "RB"
       },
       "4361411": {
@@ -2427,7 +2457,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 9.53944538,
+        "projection": 9.53638754,
         "position": "WR"
       },
       "4428331": {
@@ -2437,7 +2467,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.83406353,
+        "projection": 8.83406491,
         "position": "WR"
       },
       "4361370": {
@@ -2457,7 +2487,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 7.35359683,
+        "projection": 7.35359573,
         "position": "TE"
       },
       "3126486": {
@@ -2467,7 +2497,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 12.63283101,
+        "projection": 12.63283663,
         "position": "WR"
       },
       "4887558": {
@@ -2487,7 +2517,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 17.94887489,
+        "projection": 17.9488611,
         "position": "RB"
       },
       "4429025": {
@@ -2507,7 +2537,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 17.90666775,
+        "projection": 17.83494242,
         "position": "QB"
       },
       "4569987": {
@@ -2577,7 +2607,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 16.25511559,
+        "projection": 16.27767899,
         "position": "RB"
       },
       "4239993": {
@@ -2657,7 +2687,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 13.27911877,
+        "projection": 13.27903377,
         "position": "RB"
       },
       "5083754": {
@@ -2667,7 +2697,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 7.26632194,
+        "projection": 7.89649132,
         "position": "WR"
       },
       "4710855": {
@@ -2727,7 +2757,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 13.06789083,
+        "projection": 13.06350469,
         "position": "WR"
       },
       "4361307": {
@@ -2747,7 +2777,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 18.24310532,
+        "projection": 18.24302678,
         "position": "RB"
       },
       "4428209": {
@@ -2777,7 +2807,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 3.14560665,
+        "projection": 3.11756748,
         "position": "WR"
       },
       "4912218": {
@@ -2797,7 +2827,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 15.94829312,
+        "projection": 15.90584076,
         "position": "RB"
       },
       "4432620": {
@@ -2817,7 +2847,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 14.43521468,
+        "projection": 14.50197516,
         "position": "WR"
       },
       "4038941": {
@@ -2829,16 +2859,6 @@
         "starter": false,
         "projection": 17.30521733,
         "position": "QB"
-      },
-      "4360635": {
-        "name": "Chig Okonkwo",
-        "team": "Let Mahomies Cook",
-        "teamId": "5",
-        "status": "ACTIVE",
-        "week": 16,
-        "starter": false,
-        "projection": 6.78156111,
-        "position": "TE"
       },
       "4600981": {
         "name": "Pat Bryant",
@@ -2867,7 +2887,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.99044578,
+        "projection": 8.99044603,
         "position": "WR"
       },
       "4568024": {
@@ -2877,17 +2897,37 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.20106923,
+        "projection": 8.20106252,
         "position": "RB"
       },
-      "3054850": {
-        "name": "Alvin Kamara",
+      "4686728": {
+        "name": "Gunnar Helm",
         "team": "Let Mahomies Cook",
         "teamId": "5",
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 4.32541888,
+        "projection": 9.94567001,
+        "position": "TE"
+      },
+      "4360516": {
+        "name": "Tyrone Tracy Jr.",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE",
+        "week": 16,
+        "starter": false,
+        "projection": 7.43670701,
+        "position": "RB"
+      },
+      "4429299": {
+        "name": "Tahj Brooks",
+        "team": "Let Mahomies Cook",
+        "teamId": "5",
+        "status": "ACTIVE",
+        "week": 16,
+        "starter": false,
+        "projection": 0.0,
         "position": "RB"
       },
       "4040715": {
@@ -2927,7 +2967,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 9.20574262,
+        "projection": 9.20282282,
         "position": "WR"
       },
       "4047650": {
@@ -2967,7 +3007,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 2.16526693,
+        "projection": 2.16526675,
         "position": "WR"
       },
       "4430737": {
@@ -3087,7 +3127,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.65959874,
+        "projection": 8.65958921,
         "position": "RB"
       },
       "4432762": {
@@ -3177,7 +3217,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 10.53122472,
+        "projection": 10.53123679,
         "position": "RB"
       },
       "4702559": {
@@ -3197,7 +3237,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 5.13443088,
+        "projection": 5.13442261,
         "position": "RB"
       },
       "4427366": {
@@ -3267,7 +3307,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 11.22293711,
+        "projection": 11.22293716,
         "position": "WR"
       },
       "4596334": {
@@ -3277,7 +3317,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 4.84354489,
+        "projection": 4.84354852,
         "position": "RB"
       },
       "4429501": {
@@ -3297,7 +3337,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 19.46290559,
+        "projection": 19.46290689,
         "position": "QB"
       },
       "4429059": {
@@ -3307,7 +3347,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 10.17087648,
+        "projection": 10.16913044,
         "position": "RB"
       },
       "4047365": {
@@ -3317,7 +3357,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 15.86011519,
+        "projection": 15.85958438,
         "position": "RB"
       },
       "4870795": {
@@ -3337,7 +3377,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 4.5557531,
+        "projection": 4.55575263,
         "position": "RB"
       },
       "4433970": {
@@ -3347,7 +3387,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 14.68958827,
+        "projection": 14.68959264,
         "position": "QB"
       },
       "4685441": {
@@ -3367,7 +3407,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 15.05899027,
+        "projection": 15.05899283,
         "position": "RB"
       },
       "3929630": {
@@ -3377,7 +3417,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 12.43170642,
+        "projection": 12.43180159,
         "position": "RB"
       },
       "4569587": {
@@ -3417,7 +3457,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 7.23535437,
+        "projection": 7.23543197,
         "position": "RB"
       },
       "4683062": {
@@ -3447,7 +3487,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 9.35374311,
+        "projection": 7.66995961,
         "position": "WR"
       },
       "2991662": {
@@ -3554,10 +3594,10 @@
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 7.64496701,
+        "projection": 7.65244981,
         "position": "TE"
       },
       "4360761": {
@@ -3617,7 +3657,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.11750992,
+        "projection": 8.11474869,
         "position": "TE"
       },
       "4428850": {
@@ -3707,17 +3747,17 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 12.40597743,
+        "projection": 12.40598451,
         "position": "WR"
       },
       "4723086": {
         "name": "Colston Loveland",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 0.0,
+        "projection": 9.91642661,
         "position": "TE"
       },
       "4572680": {
@@ -3757,7 +3797,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 2.040603,
+        "projection": 2.04060256,
         "position": "RB"
       },
       "4429205": {
@@ -3817,7 +3857,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.4539087,
+        "projection": 8.45390002,
         "position": "WR"
       },
       "15864": {
@@ -3847,7 +3887,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 2.94305837,
+        "projection": 2.94306187,
         "position": "TE"
       },
       "4428557": {
@@ -3867,7 +3907,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 6.22358079,
+        "projection": 6.22357736,
         "position": "RB"
       },
       "4889929": {
@@ -3937,7 +3977,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 18.60174776,
+        "projection": 18.60183259,
         "position": "WR"
       },
       "4871023": {
@@ -4027,7 +4067,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 16.29532623,
+        "projection": 16.293911,
         "position": "WR"
       },
       "3916148": {
@@ -4107,7 +4147,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 12.40291384,
+        "projection": 12.40291098,
         "position": "RB"
       },
       "4432773": {
@@ -4127,7 +4167,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 19.494807,
+        "projection": 19.60743183,
         "position": "WR"
       },
       "4685261": {
@@ -4167,7 +4207,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 3.49735826,
+        "projection": 3.49736587,
         "position": "RB"
       },
       "4870847": {
@@ -4207,7 +4247,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 14.6502205,
+        "projection": 14.66543065,
         "position": "WR"
       },
       "4678008": {
@@ -4247,7 +4287,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 18.20940042,
+        "projection": 18.20692462,
         "position": "QB"
       },
       "3116389": {
@@ -4257,7 +4297,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 6.9447512,
+        "projection": 6.94475923,
         "position": "RB"
       },
       "4430656": {
@@ -4267,7 +4307,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 3.34560998,
+        "projection": 3.34560963,
         "position": "WR"
       },
       "4372780": {
@@ -4388,5 +4428,16 @@
       "pf": 1548.2
     }
   },
-  "matchupFloor": 15
+  "matchupFloor": 15,
+  "rosterDigest": {
+    "day": "2026-12-23",
+    "changes": {
+      "e6ade600f3ee98ac5918": "Ladd Zeppelin — Brian Robinson Jr.: added to roster.",
+      "8ad72f91adb640514555": "Let Mahomies Cook — Tyrone Tracy Jr.: added to roster.",
+      "f66161bcbd26aa86d936": "Let Mahomies Cook — Tahj Brooks: added to roster.",
+      "a682e844181e1c805b95": "Let Mahomies Cook — Gunnar Helm: added to roster.",
+      "3902d91e7c3583161938": "Let Mahomies Cook — Alvin Kamara: no longer on roster.",
+      "57d925dda9320fdfda7a": "Let Mahomies Cook — Chig Okonkwo: no longer on roster."
+    }
+  }
 }

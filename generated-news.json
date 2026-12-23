@@ -2,6 +2,27 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-c3249501d5dc85ea094a",
+      "category": "Roster Moves",
+      "title": "Around the league: roster activity",
+      "summary": "6 roster entries or departures recorded today.",
+      "body": [
+        "Ladd Zeppelin — Brian Robinson Jr.: added to roster.",
+        "Let Mahomies Cook — Tyrone Tracy Jr.: added to roster.",
+        "Let Mahomies Cook — Tahj Brooks: added to roster.",
+        "Let Mahomies Cook — Gunnar Helm: added to roster.",
+        "Let Mahomies Cook — Alvin Kamara: no longer on roster.",
+        "Let Mahomies Cook — Chig Okonkwo: no longer on roster.",
+        "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
+      ],
+      "publishedAt": "2026-12-23T20:12:20Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Roster activity",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-e61033e2918e8d0b399b",
       "category": "Playoffs",
       "title": "Team Hutchison defeats Team Gardella, 108.38–81.88",
