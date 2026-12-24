@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-24T06:06:05Z",
+    "updated": "2026-12-24T13:36:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -2496,7 +2496,7 @@
         "teamId": "3",
         "status": "QUESTIONABLE",
         "week": 16,
-        "starter": true,
+        "starter": false,
         "projection": 12.63283983,
         "position": "WR"
       },
@@ -2506,7 +2506,7 @@
         "teamId": "3",
         "status": "ACTIVE",
         "week": 16,
-        "starter": false,
+        "starter": true,
         "projection": 13.30658366,
         "position": "RB"
       },
