@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-a9ff93a5d14c7978a5a8",
+      "category": "Roster Moves",
+      "title": "Around the league: roster activity",
+      "summary": "1 roster entries or departures recorded today.",
+      "body": [
+        "Let Mahomies Cook — Josh Williams: no longer on roster.",
+        "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
+      ],
+      "publishedAt": "2026-12-24T19:57:49Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Roster activity",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-54bd063f272a9c74891e",
       "category": "Injuries",
       "title": "Saquon Barkley: injury reserve",
