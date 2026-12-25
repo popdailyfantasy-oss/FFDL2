@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-b1f45bddafbfca1be096",
+      "category": "Injuries",
+      "title": "Zach Charbonnet: out",
+      "summary": "1 significant status change reported today across FFDL II.",
+      "body": [
+        "Team Hutchison — Zach Charbonnet: questionable to out. Coverage basis: listed in the current or earlier same-week starting lineup.",
+        "Only significant worsening designations are included. Status is not a diagnosis or a return timetable. Check ESPN before setting lineups."
+      ],
+      "publishedAt": "2026-12-25T00:11:37Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Daily injury report",
+      "status": "published",
+      "breaking": true
+    },
+    {
       "id": "auto-2026-a9ff93a5d14c7978a5a8",
       "category": "Roster Moves",
       "title": "Around the league: roster activity",
@@ -354,5 +370,5 @@
     "ESPN",
     "Sheet"
   ],
-  "checkedDate": "2026-12-24"
+  "checkedDate": "2026-12-25"
 }

@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-24T19:51:05Z",
+    "updated": "2026-12-25T00:06:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -24,7 +24,7 @@
         "name": "Jeremiyah Love",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "INJURY_RESERVE",
+        "status": "QUESTIONABLE",
         "salary": 28.4,
         "highSalary": true
       },
@@ -90,7 +90,7 @@
         "name": "Zach Charbonnet",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 20,
         "highSalary": true
       },
@@ -112,7 +112,7 @@
         "name": "DeMario Douglas",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 15
       },
       "4879194": {
@@ -197,7 +197,7 @@
         "name": "Brock Bowers",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 18.8
       },
       "4035538": {
@@ -240,7 +240,7 @@
         "name": "Tank Dell",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 32,
         "highSalary": true
       },
@@ -773,7 +773,7 @@
         "name": "Antonio Williams",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 13.2
       },
       "4683151": {
@@ -816,7 +816,7 @@
         "name": "Chris Rodriguez Jr.",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9.2
       },
       "4361432": {
@@ -931,7 +931,7 @@
         "name": "Aaron Jones Sr.",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 25
       },
       "4702559": {
@@ -996,7 +996,7 @@
         "name": "Jalen Coker",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 10
       },
       "4596334": {
@@ -1017,7 +1017,7 @@
         "name": "Joe Burrow",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 37,
         "highSalary": true
       },
@@ -1099,7 +1099,7 @@
         "name": "Stefon Diggs",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9.4
       },
       "4686658": {
@@ -1714,7 +1714,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 11
       },
       "4430656": {
@@ -1948,7 +1948,7 @@
         "name": "Jeremiyah Love",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "INJURY_RESERVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
         "projection": 9.64948893,
@@ -2038,7 +2038,7 @@
         "name": "Zach Charbonnet",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "week": 16,
         "starter": true,
         "projection": 0.0,
@@ -2068,7 +2068,7 @@
         "name": "DeMario Douglas",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 7.46878302,
@@ -2188,7 +2188,7 @@
         "name": "Brock Bowers",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": true,
         "projection": 16.69322982,
@@ -2248,7 +2248,7 @@
         "name": "Tank Dell",
         "team": "Ladd Zeppelin",
         "teamId": "2",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "week": 16,
         "starter": false,
         "projection": 8.42761505,
@@ -2978,7 +2978,7 @@
         "name": "Antonio Williams",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 9.27616313,
@@ -3038,7 +3038,7 @@
         "name": "Chris Rodriguez Jr.",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 1.79499261,
@@ -3198,7 +3198,7 @@
         "name": "Aaron Jones Sr.",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": true,
         "projection": 10.53122472,
@@ -3288,7 +3288,7 @@
         "name": "Jalen Coker",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
         "projection": 11.22819147,
@@ -3318,7 +3318,7 @@
         "name": "Joe Burrow",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": true,
         "projection": 19.46290689,
@@ -3428,7 +3428,7 @@
         "name": "Stefon Diggs",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": true,
         "projection": 10.41950776,
@@ -4278,7 +4278,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 16,
         "starter": false,
         "projection": 6.94475923,
@@ -4420,16 +4420,15 @@
     }
   },
   "injuryDigest": {
-    "day": "2026-12-23",
+    "day": "2026-12-24",
     "changes": {
-      "3929630": {
-        "player": "Saquon Barkley",
-        "team": "Team Gardella",
+      "4426385": {
+        "player": "Zach Charbonnet",
+        "team": "Team Hutchison",
         "before": "QUESTIONABLE",
-        "after": "INJURY_RESERVE",
+        "after": "OUT",
         "reasons": [
-          "listed in the current or earlier same-week starting lineup",
-          "ESPN weekly projection reached 12.4 points"
+          "listed in the current or earlier same-week starting lineup"
         ],
         "source": "ESPN league 25556"
       }
