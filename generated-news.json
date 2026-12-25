@@ -2,6 +2,25 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-0f0024c3a2ff0e5bccae",
+      "category": "Roster Moves",
+      "title": "Around the league: roster activity",
+      "summary": "4 roster entries or departures recorded today.",
+      "body": [
+        "Gibbs Me That Ass — Joe Mixon: added to roster.",
+        "Team Hutchison — Xavier Restrepo: added to roster.",
+        "Team Hutchison — Baker Mayfield: no longer on roster.",
+        "Gibbs Me That Ass — Devin Singletary: no longer on roster.",
+        "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
+      ],
+      "publishedAt": "2026-12-25T19:27:48Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Roster activity",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-b1f45bddafbfca1be096",
       "category": "Injuries",
       "title": "Zach Charbonnet: out",

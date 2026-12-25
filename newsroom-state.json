@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-25T13:36:05Z",
+    "updated": "2026-12-25T19:21:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -143,13 +143,6 @@
         "status": "INJURY_RESERVE",
         "salary": 8.4
       },
-      "3052587": {
-        "name": "Baker Mayfield",
-        "team": "Team Hutchison",
-        "teamId": "1",
-        "status": "ACTIVE",
-        "salary": 14
-      },
       "3128429": {
         "name": "Courtland Sutton",
         "team": "Team Hutchison",
@@ -159,6 +152,13 @@
       },
       "4430834": {
         "name": "Jalen McMillan",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE",
+        "salary": 9.4
+      },
+      "4431353": {
+        "name": "Xavier Restrepo",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
@@ -329,7 +329,7 @@
         "name": "Kaleb Johnson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 19.9
       },
       "4870653": {
@@ -1558,13 +1558,6 @@
         "status": "ACTIVE",
         "salary": 18
       },
-      "4040761": {
-        "name": "Devin Singletary",
-        "team": "Gibbs Me That Ass",
-        "teamId": "11",
-        "status": "ACTIVE",
-        "salary": 12
-      },
       "4912274": {
         "name": "Sione Vaki",
         "team": "Gibbs Me That Ass",
@@ -1581,6 +1574,13 @@
       },
       "4601080": {
         "name": "Raheim Sanders",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE",
+        "salary": 10
+      },
+      "3116385": {
+        "name": "Joe Mixon",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
@@ -1825,6 +1825,7 @@
       "9acf29ea1c40f5d1a4b8",
       "9ed105e98347bfe26a37",
       "a0c1a4d32f40d3c60618",
+      "a302ac5c1cf2fcda9dfb",
       "a46fe3b58172e447a652",
       "a51cd455bd74fdf0e591",
       "a5e8121c0234ee8b7bda",
@@ -1833,8 +1834,10 @@
       "af8710f23f43263d7af0",
       "b13c00229b8e47f4412a",
       "b3da3f186cd45c28a79a",
+      "b52d69dbc4b6bc4617a5",
       "b6aa274632cae705d9d9",
       "b8521db285579950ec54",
+      "c00b7e6d596b38e587b1",
       "c1afb8c67dacd09af0c1",
       "c29991a1b11521e4b602",
       "c2afa40f19237dad69a3",
@@ -1843,6 +1846,7 @@
       "cbd806a924c559068419",
       "cc2663e85b0fcf666fcc",
       "ccf97c0046097d70d1aa",
+      "cd658db9384380847361",
       "cee5c5d0c571d06e5f22",
       "cf2b1f0c57d808afd51d",
       "d462518b92710987fb9a",
@@ -1930,7 +1934,7 @@
         "teamId": "1",
         "status": "ACTIVE",
         "week": 16,
-        "starter": true,
+        "starter": false,
         "projection": 13.68064673,
         "position": "QB"
       },
@@ -2010,7 +2014,7 @@
         "teamId": "1",
         "status": "ACTIVE",
         "week": 16,
-        "starter": false,
+        "starter": true,
         "projection": 11.19348508,
         "position": "RB"
       },
@@ -2040,7 +2044,7 @@
         "teamId": "1",
         "status": "OUT",
         "week": 16,
-        "starter": true,
+        "starter": false,
         "projection": 0.0,
         "position": "RB"
       },
@@ -2051,7 +2055,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 16.51506296,
+        "projection": 16.51195251,
         "position": "WR"
       },
       "14880": {
@@ -2060,7 +2064,7 @@
         "teamId": "1",
         "status": "ACTIVE",
         "week": 16,
-        "starter": false,
+        "starter": true,
         "projection": 14.45243212,
         "position": "QB"
       },
@@ -2114,16 +2118,6 @@
         "projection": 0.0,
         "position": "RB"
       },
-      "3052587": {
-        "name": "Baker Mayfield",
-        "team": "Team Hutchison",
-        "teamId": "1",
-        "status": "ACTIVE",
-        "week": 16,
-        "starter": false,
-        "projection": 15.68685223,
-        "position": "QB"
-      },
       "3128429": {
         "name": "Courtland Sutton",
         "team": "Team Hutchison",
@@ -2142,6 +2136,16 @@
         "week": 16,
         "starter": false,
         "projection": 5.2290992,
+        "position": "WR"
+      },
+      "4431353": {
+        "name": "Xavier Restrepo",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "ACTIVE",
+        "week": 16,
+        "starter": false,
+        "projection": 11.0895302,
         "position": "WR"
       },
       "4685382": {
@@ -2301,7 +2305,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 9.91404362,
+        "projection": 9.91404371,
         "position": "WR"
       },
       "3912547": {
@@ -2331,7 +2335,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 20.84323033,
+        "projection": 20.84328009,
         "position": "QB"
       },
       "4596448": {
@@ -2368,10 +2372,10 @@
         "name": "Kaleb Johnson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "ACTIVE",
+        "status": "OUT",
         "week": 16,
         "starter": false,
-        "projection": 0.98950786,
+        "projection": 0.0,
         "position": "RB"
       },
       "4870653": {
@@ -2381,7 +2385,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 11.19328205,
+        "projection": 11.1932879,
         "position": "WR"
       },
       "4685278": {
@@ -2391,7 +2395,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 13.15584242,
+        "projection": 13.1558416,
         "position": "WR"
       },
       "4362249": {
@@ -2421,7 +2425,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 7.36643282,
+        "projection": 7.36647996,
         "position": "TE"
       },
       "2577417": {
@@ -2491,7 +2495,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 12.63283101,
+        "projection": 12.63283663,
         "position": "WR"
       },
       "4887558": {
@@ -2641,7 +2645,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 1.97501179,
+        "projection": 1.97501787,
         "position": "RB"
       },
       "4723820": {
@@ -3081,7 +3085,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": false,
-        "projection": 8.11640929,
+        "projection": 8.11637365,
         "position": "TE"
       },
       "4569603": {
@@ -3111,7 +3115,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 8.65959874,
+        "projection": 8.65958921,
         "position": "RB"
       },
       "4432762": {
@@ -3121,7 +3125,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 14.9575645,
+        "projection": 14.95756806,
         "position": "QB"
       },
       "4699354": {
@@ -3341,7 +3345,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 15.86339,
+        "projection": 15.85983927,
         "position": "RB"
       },
       "4870795": {
@@ -3671,7 +3675,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 0.0,
+        "projection": 1.0094592,
         "position": "RB"
       },
       "4597500": {
@@ -3831,7 +3835,7 @@
         "status": "QUESTIONABLE",
         "week": 16,
         "starter": true,
-        "projection": 17.07290198,
+        "projection": 17.07293482,
         "position": "RB"
       },
       "4688813": {
@@ -4051,7 +4055,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 16.30400154,
+        "projection": 16.30055696,
         "position": "WR"
       },
       "3916148": {
@@ -4064,16 +4068,6 @@
         "projection": 22.07766971,
         "position": "RB"
       },
-      "4040761": {
-        "name": "Devin Singletary",
-        "team": "Gibbs Me That Ass",
-        "teamId": "11",
-        "status": "ACTIVE",
-        "week": 16,
-        "starter": false,
-        "projection": 0.0,
-        "position": "RB"
-      },
       "4912274": {
         "name": "Sione Vaki",
         "team": "Gibbs Me That Ass",
@@ -4081,7 +4075,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": false,
-        "projection": 2.51550456,
+        "projection": 2.51551361,
         "position": "RB"
       },
       "4243331": {
@@ -4102,6 +4096,16 @@
         "week": 16,
         "starter": false,
         "projection": 0.4522217,
+        "position": "RB"
+      },
+      "3116385": {
+        "name": "Joe Mixon",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE",
+        "week": 16,
+        "starter": false,
+        "projection": 6.3555896,
         "position": "RB"
       },
       "3916387": {
@@ -4131,7 +4135,7 @@
         "status": "ACTIVE",
         "week": 16,
         "starter": true,
-        "projection": 12.39855902,
+        "projection": 12.39855616,
         "position": "RB"
       },
       "4432773": {
@@ -4414,9 +4418,12 @@
   },
   "matchupFloor": 15,
   "rosterDigest": {
-    "day": "2026-12-24",
+    "day": "2026-12-25",
     "changes": {
-      "d9d925b8b0d139e6fdaa": "Let Mahomies Cook — Josh Williams: no longer on roster."
+      "b31ea3786f9fd1862bf6": "Gibbs Me That Ass — Joe Mixon: added to roster.",
+      "7e6df4fcb6dacb214366": "Team Hutchison — Xavier Restrepo: added to roster.",
+      "635ed8a1f313cde8186b": "Team Hutchison — Baker Mayfield: no longer on roster.",
+      "7d6ea4c20acf8a0fc94f": "Gibbs Me That Ass — Devin Singletary: no longer on roster."
     }
   },
   "injuryDigest": {
