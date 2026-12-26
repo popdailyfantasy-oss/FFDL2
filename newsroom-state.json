@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-25T23:21:05Z",
+    "updated": "2026-12-26T03:21:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -621,7 +621,7 @@
         "name": "Bhayshul Tuten",
         "team": "Let Mahomies Cook",
         "teamId": "5",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 14
       },
       "4428209": {
@@ -844,7 +844,7 @@
         "name": "Michael Mayer",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 12
       },
       "4569603": {
@@ -1346,7 +1346,7 @@
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 3.6
       },
       "4429013": {
@@ -1438,7 +1438,7 @@
         "name": "Quinn Ewers",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 13
       },
       "5081338": {
@@ -2544,7 +2544,7 @@
         "name": "Bhayshul Tuten",
         "team": "Let Mahomies Cook",
         "teamId": "5",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 14
       },
       "4428209": {
@@ -2767,7 +2767,7 @@
         "name": "Michael Mayer",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 12
       },
       "4569603": {
@@ -3269,7 +3269,7 @@
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 3.6
       },
       "4429013": {
@@ -3361,7 +3361,7 @@
         "name": "Quinn Ewers",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 13
       },
       "5081338": {
