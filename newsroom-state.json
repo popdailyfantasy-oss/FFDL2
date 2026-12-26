@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-26T03:21:05Z",
+    "updated": "2026-12-26T10:36:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -975,7 +975,7 @@
         "name": "Dalton Kincaid",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 12
       },
       "4036133": {
@@ -1475,7 +1475,7 @@
         "name": "DJ Moore",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 23,
         "highSalary": true
       },
@@ -2898,7 +2898,7 @@
         "name": "Dalton Kincaid",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 12
       },
       "4036133": {
@@ -3398,7 +3398,7 @@
         "name": "DJ Moore",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 23,
         "highSalary": true
       },
