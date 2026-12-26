@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-26T16:36:05Z",
+    "updated": "2026-12-26T20:21:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -365,7 +365,7 @@
         "name": "Pat Freiermuth",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9.6
       },
       "2577417": {
@@ -1068,7 +1068,7 @@
         "name": "Chase Brown",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 45,
         "highSalary": true
       },
@@ -2288,7 +2288,7 @@
         "name": "Pat Freiermuth",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9.6
       },
       "2577417": {
@@ -2991,7 +2991,7 @@
         "name": "Chase Brown",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 45,
         "highSalary": true
       },
@@ -3767,17 +3767,17 @@
     }
   },
   "injuryDigest": {
-    "day": "2026-12-24",
+    "day": "2026-12-26",
     "changes": {
-      "4426385": {
-        "player": "Zach Charbonnet",
-        "team": "Team Hutchison",
+      "4362238": {
+        "player": "Chase Brown",
+        "team": "Team Gardella",
         "before": "QUESTIONABLE",
         "after": "OUT",
         "reasons": [
-          "listed in the current or earlier same-week starting lineup"
+          "among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable)"
         ],
-        "source": "ESPN league 25556"
+        "source": "FFDL II live Google Sheets feed (ESPN-synced)"
       }
     }
   }

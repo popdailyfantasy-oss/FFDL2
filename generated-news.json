@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-9ba05980798158107117",
+      "category": "Injuries",
+      "title": "Chase Brown: out",
+      "summary": "1 significant status change reported today across FFDL II.",
+      "body": [
+        "Team Gardella — Chase Brown: questionable to out. Coverage basis: among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable).",
+        "Only significant worsening designations are included. Status is not a diagnosis or a return timetable. Check ESPN before setting lineups."
+      ],
+      "publishedAt": "2026-12-26T20:27:32Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Daily injury report",
+      "status": "published",
+      "breaking": true
+    },
+    {
       "id": "auto-2026-0f0024c3a2ff0e5bccae",
       "category": "Roster Moves",
       "title": "Around the league: roster activity",
