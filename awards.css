@@ -1,0 +1,24 @@
+#awards-center .aw-hero{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:28px;border:1px solid var(--border);border-top:3px solid var(--gold);background:var(--panel);border-radius:12px}
+#awards-center .aw-hero h2{font-size:clamp(28px,5vw,44px);margin:0 0 9px}
+#awards-center .aw-hero p{margin:0;color:var(--muted);line-height:1.55}
+#awards-center .aw-seal{flex:0 0 86px;width:86px;height:86px;border:2px solid var(--gold);border-radius:50%;display:grid;align-content:center;text-align:center;color:var(--gold);font:bold 18px Georgia;line-height:1.05}
+#awards-center .aw-seal span{font-size:32px}
+#awards-center .aw-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 28px}
+#awards-center .aw-stat{display:flex;flex-direction:column;gap:8px;border:1px solid var(--border);background:var(--panel);border-radius:9px;padding:18px}
+#awards-center .aw-stat small,#awards-center .aw-stat span{color:var(--muted);font-size:13px}
+#awards-center .aw-stat strong{font:bold 25px Georgia;color:var(--gold);overflow-wrap:anywhere}
+#awards-center .aw-section{margin:28px 0;padding:0 0 22px;border-bottom:1px solid var(--border)}
+#awards-center .aw-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+#awards-center .aw-heading h3{font-size:25px;margin:0}
+#awards-center .aw-heading label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#awards-center .aw-awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+#awards-center .aw-awards article{border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;background:var(--panel);padding:16px;overflow-wrap:anywhere}
+#awards-center .aw-awards small{color:var(--gold);font-weight:700}
+#awards-center .aw-awards h4{font:bold 23px Georgia;margin:12px 0 5px}
+#awards-center .aw-awards p{margin:5px 0;color:var(--muted)}
+#awards-center .aw-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+#awards-center .aw-table-wrap table{width:100%;min-width:560px;margin:0}
+#awards-center .aw-table-wrap td{white-space:normal}
+#awards-center .aw-modes{display:flex;gap:8px;flex-wrap:wrap}
+#awards-center .muted{line-height:1.55}
+@media(max-width:650px){#awards-center .aw-summary{grid-template-columns:1fr}#awards-center .aw-hero{padding:18px}#awards-center .aw-seal{display:none}#awards-center .aw-heading h3{font-size:22px}}

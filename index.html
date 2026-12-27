@@ -68,9 +68,10 @@ iframe{display:block;max-width:100%;background:#151515}
 <link rel="stylesheet" href="offseason.css?v=14.0">
 <link rel="stylesheet" href="site-theme.css?v=15.0">
 <link rel="stylesheet" href="match-center.css?v=15.1">
+<link rel="stylesheet" href="awards.css?v=15.2">
 </head>
 <body>
-<header><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V15.1.1 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
+<header><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V15.2 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
@@ -81,12 +82,13 @@ iframe{display:block;max-width:100%;background:#151515}
 <script src="offseason.js?v=14.0"></script>
 <script src="match-data.js?v=15.1.1"></script>
 <script src="match-center.js?v=15.1.1"></script>
+<script src="awards.js?v=15.2"></script>
 <script>
 const FEED_URL='https://script.google.com/macros/s/AKfycbwuB36srY4wWkWz2QXqQ_bY7TeYkmNV-prkdJ8Qds-djBRn9hVvkFO46h1IXpe3yM-S/exec'; // Deployed Apps Script web feed; also used by the Insider workflow.
 const sections=[
   {title:'FFDL II Insider',views:[['League News','Newsroom','news']]},
   {title:'My Team',views:[['My Franchise','Franchise overview','franchise']]},
-  {title:'League Central',views:[['League Central','Standings','standings'],['Opposing Teams','Opposing Teams','opposing-teams'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Salary Cap','Salary cap','salary-cap'],['Compliance Center','Compliance','compliance'],['Rules','Rules','rules']]},
+  {title:'League Central',views:[['League Central','Standings','standings'],['Opposing Teams','Opposing Teams','opposing-teams'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Awards & History','Awards & History','awards'],['Salary Cap','Salary cap','salary-cap'],['Compliance Center','Compliance','compliance'],['Rules','Rules','rules']]},
   {title:'Players',views:[['Player Database','Add players','players'],['Transactions','Transactions','transactions']]},
   {title:'Trades',views:[['Trade Center','Trade proposals','trade-center'],['Trade Block','Trade block','trade-block'],['Trade Calculator','Trade calculator','trade-calculator']]},
   {title:'Draft & Offseason',views:[['Draft & Archives','Rookie draft','draft'],['Offseason Headquarters','Offseason HQ','offseason']]}
@@ -393,6 +395,12 @@ function unifiedFranchise(){
 
 function render(){
  renderNavigation();
+ if(page==='Awards & History'){
+  if(!$('awards-center'))$('main').innerHTML='<div id="awards-center"></div>';
+  if(window.FFDLAwards)FFDLAwards.mount($('awards-center'));
+  else $('awards-center').textContent='Awards & History files unavailable. Please refresh.';
+  return;
+ }
  if(page==='Offseason Headquarters'){
   if(!$('offseason-center'))$('main').innerHTML='<div id="offseason-center"></div>';
   if(window.FFDLOffseason)FFDLOffseason.mount($('offseason-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load});
