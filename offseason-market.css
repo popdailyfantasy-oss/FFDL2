@@ -80,3 +80,23 @@
 #offseason-market .om-panel .om-summary strong{font-size:18px}
 @media(max-width:850px){#offseason-market .om-market-grid,#offseason-market .om-bottom{grid-template-columns:1fr}#offseason-market .om-summary{grid-template-columns:repeat(3,minmax(0,1fr))}#offseason-market .om-pick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){#offseason-market .om-title{flex-direction:column}#offseason-market .om-summary{grid-template-columns:repeat(2,minmax(0,1fr))}#offseason-market .om-pick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#offseason-market .om-panel{padding:12px}#offseason-market .om-metrics strong{font-size:17px}#offseason-market .om-summary strong{font-size:20px}#offseason-market .om-playerhead{flex-wrap:wrap}#offseason-market .om-steps span{font-size:11px;padding:8px 4px}}
+
+/* V15.4: commissioner rehearsal workspace */
+#offseason-market .om-admin-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#offseason-market .om-control-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+#offseason-market .om-control-card{display:flex;flex-direction:column;gap:7px;text-align:left;min-width:0;border:1px solid var(--border);background:var(--ui-bg);color:var(--text);border-radius:8px;padding:14px}
+#offseason-market .om-control-card.om-selected{border-color:var(--gold);background:var(--ui-selected)}
+#offseason-market .om-control-card span,#offseason-market .om-control-card small{font-size:12px;color:var(--muted)}
+#offseason-market .om-control-card strong{font-size:20px;color:var(--gold);overflow-wrap:anywhere}
+#offseason-market .om-inner{min-width:0}
+#offseason-market .om-inner h4{margin:0 0 10px}
+#offseason-market .om-action-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}
+#offseason-market .om-admin-link{display:inline-block;color:var(--gold);border:1px solid var(--border);border-radius:6px;padding:9px 12px;font-weight:700;text-decoration:none}
+#offseason-market .om-admin-link:hover{border-color:var(--gold)}
+#offseason-market .om-calendar{display:grid;gap:12px;margin:12px 0}
+#offseason-market .om-calendar label,#offseason-market .om-return{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+#offseason-market .om-return{margin:14px 0 8px}
+#offseason-market .om-confirm{align-items:flex-start;margin:12px 0;line-height:1.5}
+#offseason-market .om-confirm input{width:18px;height:18px;flex:none;margin-top:1px}
+#offseason-market .om-offers{margin-bottom:14px}
+@media(max-width:600px){#offseason-market .om-admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#offseason-market .om-control-card strong{font-size:17px}}

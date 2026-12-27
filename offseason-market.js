@@ -1,4 +1,4 @@
-/* FFDL II V15.3 — isolated demonstration. No live data, storage or network writes. */
+/* FFDL II V15.4 — isolated demonstration. No live data, storage or network writes. */
 (()=>{'use strict';
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'$'+Number(n).toFixed(1), pos=['QB','RB','WR','TE'], LIMIT={2:5,3:3,4:2}, CAP=350, MAX=22, MIN=18;
@@ -21,9 +21,9 @@ function seed(){
  const prospects=Array.from({length:60},(_,i)=>({id:'p'+i,name:firstNames[i%12]+' '+lastNames[(i+Math.floor(i/12)*2)%12],pos:['WR','RB','QB','TE','WR','RB'][i%6],rank:i+1,value:Math.max(900,9950-i*147)}));
  const picks=Array.from({length:48},(_,i)=>({number:i+1,round:Math.floor(i/12)+1,slot:i%12+1,original:i%12+1,owner:i===8?4:i===16?1:i%12+1,salary:Math.round((7+24*Math.pow(1-i/47,1.55))*10)/10,player:null,years:null}));
  const teams=names.map((name,i)=>({id:i+1,name,salary:215+(i*7)%55,roster:13+i%4,counts:{2:2+i%2,3:1+i%2,4:i%2}}));
- return {rfa,ufa,prospects,picks,teams,priority:[12,11,10,9,8,7,6,5,4,3,2,1],phase:{rfa:'initial',ufa:'initial'},queues:{rfa:[],ufa:[]},log:[],draftPhase:'draft',ufaStandalone:false};
+ return {rfa,ufa,prospects,picks,teams,priority:[12,11,10,9,8,7,6,5,4,3,2,1],phase:{rfa:'initial',ufa:'initial'},queues:{rfa:[],ufa:[]},log:[],draftPhase:'draft',ufaStandalone:false,admin:{rfa:{open:false,paused:false},ufa:{open:false,paused:false},deadlines:{},audit:[],ufaCertified:false}};
 }
-let S=seed(),root,mode='rfa',team=1,selected={rfa:'r1',ufa:'u1'},filter='ALL',q='',round=1,prospect='p0',draftSelected=1,draftQ='',draftPos='ALL',message='',bad=false;
+let S=seed(),root,mode='rfa',adminMode='rfa',team=1,selected={rfa:'r1',ufa:'u1'},filter='ALL',q='',round=1,prospect='p0',draftSelected=1,draftQ='',draftPos='ALL',message='',bad=false;
 const getTeam=i=>S.teams.find(t=>t.id===i), player=id=>[...S.rfa,...S.ufa].find(p=>p.id===id), price=p=>p.owner?ask(p.pos,p.points):bands[p.pos][0];
 const best=p=>[...p.bids].sort(cmp)[0], top=p=>p.bids.filter(b=>same(b,best(p)));
 const queue=m=>S.queues[m].map(player).filter(Boolean), active=m=>queue(m).find(p=>!p.result);
@@ -49,7 +49,11 @@ function matchError(p,s,y,method){
  if(s!==b.salary||y<b.years)return 'Match at the winning salary and the same or longer term.';
  return termsError(p,s,y,b);
 }
+const marketAllowed=m=>m==='rfa'?!S.ufaStandalone:S.ufaStandalone||S.phase.rfa==='complete';
+const biddingOpen=m=>marketAllowed(m)&&S.admin[m].open&&!S.admin[m].paused&&S.phase[m]!=='complete';
+const audit=(text)=>S.admin.audit.unshift({at:new Date().toISOString(),text});
 function bid(p,t,s,y,m){
+ if(!biddingOpen(m))return 'Commissioner has not opened bidding, or the market is paused.';
  if(!p||p.result||p.owner===t)return 'RFA owners qualify for matching automatically; no outside bid required.';
  if(p.stage!=='initial'&&p.stage!=='live'&&p.stage!=='last')return 'This auction is not accepting bids.';
  if(p.stage!=='initial'&&(!p.eligible.includes(t)||active(m)!==p))return 'Only qualified participants in the active auction may bid.';
@@ -58,36 +62,63 @@ function bid(p,t,s,y,m){
  if(leading&&cmp({salary:s,years:y},leading)>=0)return 'New offer must improve salary first, years second.';
  const capacity=room(getTeam(t),s,y);if(capacity)return capacity;
  p.bids=p.bids.filter(b=>b.team!==t);p.bids.push({team:t,salary:s,years:y});p.stage=p.stage==='last'?'live':p.stage;
- S.log.unshift(teamName(t)+' offered '+money(s)+' / '+y+'y for '+p.name);return '';
+ S.log.unshift(teamName(t)+' offered '+money(s)+' / '+y+'y for '+p.name);audit(teamName(t)+' · '+p.name+' offer '+money(s)+' / '+y+'yr');return '';
 }
 function closeInitial(m){
- if(S.phase[m]!=='initial')return;S.phase[m]='live';
+ if(S.phase[m]!=='initial'||!biddingOpen(m))return;S.phase[m]='live';
  const list=S[m].filter(p=>!p.result);list.sort((a,b)=>{const x=best(a),y=best(b);return x&&y?cmp(x,y):x?-1:y?1:price(b)-price(a)});
  list.forEach(p=>{p.eligible=p.bids.map(b=>b.team);p.stage='live'});
- S.queues[m]=list.map(p=>p.id);if(list.length)selected[m]=list[0].id;
+ S.queues[m]=list.map(p=>p.id);if(list.length)selected[m]=list[0].id;else S.phase[m]='complete';audit(m.toUpperCase()+' qualifying period closed; '+list.length+' auctions queued.');
 }
 function finalize(p,t,s,y){
  const e=room(getTeam(t),s,y);if(e)return e;
  const tm=getTeam(t);tm.salary+=s;tm.roster++;if(y>1)tm.counts[y]++;
  p.stage='done';p.result={team:t,salary:s,years:y};S.log.unshift(teamName(t)+' signed '+p.name+' · '+money(s)+' / '+y+'y');return '';
 }
+function propose(p,outcome,prior=p.stage){
+ if(p.pending||p.result)return 'Result already submitted.';
+ p.pending={...outcome,prior};p.stage='review';
+ audit(p.name+' · '+outcome.kind+' submitted for commissioner review.');return '';
+}
 function awardOutside(p,acceptTie=false){
- const offers=top(p);if(!offers.length){p.stage='done';p.result={unsigned:true};return ''}
- if(offers.length>1&&!acceptTie){p.stage='last';return ''}
+ const offers=top(p);if(!offers.length)return propose(p,{kind:'unsigned'});
+ if(offers.length>1&&!acceptTie){p.stage='last';audit(p.name+' · tie final call required.');return ''}
  const winner=offers.slice().sort((a,b)=>S.priority.indexOf(a.team)-S.priority.indexOf(b.team))[0];
- const err=finalize(p,winner.team,winner.salary,winner.years);
- if(!err&&offers.length>1)S.priority=S.priority.filter(x=>x!==winner.team).concat(winner.team);
- return err;
+ return propose(p,{kind:'sign',team:winner.team,salary:winner.salary,years:winner.years,method:offers.length>1?'Waiver priority':'Winning outside offer',rotate:offers.length>1});
 }
 function release(p){
  if(p.bids.length)return awardOutside(p);
- p.result={released:true};p.stage='done';
- const moved=makePlayer('released-'+p.id,p.name,p.pos,p.points);
- // Released RFA is a fresh UFA player. Rights and old offers do not transfer.
- S.ufa.push(moved);if(S.phase.ufa!=='initial'){moved.stage='initial'}
- S.log.unshift(p.name+' released to UFA at '+money(price(moved)));return '';
+ return propose(p,{kind:'release'});
 }
-function advanceIfDone(m){if(!active(m)&&S.phase[m]==='live')S.phase[m]='complete';const n=active(m);if(n)selected[m]=n.id}
+function verifyProposal(p){
+ const r=p?.pending;if(!r||p.stage!=='review'||p.result)return 'No pending result.';
+ if(r.kind==='sign'){
+  if(r.team===p.owner){const e=matchError(p,r.salary,r.years,r.matchMethod||'exact');if(e)return e}
+  else {const tied=top(p),winning=tied.slice().sort((a,b)=>S.priority.indexOf(a.team)-S.priority.indexOf(b.team))[0];if(!winning||winning.team!==r.team||winning.salary!==r.salary||winning.years!==r.years||r.rotate!==(tied.length>1))return 'Winning offer changed; return for review.'}
+  return room(getTeam(r.team),r.salary,r.years);
+ }
+ if(r.kind==='release')return p.owner&&!p.bids.length?'':'Release no longer valid.';
+ if(r.kind==='unsigned')return !p.owner&&!p.bids.length?'':'Unsigned outcome no longer valid.';
+ return 'Unknown result.';
+}
+function approve(m,p){
+ if(!p||!marketAllowed(m)||S.admin[m].paused||active(m)!==p)return 'Auction is not active or is paused.';
+ const err=verifyProposal(p);if(err)return err;const r=p.pending;
+ if(r.kind==='sign'){const e=finalize(p,r.team,r.salary,r.years);if(e)return e;if(r.rotate)S.priority=S.priority.filter(x=>x!==r.team).concat(r.team)}
+ else if(r.kind==='release'){p.result={released:true};p.stage='done';S.ufa.push(makePlayer('released-'+p.id,p.name,p.pos,p.points));S.log.unshift(p.name+' released to UFA at '+money(bands[p.pos][0]))}
+ else {p.stage='done';p.result={unsigned:true}}
+ delete p.pending;audit(p.name+' · approved '+r.kind+(r.team?' to '+teamName(r.team)+' at '+money(r.salary)+' / '+r.years+'yr':''));advanceIfDone(m);return '';
+}
+function reject(m,p,reason){
+ if(!p||active(m)!==p||!p.pending||!reason.trim())return 'Enter a reason for returning the pending result.';
+ p.stage=p.pending.prior;delete p.pending;audit(p.name+' · returned for review: '+reason.trim().slice(0,240));return '';
+}
+function closeOutside(m,p){
+ if(!p||!biddingOpen(m)||active(m)!==p||p.stage!=='live')return 'No active open auction.';
+ audit(p.name+' · outside bidding closed.');
+ if(p.owner){p.stage='match';return ''}return awardOutside(p)
+}
+function advanceIfDone(m){if(!active(m)&&S.phase[m]==='live'){S.phase[m]='complete';S.admin[m].open=false;audit(m.toUpperCase()+' auction queue complete.');}const n=active(m);if(n)selected[m]=n.id}
 const badge=(t,cls='')=>'<span class="om-badge '+cls+'">'+E(t)+'</span>';
 const btn=(text,action,classes='',disabled=false)=>'<button type="button" data-action="'+action+'" class="'+classes+'" '+(disabled?'disabled':'')+'>'+E(text)+'</button>';
 const heading=(t,desc)=>'<div class="om-title"><div><small>2027 OFFSEASON · DESIGN PREVIEW</small><h2>'+E(t)+'</h2><p>'+E(desc)+'</p></div>'+btn('Reset demo','reset','om-secondary')+'</div><div class="om-warning"><strong>DEMO ONLY</strong> · Fictional franchises, players, salaries and values. No bids, picks or contracts are sent to ESPN or Google Sheets. Closing or refreshing the page resets progress.</div>';
@@ -95,7 +126,7 @@ function summary(t){return '<div class="om-summary">'+[['Available cap',money(CA
 function teamPicker(){return '<label>Acting demo franchise <select id="om-team">'+S.teams.map(t=>'<option value="'+t.id+'" '+(t.id===team?'selected':'')+'>'+E(t.name)+'</option>').join('')+'</select></label>'}
 const table=(h,body)=>'<div class="om-scroll"><table><thead><tr>'+h.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table></div>';
 function bandTable(){return '<details class="om-rules"><summary>Sample veteran minimums &amp; MYC bands</summary>'+table(['Position','Vet min','2yr+','3yr+','4yr+'],pos.map(p=>'<tr><td>'+p+'</td>'+bands[p].map(x=>'<td>'+money(x)+'</td>').join('')+'</tr>').join(''))+'<p class="muted">Band values are fictional. The minimum term is based on offered salary; longer terms are allowed. Actual 2027 thresholds will be supplied after final 2026 scoring.</p></details>'}
-function stageText(p){return p.result?p.result.released?'Released to UFA':p.result.unsigned?'Unsigned':'Signed · '+teamName(p.result.team):p.stage==='match'?'RFA decision':p.stage==='last'?'Final call · tie':p.stage==='live'?'Qualified auction':'Initial bidding'}
+function stageText(p){return p.result?p.result.released?'Released to UFA':p.result.unsigned?'Unsigned':'Signed · '+teamName(p.result.team):p.stage==='review'?'Commissioner review':p.stage==='match'?'RFA decision':p.stage==='last'?'Final call · tie':p.stage==='live'?'Qualified auction':'Initial bidding'}
 function marketList(m){
  let items=S[m].filter(p=>(filter==='ALL'||p.pos===filter)&&(!q||p.name.toLowerCase().includes(q.toLowerCase())));
  const idx=new Map(S.queues[m].map((id,i)=>[id,i]));
@@ -107,7 +138,7 @@ function offerForm(p,isMatch=false){
  const b=best(p),start=isMatch?(b?.salary??price(p)):p.stage==='initial'?(p.bids.find(o=>o.team===team)?nextDollar(p.bids.find(o=>o.team===team).salary):price(p)):b?nextDollar(b.salary):price(p);
  const y=isMatch?(b?.years??minYears(p.pos,start)):minYears(p.pos,start);
  return '<div class="om-form">'+(isMatch?'<label class="om-full">Matching method <select id="om-method"><option value="exact">Match / longer term</option><option value="discount" '+(!b||minYears(p.pos,b.salary)<3?'disabled':'')+'>Hometown Discount</option><option value="cousins" '+(!b?'disabled':'')+'>Kirk Cousins Rule</option></select></label>':'')+
- '<label>Annual salary <input id="om-salary" type="number" step="0.1" min="0" value="'+start.toFixed(1)+'"></label><label>Contract years <select id="om-years">'+[1,2,3,4].map(x=>'<option '+(x===y?'selected':'')+'>'+x+'</option>').join('')+'</select></label><div id="om-check" class="om-note om-full" aria-live="polite"></div>'+btn(isMatch?'Confirm demo signing':'Place demo bid',isMatch?'match':'bid','om-primary')+'</div>';
+ '<label>Annual salary <input id="om-salary" type="number" step="0.1" min="0" value="'+start.toFixed(1)+'"></label><label>Contract years <select id="om-years">'+[1,2,3,4].map(x=>'<option '+(x===y?'selected':'')+'>'+x+'</option>').join('')+'</select></label><div id="om-check" class="om-note om-full" aria-live="polite"></div>'+btn(isMatch?'Submit matching decision':'Place demo bid',isMatch?'match':'bid','om-primary')+'</div>';
 }
 function playerDetail(p,m){
  if(!p)return '<p class="empty">Select a player to review bidding.</p>';
@@ -116,6 +147,8 @@ function playerDetail(p,m){
  '<div class="om-metrics"><div><small>Prior season FPTS</small><strong>'+p.points.toFixed(2)+'</strong></div><div><small>'+ (p.owner?'Asking price':'Veteran minimum')+'</small><strong>'+money(price(p))+'</strong></div><div><small>Minimum term</small><strong>'+minYears(p.pos,price(p))+' yr</strong></div></div>'+
  '<h4>Visible offers</h4>'+table(['Franchise','Salary','Years'],p.bids.slice().sort(cmp).map(o=>'<tr><td>'+E(teamName(o.team))+(same(o,b)?' '+badge('TOP','om-gold'):'')+'</td><td>'+money(o.salary)+'</td><td>'+o.years+'</td></tr>').join('')||'<tr><td colspan="3">No outside bids yet.</td></tr>');
  if(p.result)return html+'<p class="om-note om-good">'+E(p.result.released?'Released to UFA at the positional veteran minimum.':p.result.unsigned?'Unsigned in this demo.':teamName(p.result.team)+' signed '+money(p.result.salary)+' / '+p.result.years+' years.')+'</p>';
+ if(p.stage==='review')return html+'<p class="om-note om-attention">Result submitted. Awaiting commissioner approval; no cap or roster change yet.</p><a href="#offseason-commissioner">Open commissioner rehearsal →</a>';
+ if(!biddingOpen(m))return html+'<p class="om-note">Market is not open or is paused. <a href="#offseason-commissioner">Commissioner controls →</a></p>';
  if(p.stage==='initial'){return html+(rights?'<p class="om-note">You hold matching rights automatically; no qualifying bid is required.</p>':offerForm(p))}
  if(!isActive)return html+'<p class="om-note">Waiting in auction queue. The active auction is '+E(active(m)?.name||'—')+'.</p>';
  if(p.stage==='match'){
@@ -127,8 +160,7 @@ function playerDetail(p,m){
  }
  if(!rights&&p.eligible.includes(team))html+=offerForm(p);
  else html+='<p class="muted">'+(rights?'Matching rights are reserved until outside bidding closes.':'This simulated franchise did not qualify during initial bidding.')+'</p>';
- if(p.stage==='last')html+=btn('Confirm final call · award by priority','priority','om-primary');
- else html+=btn('Close outside bidding','close-player','om-secondary');
+ html+='<p class="muted"><a href="#offseason-commissioner">Commissioner controls →</a> · Auction closure and final-call confirmation are handled there.</p>';
  return html;
 }
 function market(){
@@ -140,8 +172,8 @@ function market(){
  '<div class="om-toolbar">'+teamPicker()+'<span>'+badge(S.phase[m]==='initial'?'Initial bidding':S.phase[m]==='live'?'Player-by-player auctions':'Demo market complete','om-gold')+'</span></div>'+summary(getTeam(team))+
  '<div class="om-steps">'+(m==='rfa'?['Initial offers','Live auctions','RFA decisions']:['Initial offers','Live auctions','Final signings']).map((x,i)=>'<span class="'+(S.phase[m]==='initial'&&i===0||S.phase[m]==='live'&&i===1||S.phase[m]==='complete'&&i===2?'om-current':'')+'">'+(i+1)+'. '+x+'</span>').join('')+'</div>'+
  (S.ufaStandalone&&m==='ufa'?'<p class="om-note">Independent UFA-only rehearsal; RFA is not simulated in this scenario.</p>':'')+(warning?'<p class="om-note om-attention">Complete the RFA demonstration before opening UFA auctions, or load a separate UFA-only rehearsal. '+btn('Start UFA-only rehearsal','ufa-only','om-secondary')+'</p>':'')+
- '<div class="om-toolbar"><div><strong>'+S[m].filter(x=>!x.result).length+' players available</strong><p class="muted">'+(S.phase[m]==='initial'?'Public qualifying offers are visible to all demo franchises.':current?'On the clock: '+E(current.name):'All demo auctions resolved.')+'</p></div>'+
- (S.phase[m]==='initial'?btn('Close initial bidding & build queue','close-initial','om-primary',warning):current?btn('Go to active auction','active','om-primary'):'')+'</div>'+
+ '<div class="om-toolbar"><div><strong>'+S[m].filter(x=>!x.result).length+' players available</strong><p class="muted">'+(S.phase[m]==='initial'?'Public qualifying offers are visible to all demo franchises. '+(biddingOpen(m)?'Bidding open.':'Bidding not open or paused.')+'':current?'On the clock: '+E(current.name):'All demo auctions resolved.')+'</p></div>'+
+ ('<a class="om-admin-link" href="#offseason-commissioner">Commissioner controls →</a>'+ (current?btn('Go to active auction','active','om-secondary'):'') )+'</div>'+
  '<div class="om-market-grid"><section class="om-panel"><h3>Player marketplace</h3>'+marketList(m)+'</section><section class="om-panel">'+playerDetail(p,m)+'</section></div>'+
  '<div class="om-bottom"><section class="om-panel"><h3>Waiver priority</h3><p class="muted">Carries from RFA to UFA. Priority changes only after a confirmed tie award.</p><ol class="om-priority">'+S.priority.map((id,i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span>'+E(teamName(id))+'</li>').join('')+'</ol></section><section class="om-panel"><h3>Demo activity</h3><ul class="om-log">'+(S.log.length?S.log.slice(0,8).map(x=>'<li>'+E(x)+'</li>').join(''):'<li>No actions yet. Try submitting a bid.</li>')+'</ul>'+bandTable()+'</section></div>'+
  (S.phase.ufa==='complete'&&m==='ufa'?'<p class="om-note">End-of-UFA roster check: '+E(S.teams.filter(t=>t.roster<MIN).map(t=>t.name+' ('+t.roster+')').join(', ')||'All franchises meet the minimum')+'.</p>':'');
@@ -160,10 +192,98 @@ function draft(){
  '<p class="muted">Sample salaries are fixed by overall pick and deliberately descending. The real top-48 five-class average calculation will replace this schedule after the season.</p></section></div>'+
  '<section class="om-panel"><h3>Selections &amp; contract status</h3>'+table(['Pick','Franchise','Rookie','Salary','Length'],picked.map(x=>'<tr><td><button class="om-player-link" data-pick="'+x.number+'">'+x.round+'.'+String(x.slot).padStart(2,'0')+'</button></td><td>'+E(teamName(x.owner))+'</td><td>'+E(S.prospects.find(z=>z.id===x.player).name)+'</td><td>'+money(x.salary)+'</td><td>'+E(x.years?x.years+'yr':'Pending')+'</td></tr>').join('')||'<tr><td colspan="5">No selections made.</td></tr>')+'</section>';
 }
+const deadlineFields=[['grace','Contract compliance grace period'],['draft','Rookie draft begins'],['rookie','Rookie contract deadline'],['rfa','RFA initial offers close'],['rfaEnd','RFA target completion'],['ufa','UFA initial offers close'],['ufaEnd','UFA roster compliance deadline']];
+const marketState=m=>!marketAllowed(m)?'Locked':S.phase[m]==='complete'?'Queue complete':S.admin[m].paused?'Paused':!S.admin[m].open?'Not opened':S.phase[m]==='initial'?'Initial offers open':'Live auctions';
+const blockers=()=>S.teams.flatMap(t=>{
+ const issues=[];if(t.roster<MIN)issues.push((MIN-t.roster)+' short of roster minimum');if(t.roster>MAX)issues.push('Above roster maximum');if(t.salary>CAP+1e-7)issues.push('Over salary cap');for(const y of [2,3,4])if(t.counts[y]>LIMIT[y])issues.push(y+'yr limit exceeded');return issues.length?[{team:t.name,issues}]:[];
+});
+function adminAction(a){
+ const m=adminMode,p=active(m),ad=S.admin[m];
+ let error='',message='';
+ if(a==='admin-save-dates'){
+  const next={};for(const [k] of deadlineFields){const value=root.querySelector('#om-deadline-'+k)?.value||'';if(value&&!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))return {error:'Enter a valid date and time.'};next[k]=value}
+  // Deadlines are planning references, not time-triggered gates during rehearsal.
+  if(next.draft&&next.rookie&&next.rookie<next.draft)return {error:'Rookie contract deadline must follow the draft.'};
+  if(next.grace&&next.draft&&next.grace>next.draft)return {error:'Contract compliance grace period should end before the rookie draft.'};
+  if(next.rfa&&next.rfaEnd&&next.rfaEnd<next.rfa)return {error:'RFA completion must follow the initial bidding deadline.'};
+  if(next.ufa&&next.ufaEnd&&next.ufaEnd<next.ufa)return {error:'UFA compliance deadline must follow its initial bidding deadline.'};
+  if(next.rfaEnd&&next.ufa&&next.ufa<next.rfaEnd)return {error:'UFA bidding deadline must follow RFA completion.'};
+  S.admin.deadlines=next;audit('Commissioner saved rehearsal deadlines (Eastern time).');return {message:'Demo deadlines saved.'};
+ }
+ if(a==='admin-certify'){
+  if(S.phase.ufa!=='complete')return {error:'Finish the UFA auction queue first.'};
+  if(blockers().length)return {error:'Cannot certify: '+blockers().length+' franchises are not offseason compliant.'};
+  if(S.picks.some(p=>p.player&&!p.years))return {error:'Complete pending rookie contract assignments before certification.'};
+  S.admin.ufaCertified=true;audit('Commissioner certified end-of-UFA demo compliance.');return {message:'Demo end-of-UFA compliance certified.'};
+ }
+ if(!marketAllowed(m))return {error:'This market is locked. Complete RFA first or start the separate UFA-only rehearsal.'};
+ if(a==='admin-open'){
+  if(S.phase[m]!=='initial'||ad.open)return {error:'Initial bidding is already opened or closed.'};
+  ad.open=true;ad.paused=false;audit('Commissioner opened '+m.toUpperCase()+' initial bidding.');message='Initial bidding is open.';
+ }else if(a==='admin-pause'){
+  if(!ad.open||ad.paused||S.phase[m]==='complete')return {error:'Market is not open.'};
+  ad.paused=true;audit('Commissioner paused '+m.toUpperCase()+'.');message='Market paused. No bids or matching decisions can be submitted.';
+ }else if(a==='admin-resume'){
+  if(!ad.paused)return {error:'Market is not paused.'};
+  ad.paused=false;audit('Commissioner resumed '+m.toUpperCase()+'.');message='Market resumed.';
+ }else if(a==='admin-close-initial'){
+  if(S.phase[m]!=='initial'||!biddingOpen(m))return {error:'Open initial bidding before closing it.'};
+  if(!window.confirm('Close qualifying bids and lock the auction order by highest initial salary, then years?'))return {};
+  closeInitial(m);message='Initial bidding closed. Auction queue is ready.';
+ }else if(a==='admin-close-player'){
+  if(!window.confirm('Close outside bidding for the active player?'))return {};error=closeOutside(m,p);message='Outside bidding closed. Review the next step.';
+ }else if(a==='admin-final-call'){
+  if(!biddingOpen(m)||p?.stage!=='last')return {error:'No active tie requiring a final call.'};
+  if(!root.querySelector('#om-last-confirm')?.checked)return {error:'Confirm the tied owners received a final opportunity to increase their offers.'};
+  error=awardOutside(p,true);message='Priority-based outcome submitted for review; order unchanged until approval.';
+ }else if(a==='admin-approve'){
+  if(!p?.pending)return {error:'No pending result.'};
+  if(!window.confirm('Approve this fictional result and update demo cap, roster and waiver priority as applicable?'))return {};
+  error=approve(m,p);message='Result approved. Demo ledger updated.';
+ }else if(a==='admin-return'){
+  error=reject(m,p,root.querySelector('#om-return-reason')?.value||'');message='Result returned without changing the roster or waiver order.';
+ }
+ return {error,message};
+}
+function adminUI(){
+ const m=adminMode,p=active(m),ad=S.admin[m],locked=!marketAllowed(m),result=p?.pending,reviews=[...S.rfa,...S.ufa].filter(x=>x.pending).length;
+ const marketCard=k=>'<button class="om-control-card '+(m===k?'om-selected':'')+'" data-admin-market="'+k+'" aria-pressed="'+(m===k)+'"><span>'+k.toUpperCase()+' Marketplace</span><strong>'+E(marketState(k))+'</strong><small>'+S[k].filter(x=>x.result).length+' / '+S[k].length+' resolved</small></button>';
+ let controls='';
+ if(locked)controls='<p class="om-note">Market locked. '+(m==='ufa'?'Complete RFA first, or use the UFA-only rehearsal on the owner page.':'UFA-only rehearsal is active; reset to return to RFA.')+'</p>';
+ else if(S.phase[m]==='complete')controls='<p class="om-note om-good">All auctions reviewed and resolved. '+(m==='rfa'?'UFA is now eligible to open.':'Review end-of-UFA compliance below.')+'</p>';
+ else if(!ad.open)controls=btn('Open initial bidding','admin-open','om-primary');
+ else if(ad.paused)controls=btn('Resume market','admin-resume','om-primary');
+ else controls=btn('Pause market','admin-pause','om-secondary')+(S.phase[m]==='initial'?btn('Close initial bidding & set queue','admin-close-initial','om-primary'):'');
+ const pendingText=result?(result.kind==='sign'?teamName(result.team)+' · '+money(result.salary)+' / '+result.years+'yr · '+result.method:result.kind==='release'?'Release to UFA at '+money(bands[p.pos][0])+'; matching rights revoked':'Remain unsigned'):'';
+ let detail='';
+ if(p){
+ const b=best(p),tied=top(p),win=tied.slice().sort((a,b)=>S.priority.indexOf(a.team)-S.priority.indexOf(b.team))[0];
+ detail='<div class="om-playerhead"><span class="om-pos">'+p.pos+'</span><div><h3>'+E(p.name)+'</h3><p>'+E(p.owner?'Rights: '+teamName(p.owner):'Unrestricted')+'</p></div>'+badge(stageText(p),'om-gold')+'</div>'+
+ '<div class="om-metrics"><div><small>Leading offer</small><strong>'+E(b?money(b.salary):'—')+'</strong></div><div><small>Term</small><strong>'+E(b?b.years+' yr':'—')+'</strong></div><div><small>Qualified owners</small><strong>'+p.eligible.length+'</strong></div></div>'+
+ '<div class="om-offers">'+table(['Qualified franchise','Salary','Years'],p.bids.slice().sort(cmp).map(x=>'<tr><td>'+E(teamName(x.team))+'</td><td>'+money(x.salary)+'</td><td>'+x.years+'</td></tr>').join('')||'<tr><td colspan="3">No qualifying outside bids.</td></tr>')+'</div>';
+ if(p.stage==='live')detail+=btn('Close outside bidding','admin-close-player','om-primary',!biddingOpen(m));
+ if(p.stage==='match')detail+='<div class="om-note">Awaiting the RFA rights holder’s decision. <a href="#rfa">Open owner marketplace →</a></div>';
+ if(p.stage==='last')detail+='<div class="om-note om-attention"><strong>Final call required.</strong> '+E(tied.map(x=>teamName(x.team)).join(', '))+' tied. If unchanged, '+E(teamName(win?.team))+' is next by waiver priority.</div><label class="om-confirm"><input type="checkbox" id="om-last-confirm"> I notified the tied owners and gave them a final opportunity to raise their offers.</label>'+btn('Submit priority outcome','admin-final-call','om-primary',!biddingOpen(m));
+ if(result){const e=verifyProposal(p);detail+='<div class="om-note"><strong>Pending result</strong><p>'+E(pendingText)+'</p><p class="'+(e?'om-attention':'om-good')+'">'+E(e||'Passes demo rule and capacity recheck.')+'</p></div><div class="om-action-row">'+btn('Approve result','admin-approve','om-primary',!!e||ad.paused)+'</div><label class="om-return">Return reason <input id="om-return-reason" placeholder="Explain why the result needs review" maxlength="240"></label>'+btn('Return for review','admin-return','om-secondary');}
+ }else detail='<p class="empty">'+(S.phase[m]==='initial'?'Close initial bidding to build the player-by-player queue.':'No unresolved auctions in this market.')+'</p>';
+ const qRows=(S.phase[m]==='initial'?[...S[m]].sort((a,b)=>{const x=best(a),y=best(b);return x&&y?cmp(x,y):x?-1:y?1:price(b)-price(a)}):queue(m)).map((x,i)=>{
+ const b=best(x);return '<tr class="'+(x===p?'om-selected':'')+'"><td>'+String(i+1).padStart(2,'0')+'</td><td><strong>'+E(x.name)+'</strong><small>'+x.pos+'</small></td><td>'+E(b?money(b.salary)+' / '+b.years+'yr':'No bid')+'</td><td>'+E(x===p?'ACTIVE · '+stageText(x):stageText(x))+'</td></tr>';
+ }).join('');
+ const assigned=S.picks.filter(x=>x.player).length,pendingContracts=S.picks.filter(x=>x.player&&!x.years).length,issues=blockers();
+ return heading('Offseason Commissioner Center','Control the sample offseason from one place: open markets, review auctions, approve results, and establish deadlines.')+
+ '<p class="om-note om-attention"><strong>Rehearsal role only.</strong> Anyone viewing this preview can test commissioner controls. Production authentication and shared state are not enabled.</p>'+
+ '<div class="om-summary om-admin-stats"><div><small>RFA resolved</small><strong>'+S.rfa.filter(x=>x.result).length+' / '+S.rfa.length+'</strong><span>'+E(marketState('rfa'))+'</span></div><div><small>UFA resolved</small><strong>'+S.ufa.filter(x=>x.result).length+' / '+S.ufa.length+'</strong><span>'+E(marketState('ufa'))+'</span></div><div><small>Pending approvals</small><strong>'+reviews+'</strong><span>Cap changes only on approval</span></div><div><small>Rookie selections</small><strong>'+assigned+' / 48</strong><span>'+pendingContracts+' contracts pending</span></div></div>'+
+ '<section class="om-panel"><div class="om-toolbar"><h3>Free agency controls</h3><a href="#'+m+'">View owner marketplace →</a></div><div class="om-control-grid">'+marketCard('rfa')+marketCard('ufa')+'</div><div class="om-toolbar"><strong>'+m.toUpperCase()+' · '+E(marketState(m))+'</strong><div class="om-action-row">'+controls+'</div></div><div class="om-market-grid"><section class="om-inner"><h4>'+(S.phase[m]==='initial'?'Projected auction order':'Locked auction queue')+'</h4><p class="muted">Highest initial salary first; contract length breaks equal salary. No manual reordering.</p>'+table(['Order','Player','Top offer','Status'],qRows||'<tr><td colspan="4">No players.</td></tr>')+'</section><section class="om-inner"><h4>Active auction &amp; result</h4>'+detail+'</section></div></section>'+
+ '<div class="om-bottom"><section class="om-panel"><h3>Offseason calendar</h3><p class="muted">Enter planned deadlines in Eastern time. In this preview they are advisory; the commissioner opens and closes activities manually.</p><div class="om-calendar">'+deadlineFields.map(([k,l])=>'<label>'+E(l)+'<input id="om-deadline-'+k+'" type="datetime-local" value="'+E(S.admin.deadlines[k]||'')+'"></label>').join('')+'</div>'+btn('Save demo deadlines','admin-save-dates','om-primary')+'<p class="muted">No alerts or automatic closings are scheduled.</p></section>'+
+ '<section class="om-panel"><h3>Rookie draft &amp; contract assignments</h3><p class="muted">Separate drafting and contract assignment deadlines. Draft controls are still in the V15.3 rehearsal; commissioner-only draft permissions will be implemented later.</p><div class="om-metrics"><div><small>Picks made</small><strong>'+assigned+'/48</strong></div><div><small>Pending terms</small><strong>'+pendingContracts+'</strong></div><div><small>Phase</small><strong>'+E(S.draftPhase==='draft'?'Draft':'Terms')+'</strong></div></div><a class="om-admin-link" href="#rookie-draft">Open rookie draft rehearsal →</a><h3>Waiver priority</h3><ol class="om-priority">'+S.priority.map((id,i)=>'<li><span>'+String(i+1).padStart(2,'0')+'</span>'+E(teamName(id))+'</li>').join('')+'</ol></section></div>'+
+ '<section class="om-panel"><div class="om-toolbar"><h3>End-of-UFA compliance</h3>'+badge(S.admin.ufaCertified?'Certified':issues.length?issues.length+' franchises need review':'Ready for review',S.admin.ufaCertified?'om-gold':'')+'</div><p class="muted">No offseason IR relief. Final UFA roster minimum 18, maximum 22, $350 cap; 2 four-year, 3 three-year and 5 two-year contracts.</p>'+table(['Franchise','Roster','Cap room','4yr','3yr','2yr','Status'],S.teams.map(t=>'<tr><td>'+E(t.name)+'</td><td>'+t.roster+'/22</td><td>'+money(CAP-t.salary)+'</td><td>'+t.counts[4]+'/2</td><td>'+t.counts[3]+'/3</td><td>'+t.counts[2]+'/5</td><td>'+E(issues.find(x=>x.team===t.name)?.issues.join('; ')||'Compliant')+'</td></tr>').join(''))+'<div class="om-action-row">'+btn('Certify end-of-UFA compliance','admin-certify','om-primary',S.admin.ufaCertified||S.phase.ufa!=='complete'||issues.length>0||pendingContracts>0)+'</div></section>'+
+ '<section class="om-panel"><h3>Commissioner activity log</h3><p class="muted">Rehearsal audit trail · latest first · resets with the demo.</p>'+table(['Time (ET)','Event'],S.admin.audit.map(x=>'<tr><td>'+E(new Date(x.at).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+'</td><td>'+E(x.text)+'</td></tr>').join('')||'<tr><td colspan="2">No actions yet. Open an initial bidding period to begin.</td></tr>')+'</section>';
+}
+
 function notice(s,isBad=false){message=s;bad=isBad}
 function draw(){
  if(!root?.isConnected)return;
- root.innerHTML=(mode==='draft'?draft():market())+'<div id="om-toast" class="om-toast '+(bad?'om-error':'om-good')+'" role="status" '+(!message?'hidden':'')+'>'+E(message)+'</div>';
+ root.innerHTML=(mode==='admin'?adminUI():mode==='draft'?draft():market())+'<div id="om-toast" class="om-toast '+(bad?'om-error':'om-good')+'" role="status" '+(!message?'hidden':'')+'>'+E(message)+'</div>';
 }
 function formValues(){return [Number(root.querySelector('#om-salary')?.value),Number(root.querySelector('#om-years')?.value)]}
 function check(){
@@ -177,29 +297,31 @@ function check(){
 }
 function action(a){
  let err='',msg='',p=player(selected[mode]),b=best(p||{bids:[]});
- if(a==='reset'){if(!window.confirm('Reset all fictional bids, draft picks and contracts?'))return;S=seed();selected={rfa:'r1',ufa:'u1'};draftSelected=1;round=1;prospect='p0';msg='Demo reset.'}
- else if(a==='ufa-only'){if(!window.confirm('Start a fresh UFA-only rehearsal? This resets any sample bids, draft selections and RFA decisions.'))return;S=seed();S.ufaStandalone=true;selected={rfa:'r1',ufa:'u1'};draftSelected=1;round=1;prospect='p0';msg='UFA-only rehearsal ready.'}
- else if(a==='close-initial'){if(mode==='ufa'&&S.phase.rfa!=='complete'&&!S.ufaStandalone)return;closeInitial(mode);msg='Initial bidding closed. Auction queue set by highest offer, then contract length.'}
+ if(a==='reset'){if(!window.confirm('Reset all fictional bids, draft picks and contracts?'))return;S=seed();adminMode='rfa';selected={rfa:'r1',ufa:'u1'};draftSelected=1;round=1;prospect='p0';msg='Demo reset.'}
+ else if(a==='ufa-only'){if(!window.confirm('Start a fresh UFA-only rehearsal? This resets any sample bids, draft selections and RFA decisions.'))return;S=seed();S.ufaStandalone=true;adminMode='ufa';selected={rfa:'r1',ufa:'u1'};draftSelected=1;round=1;prospect='p0';msg='UFA-only rehearsal ready.'}
+ 
+ else if(a.startsWith('admin-')&&mode==='admin'){const r=adminAction(a);if(r){err=r.error||'';msg=r.message||''}}
  else if(a==='active'){selected[mode]=active(mode)?.id}
  else if(a==='rights'){team=p.owner}
  else if(a==='bid'){const [s,y]=formValues();err=bid(p,team,s,y,mode);msg='Demo bid recorded.'}
- else if(a==='close-player'&&active(mode)===p&&p.stage==='live'){if(p.owner)p.stage='match';else err=awardOutside(p);msg='Outside bidding closed.'}
- else if(a==='match'&&active(mode)===p&&p.stage==='match'&&team===p.owner){const [s,y]=formValues(),method=root.querySelector('#om-method').value;err=matchError(p,s,y,method)||finalize(p,team,s,y);msg='Demo contract signed.'}
- else if(a==='decline'&&active(mode)===p&&p.stage==='match'&&team===p.owner){err=release(p);msg=b?'Matching declined. Outside result reviewed.':'Player moved to UFA.'}
- else if(a==='priority'&&active(mode)===p&&p.stage==='last'){if(!window.confirm('Confirm the final call has been made to tied owners and no higher offer was submitted?'))return;err=awardOutside(p,true);msg='Demo award confirmed; waiver priority updated.'}
+ 
+ else if(a==='match'&&biddingOpen(mode)&&active(mode)===p&&p.stage==='match'&&team===p.owner){const [s,y]=formValues(),method=root.querySelector('#om-method').value;err=matchError(p,s,y,method)||room(getTeam(team),s,y)||propose(p,{kind:'sign',team,salary:s,years:y,method:method==='exact'?'Match / longer term':method==='discount'?'Hometown Discount':'Kirk Cousins Rule',matchMethod:method,rotate:false});msg='Matching decision sent for commissioner review.'}
+ else if(a==='decline'&&biddingOpen(mode)&&active(mode)===p&&p.stage==='match'&&team===p.owner){err=release(p);msg=b?'Matching declined; outside result awaits review or final call.':'Release requested; commissioner approval required.'}
+ 
  else if(a==='on-clock'){const pick=S.picks.find(x=>!x.player);if(pick){draftSelected=pick.number;round=pick.round}}
- else if(a==='draft'&&S.draftPhase==='draft'){const x=S.picks.find(x=>!x.player);if(!x||x.number!==draftSelected)return;const pl=S.prospects.find(z=>z.id===prospect&&!S.picks.some(k=>k.player===z.id))||S.prospects.find(z=>!S.picks.some(k=>k.player===z.id));if(!pl)return;err=room(getTeam(x.owner),x.salary,1);if(!err){x.player=pl.id;const t=getTeam(x.owner);t.salary+=x.salary;t.roster++;S.log.unshift(teamName(x.owner)+' drafted '+pl.name);msg='Demo selection recorded. Contract length pending.';const next=S.picks.find(z=>!z.player);if(next){draftSelected=next.number;round=next.round}prospect=S.prospects.find(z=>!S.picks.some(k=>k.player===z.id))?.id}}
- else if(a==='auto-draft'&&S.draftPhase==='draft'){if(!window.confirm('Fill remaining picks with the highest-ranked available fictional prospects?'))return;let count=0;for(const x of S.picks.filter(x=>!x.player)){const pl=S.prospects.find(z=>!S.picks.some(k=>k.player===z.id)),t=getTeam(x.owner);err=room(t,x.salary,1);if(err||!pl){draftSelected=x.number;round=x.round;err=err||'No prospects remain';break}x.player=pl.id;t.salary+=x.salary;t.roster++;count++}if(!err){draftSelected=S.picks.find(x=>!x.years)?.number||1;round=S.picks[draftSelected-1].round}msg=count+' fictional selections recorded. Contract lengths pending.';if(err)err=count+' selections recorded before stopping: '+err;}
- else if(a==='contract-phase'&&S.picks.every(x=>x.player)){S.draftPhase='contracts';draftSelected=S.picks.find(x=>!x.years)?.number||1;round=S.picks[draftSelected-1].round;msg='Draft complete. Assign rookie contracts in the separate contract period.'}
- else if(a==='assign'&&S.draftPhase==='contracts'){const x=S.picks[draftSelected-1],y=Number(root.querySelector('#om-dyears')?.value);if(!x.player||x.years||![1,2,3,4].includes(y))return;const t=getTeam(x.owner);err=room(t,0,y,true);if(!err){x.years=y;if(y>1)t.counts[y]++;msg='Demo rookie contract assigned.';const next=S.picks.find(z=>z.player&&!z.years);if(next){draftSelected=next.number;round=next.round}}}
- if(mode!=='draft'&&p?.result&&a!=='reset'&&a!=='ufa-only')advanceIfDone(mode);
+ else if(a==='draft'&&S.draftPhase==='draft'){const x=S.picks.find(x=>!x.player);if(!x||x.number!==draftSelected)return;const pl=S.prospects.find(z=>z.id===prospect&&!S.picks.some(k=>k.player===z.id))||S.prospects.find(z=>!S.picks.some(k=>k.player===z.id));if(!pl)return;err=room(getTeam(x.owner),x.salary,1);if(!err){x.player=pl.id;S.admin.ufaCertified=false;const t=getTeam(x.owner);t.salary+=x.salary;t.roster++;S.log.unshift(teamName(x.owner)+' drafted '+pl.name);audit(teamName(x.owner)+' selected '+pl.name+' at pick '+x.number+'.');msg='Demo selection recorded. Contract length pending.';const next=S.picks.find(z=>!z.player);if(next){draftSelected=next.number;round=next.round}prospect=S.prospects.find(z=>!S.picks.some(k=>k.player===z.id))?.id}}
+ else if(a==='auto-draft'&&S.draftPhase==='draft'){if(!window.confirm('Fill remaining picks with the highest-ranked available fictional prospects?'))return;let count=0;for(const x of S.picks.filter(x=>!x.player)){const pl=S.prospects.find(z=>!S.picks.some(k=>k.player===z.id)),t=getTeam(x.owner);err=room(t,x.salary,1);if(err||!pl){draftSelected=x.number;round=x.round;err=err||'No prospects remain';break}x.player=pl.id;S.admin.ufaCertified=false;t.salary+=x.salary;t.roster++;count++}audit('Simulated '+count+' remaining rookie selections.');if(!err){draftSelected=S.picks.find(x=>!x.years)?.number||1;round=S.picks[draftSelected-1].round}msg=count+' fictional selections recorded. Contract lengths pending.';if(err)err=count+' selections recorded before stopping: '+err;}
+ else if(a==='contract-phase'&&S.picks.every(x=>x.player)){S.draftPhase='contracts';draftSelected=S.picks.find(x=>!x.years)?.number||1;round=S.picks[draftSelected-1].round;audit('Rookie contract assignment rehearsal opened.');msg='Draft complete. Assign rookie contracts in the separate contract period.'}
+ else if(a==='assign'&&S.draftPhase==='contracts'){const x=S.picks[draftSelected-1],y=Number(root.querySelector('#om-dyears')?.value);if(!x.player||x.years||![1,2,3,4].includes(y))return;const t=getTeam(x.owner);err=room(t,0,y,true);if(!err){x.years=y;S.admin.ufaCertified=false;if(y>1)t.counts[y]++;audit('Pick '+x.number+' · rookie contract assigned '+y+'yr.');msg='Demo rookie contract assigned.';const next=S.picks.find(z=>z.player&&!z.years);if(next){draftSelected=next.number;round=next.round}}}
+ if(['rfa','ufa'].includes(mode)&&p?.result&&a!=='reset'&&a!=='ufa-only')advanceIfDone(mode);
  if(err||msg)notice(err||msg,!!err);draw();check();
 }
 function mount(el,m){
  if(root===el&&mode===m)return;
  if(root!==el){root=el;root.addEventListener('click',e=>{
   const x=e.target.closest('button');if(!x||x.disabled)return;
-  if(x.dataset.select){selected[mode]=x.dataset.select;notice('');draw();check()}
+  if(x.dataset.adminMarket){adminMode=x.dataset.adminMarket;notice('');draw()}
+  else if(x.dataset.select){selected[mode]=x.dataset.select;notice('');draw();check()}
   else if(x.dataset.round){round=Number(x.dataset.round);draw()}
   else if(x.dataset.pick){draftSelected=Number(x.dataset.pick);round=S.picks[draftSelected-1].round;draw()}
   else if(x.dataset.prospect){prospect=x.dataset.prospect;draw()}
