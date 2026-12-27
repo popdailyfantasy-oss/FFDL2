@@ -65,7 +65,7 @@ def write(path, val):
     tmp.replace(path)
 
 def fetch(url):
-    with urlopen(Request(url, headers={"User-Agent":"FFDL-II-Insider/13.7", "Accept":"application/json"}), timeout=35) as response:
+    with urlopen(Request(url, headers={"User-Agent":"FFDL-II-Insider/15.1", "Accept":"application/json"}), timeout=35) as response:
         data = response.read(12_000_001)
         if len(data)>12_000_000: raise ValueError("Response too large")
         return json.loads(data)
@@ -273,6 +273,52 @@ class News:
         self.standings(data,teams)
         if injury_fallback: self.injuries(roster,SHEET,iso(updated))
 
+    def weekly_roundup(self, data, teams, current, regular, completed_season):
+        # Only complete ESPN periods; never publish an in-progress outcome.
+        for week in sorted({int(m.get("matchupPeriodId",0)) for m in data["schedule"]}):
+            if week < max(1,current-1) or not (week < current or completed_season and week == current): continue
+            scheduled=[m for m in data["schedule"] if m.get("matchupPeriodId")==week]
+            pairings=[m for m in scheduled if (m.get("home") or {}).get("teamId") and (m.get("away") or {}).get("teamId")]
+            # A regular-season slate requires all 12 franchises; postseason bye records are allowed.
+            if not pairings or (week<=regular and len(pairings)!=6): continue
+            results=[]; participants=set()
+            try:
+                for m in pairings:
+                    h,a=ident(m["home"]["teamId"]),ident(m["away"]["teamId"])
+                    if h==a or h in participants or a in participants: raise ValueError("Duplicate participant")
+                    participants.update((h,a))
+                    winner=m.get("winner")
+                    if winner not in {"HOME","AWAY","TIE"}: raise ValueError("Unsettled matchup")
+                    hs,aas=number(m["home"]["totalPoints"]),number(m["away"]["totalPoints"])
+                    if (winner=="HOME" and hs<aas) or (winner=="AWAY" and aas<hs) or (winner=="TIE" and hs!=aas): raise ValueError("Inconsistent result")
+                    results.append((teams[h],teams[a],hs,aas,winner,item_text(m.get("playoffTierType"))))
+            except (KeyError,TypeError,ValueError): continue
+            if not results: continue
+            high=max(((points,name) for h,a,hs,aas,_,_ in results for name,points in ((h,hs),(a,aas))),key=lambda x:x[0])
+            tight=min(results,key=lambda r:abs(r[2]-r[3])); spread=abs(tight[2]-tight[3])
+            body=[f"Highest matchup score: {high[1]} with {high[0]:.2f} fantasy points.",f"Closest result: {tight[0]} vs. {tight[1]}, a margin of {spread:.2f} points."]
+            for h,a,hs,aas,w,tier in sorted(results,key=lambda r:-max(r[2],r[3])):
+                outcome=h+' wins' if w=='HOME' else a+' wins' if w=='AWAY' else 'Tie'
+                body.append(f"{a} {aas:.2f} — {h} {hs:.2f} · {outcome}"+(f" · {label(tier)}" if tier and tier!='NONE' else '')+'.')
+            body.append("Highest and closest are among the published completed matchups, not season awards. All results are the ESPN-recorded totals. Open League Central to review the box scores.")
+            postseason=week>regular
+            stage=f"Postseason round {week-regular}" if postseason else f"Week {week}"
+            self.publish(["weekly-roundup",week],"Playoffs" if postseason else "Matchups",f"{stage} roundup: {high[1]} posts {high[0]:.2f}",f"{len(results)} completed matchups; closest margin {spread:.2f} points.",body,ESPN_SOURCE,False,"Round recap",revise=True)
+        # Champion only when ESPN has explicitly finalized the season, and a single
+        # winners-bracket matchup is present in the verified terminal period.
+        if completed_season:
+            title_games=[m for m in data["schedule"] if m.get("matchupPeriodId")==current and m.get("playoffTierType")=="WINNERS_BRACKET" and (m.get("home") or {}).get("teamId") and (m.get("away") or {}).get("teamId")]
+            if len(title_games)==1:
+                m=title_games[0]
+                try:
+                    if m.get("winner") not in {"HOME","AWAY"}: return
+                    w=m["home"] if m["winner"]=="HOME" else m["away"]; l=m["away"] if m["winner"]=="HOME" else m["home"]
+                    ws,ls=number(w["totalPoints"]),number(l["totalPoints"])
+                    if ws<ls:return
+                    champion,runner=teams[ident(w["teamId"])],teams[ident(l["teamId"])]
+                    self.publish(["season-championship",current],"Playoffs",f"{champion} claims the {self.season} championship",f"{champion} defeats {runner}, {ws:.2f}–{ls:.2f}.",[f"ESPN records {champion} as the winner of the final winners-bracket matchup: {ws:.2f}–{ls:.2f} over {runner}.","The season is marked complete by ESPN."],ESPN_SOURCE,True,"Championship recap",revise=True)
+                except (KeyError,ValueError,TypeError): pass
+
     def espn(self,data):
         if int(data.get("id",0))!=25556 or int(data.get("seasonId",0))!=self.season: raise ValueError("Wrong ESPN league or season")
         teams={}
@@ -336,6 +382,7 @@ class News:
         for (week,category,stage),pairs in previews.items():
             self.publish(["preview",week,category,stage],category,f"{stage} matchup preview",
               f"{len(pairs)} published FFDL II matchups to follow.",["The published slate includes:"]+sorted(set(pairs))+["Check ESPN for updated lineups, projections and scores."],ESPN_SOURCE,False,"Matchup preview",revise=True)
+        self.weekly_roundup(data,teams,current,regular,completed_season)
         # Roster list may be omitted by ESPN or inaccessible. Only compare complete returns.
         roster={}
         try:
