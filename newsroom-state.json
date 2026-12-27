@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-27T11:51:05Z",
+    "updated": "2026-12-27T17:51:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -69,7 +69,7 @@
         "name": "Kyle Monangai",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 16
       },
       "4685247": {
@@ -902,7 +902,7 @@
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 4.1
       },
       "4372016": {
@@ -996,7 +996,7 @@
         "name": "Jalen Coker",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 10
       },
       "4596334": {
@@ -1388,7 +1388,7 @@
         "name": "Rhamondre Stevenson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 10
       },
       "4688813": {
@@ -1445,7 +1445,7 @@
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 9.4
       },
       "4431611": {
@@ -1742,7 +1742,7 @@
         "name": "Darren Waller",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "DOUBTFUL",
+        "status": "OUT",
         "salary": 9.6
       }
     },
@@ -1992,7 +1992,7 @@
         "name": "Kyle Monangai",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 16
       },
       "4685247": {
@@ -2825,7 +2825,7 @@
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 4.1
       },
       "4372016": {
@@ -2919,7 +2919,7 @@
         "name": "Jalen Coker",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 10
       },
       "4596334": {
@@ -3311,7 +3311,7 @@
         "name": "Rhamondre Stevenson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 10
       },
       "4688813": {
@@ -3368,7 +3368,7 @@
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 9.4
       },
       "4431611": {
@@ -3665,7 +3665,7 @@
         "name": "Darren Waller",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "DOUBTFUL",
+        "status": "OUT",
         "salary": 9.6
       }
     }
