@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-27T17:51:05Z",
+    "updated": "2026-12-27T22:06:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -1402,7 +1402,7 @@
         "name": "Geno Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 13
       },
       "4241478": {
@@ -1513,7 +1513,7 @@
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 15.8
       },
       "4685555": {
@@ -3325,7 +3325,7 @@
         "name": "Geno Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 13
       },
       "4241478": {
@@ -3436,7 +3436,7 @@
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 15.8
       },
       "4685555": {
