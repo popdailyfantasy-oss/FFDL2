@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-28T09:36:06Z",
+    "updated": "2026-12-28T20:06:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -329,7 +329,7 @@
         "name": "Kaleb Johnson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 19.9
       },
       "4870653": {
@@ -902,7 +902,7 @@
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 4.1
       },
       "4372016": {
@@ -1339,14 +1339,14 @@
         "name": "Skyler Bell",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 5.3
       },
       "4685522": {
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 3.6
       },
       "4429013": {
@@ -1445,7 +1445,7 @@
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 9.4
       },
       "4431611": {
@@ -1558,13 +1558,6 @@
         "status": "ACTIVE",
         "salary": 18
       },
-      "4912274": {
-        "name": "Sione Vaki",
-        "team": "Gibbs Me That Ass",
-        "teamId": "11",
-        "status": "ACTIVE",
-        "salary": 10
-      },
       "4243331": {
         "name": "Cade Otton",
         "team": "Gibbs Me That Ass",
@@ -1585,6 +1578,13 @@
         "teamId": "11",
         "status": "ACTIVE",
         "salary": 10
+      },
+      "5123663": {
+        "name": "Isaac TeSlaa",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE",
+        "salary": 18
       },
       "3916387": {
         "name": "Lamar Jackson",
@@ -1782,6 +1782,7 @@
       "4642d7e1b9a32edda07a",
       "47f44063abc2072c3cda",
       "491357d657efc85c53da",
+      "4bbbffc300b1d98eb48b",
       "502518e1a5bf4ed17408",
       "53f14e8482813ffe521f",
       "56b71125450e2fce99ad",
@@ -1839,6 +1840,7 @@
       "b8521db285579950ec54",
       "c00b7e6d596b38e587b1",
       "c1afb8c67dacd09af0c1",
+      "c283c82c4be54995f2be",
       "c29991a1b11521e4b602",
       "c2afa40f19237dad69a3",
       "c2f36443c12124f2958b",
@@ -2252,7 +2254,7 @@
         "name": "Kaleb Johnson",
         "team": "Squietly Bijan’s Olive",
         "teamId": "3",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 19.9
       },
       "4870653": {
@@ -2825,7 +2827,7 @@
         "name": "Eli Heidenreich",
         "team": "Team Sullivan",
         "teamId": "7",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 4.1
       },
       "4372016": {
@@ -3262,14 +3264,14 @@
         "name": "Skyler Bell",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 5.3
       },
       "4685522": {
         "name": "Ty Simpson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 3.6
       },
       "4429013": {
@@ -3368,7 +3370,7 @@
         "name": "Kaden Wetjen",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 9.4
       },
       "4431611": {
@@ -3481,13 +3483,6 @@
         "status": "ACTIVE",
         "salary": 18
       },
-      "4912274": {
-        "name": "Sione Vaki",
-        "team": "Gibbs Me That Ass",
-        "teamId": "11",
-        "status": "ACTIVE",
-        "salary": 10
-      },
       "4243331": {
         "name": "Cade Otton",
         "team": "Gibbs Me That Ass",
@@ -3508,6 +3503,13 @@
         "teamId": "11",
         "status": "ACTIVE",
         "salary": 10
+      },
+      "5123663": {
+        "name": "Isaac TeSlaa",
+        "team": "Gibbs Me That Ass",
+        "teamId": "11",
+        "status": "ACTIVE",
+        "salary": 18
       },
       "3916387": {
         "name": "Lamar Jackson",
@@ -3758,12 +3760,10 @@
   },
   "matchupFloor": 15,
   "rosterDigest": {
-    "day": "2026-12-25",
+    "day": "2026-12-28",
     "changes": {
-      "b31ea3786f9fd1862bf6": "Gibbs Me That Ass — Joe Mixon: added to roster.",
-      "7e6df4fcb6dacb214366": "Team Hutchison — Xavier Restrepo: added to roster.",
-      "635ed8a1f313cde8186b": "Team Hutchison — Baker Mayfield: no longer on roster.",
-      "7d6ea4c20acf8a0fc94f": "Gibbs Me That Ass — Devin Singletary: no longer on roster."
+      "341cc1a0afadd398828c": "Gibbs Me That Ass — Isaac TeSlaa: added to roster.",
+      "5ba15bb5e3102826eaaa": "Gibbs Me That Ass — Sione Vaki: no longer on roster."
     }
   },
   "injuryDigest": {
