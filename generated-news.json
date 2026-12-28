@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-8dbff0c1880814dea13f",
+      "category": "Injuries",
+      "title": "Travis Hunter: out",
+      "summary": "1 significant status change reported today across FFDL II.",
+      "body": [
+        "RIP Dart — Travis Hunter: questionable to out. Coverage basis: among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable).",
+        "Only significant worsening designations are included. Status is not a diagnosis or a return timetable. Check ESPN before setting lineups."
+      ],
+      "publishedAt": "2026-12-28T02:06:57Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Daily injury report",
+      "status": "published",
+      "breaking": true
+    },
+    {
       "id": "auto-2026-9ba05980798158107117",
       "category": "Injuries",
       "title": "Chase Brown: out",
@@ -404,5 +420,5 @@
   "lastSuccessfulSources": [
     "Sheet"
   ],
-  "checkedDate": "2026-12-27"
+  "checkedDate": "2026-12-28"
 }

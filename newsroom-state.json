@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-27T22:06:05Z",
+    "updated": "2026-12-28T02:06:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -1106,7 +1106,7 @@
         "name": "Mike Washington Jr.",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 9
       },
       "4683062": {
@@ -1171,7 +1171,7 @@
         "name": "Travis Hunter",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 24.5,
         "highSalary": true
       },
@@ -1513,7 +1513,7 @@
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 15.8
       },
       "4685555": {
@@ -3029,7 +3029,7 @@
         "name": "Mike Washington Jr.",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 9
       },
       "4683062": {
@@ -3094,7 +3094,7 @@
         "name": "Travis Hunter",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 24.5,
         "highSalary": true
       },
@@ -3436,7 +3436,7 @@
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 15.8
       },
       "4685555": {
@@ -3767,11 +3767,11 @@
     }
   },
   "injuryDigest": {
-    "day": "2026-12-26",
+    "day": "2026-12-27",
     "changes": {
-      "4362238": {
-        "player": "Chase Brown",
-        "team": "Team Gardella",
+      "4685415": {
+        "player": "Travis Hunter",
+        "team": "RIP Dart",
         "before": "QUESTIONABLE",
         "after": "OUT",
         "reasons": [
