@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-28T02:06:05Z",
+    "updated": "2026-12-28T09:36:06Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -119,7 +119,7 @@
         "name": "Josh Cameron",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 15
       },
       "4869961": {
@@ -1613,14 +1613,14 @@
         "name": "Brian Thomas Jr.",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 15.1
       },
       "4241389": {
         "name": "CeeDee Lamb",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 48,
         "highSalary": true
       },
@@ -2042,7 +2042,7 @@
         "name": "Josh Cameron",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 15
       },
       "4869961": {
@@ -3536,14 +3536,14 @@
         "name": "Brian Thomas Jr.",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 15.1
       },
       "4241389": {
         "name": "CeeDee Lamb",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 48,
         "highSalary": true
       },
