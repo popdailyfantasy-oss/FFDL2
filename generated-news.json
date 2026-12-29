@@ -2,6 +2,153 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-fc82f05c5e4c186bfe7a",
+      "category": "Playoffs",
+      "title": "Doso  Squad defeats RIP Dart, 109.26–86.92",
+      "summary": "Postseason: ESPN records Doso  Squad as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Doso  Squad 109.26, RIP Dart 86.92.",
+        "Postseason: ESPN records Doso  Squad as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup winners consolation ladder."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-efa14d3e0d249d0296dc",
+      "category": "Playoffs",
+      "title": "Postseason round 2 roundup: Gibbs Me That Ass posts 115.00",
+      "summary": "6 completed matchups; closest margin 0.70 points.",
+      "body": [
+        "Highest matchup score: Gibbs Me That Ass with 115.00 fantasy points.",
+        "Closest result: Team Sullivan vs. Team Hutchison, a margin of 0.70 points.",
+        "Skwiat Riot 114.08 — Gibbs Me That Ass 115.00 · Gibbs Me That Ass wins · winners bracket.",
+        "Team Hutchison 114.14 — Team Sullivan 114.84 · Team Sullivan wins · losers consolation ladder.",
+        "Kashyyyk Wookiees 112.10 — Let Mahomies Cook 102.14 · Kashyyyk Wookiees wins · winners bracket.",
+        "Ladd Zeppelin 99.04 — Team Lionetti 109.98 · Team Lionetti wins · losers consolation ladder.",
+        "Doso  Squad 109.26 — RIP Dart 86.92 · Doso  Squad wins · winners consolation ladder.",
+        "Team Gardella 35.48 — No Regarretts 48.20 · No Regarretts wins · losers consolation ladder.",
+        "Highest and closest are among the published completed matchups, not season awards. All results are the ESPN-recorded totals. Open League Central to review the box scores."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Round recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-ea16ea968afdc8bcb360",
+      "category": "Playoffs",
+      "title": "Team Lionetti defeats Ladd Zeppelin, 109.98–99.04",
+      "summary": "Postseason: ESPN records Team Lionetti as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Ladd Zeppelin 99.04, Team Lionetti 109.98.",
+        "Postseason: ESPN records Team Lionetti as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup losers consolation ladder."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-b97e9a2b71a6816dd78f",
+      "category": "Playoffs",
+      "title": "Team Sullivan defeats Team Hutchison, 114.84–114.14",
+      "summary": "Postseason: ESPN records Team Sullivan as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Team Hutchison 114.14, Team Sullivan 114.84.",
+        "Postseason: ESPN records Team Sullivan as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup losers consolation ladder."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-6fd89cba188aab123315",
+      "category": "Playoffs",
+      "title": "Postseason matchup preview",
+      "summary": "6 published FFDL II matchups to follow.",
+      "body": [
+        "The published slate includes:",
+        "Doso  Squad vs. RIP Dart",
+        "Kashyyyk Wookiees vs. Gibbs Me That Ass",
+        "Ladd Zeppelin vs. No Regarretts",
+        "Skwiat Riot vs. Let Mahomies Cook",
+        "Team Hutchison vs. Team Gardella",
+        "Team Lionetti vs. Team Sullivan",
+        "Check ESPN for updated lineups, projections and scores."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Matchup preview",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-3d844633504f839291d1",
+      "category": "Playoffs",
+      "title": "No Regarretts defeats Team Gardella, 48.20–35.48",
+      "summary": "Postseason: ESPN records No Regarretts as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Team Gardella 35.48, No Regarretts 48.20.",
+        "Postseason: ESPN records No Regarretts as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup losers consolation ladder."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-2e487441ba846b88f487",
+      "category": "Playoffs",
+      "title": "Kashyyyk Wookiees defeats Let Mahomies Cook, 112.10–102.14",
+      "summary": "Postseason: ESPN records Kashyyyk Wookiees as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Kashyyyk Wookiees 112.10, Let Mahomies Cook 102.14.",
+        "Postseason: ESPN records Kashyyyk Wookiees as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup winners bracket."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
+      "id": "auto-2026-12c894cbb95dd1d7ea29",
+      "category": "Playoffs",
+      "title": "Gibbs Me That Ass defeats Skwiat Riot, 115.00–114.08",
+      "summary": "Postseason: ESPN records Gibbs Me That Ass as the matchup winner.",
+      "body": [
+        "Final ESPN matchup totals: Skwiat Riot 114.08, Gibbs Me That Ass 115.00.",
+        "Postseason: ESPN records Gibbs Me That Ass as the matchup winner.",
+        "The ESPN playoff bracket labels this matchup winners bracket."
+      ],
+      "publishedAt": "2026-12-29T10:54:28Z",
+      "author": "FFDL II Insider",
+      "source": "ESPN league 25556",
+      "kind": "Final recap",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-3ce6144702c6beb0f77d",
       "category": "Roster Moves",
       "title": "Around the league: roster activity",
@@ -175,11 +322,11 @@
     {
       "id": "auto-2026-9589e37eecb0e63b36d6",
       "category": "Playoffs",
-      "title": "Squietly Bijan’s Olive defeats Doso  Squad, 120.46–79.00",
-      "summary": "Postseason: ESPN records Squietly Bijan’s Olive as the matchup winner.",
+      "title": "Skwiat Riot defeats Doso  Squad, 120.46–79.00",
+      "summary": "Postseason: ESPN records Skwiat Riot as the matchup winner.",
       "body": [
-        "Final ESPN matchup totals: Doso  Squad 79.00, Squietly Bijan’s Olive 120.46.",
-        "Postseason: ESPN records Squietly Bijan’s Olive as the matchup winner.",
+        "Final ESPN matchup totals: Doso  Squad 79.00, Skwiat Riot 120.46.",
+        "Postseason: ESPN records Skwiat Riot as the matchup winner.",
         "The ESPN playoff bracket labels this matchup winners bracket."
       ],
       "publishedAt": "2026-12-22T14:37:55Z",
@@ -435,6 +582,7 @@
     }
   ],
   "lastSuccessfulSources": [
+    "ESPN",
     "Sheet"
   ],
   "checkedDate": "2026-12-29"
