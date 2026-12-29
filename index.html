@@ -72,7 +72,7 @@ iframe{display:block;max-width:100%;background:#151515}
 <link rel="stylesheet" href="offseason-market.css?v=15.4">
 </head>
 <body>
-<header><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V15.6 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
+<header><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><small>CHAOS INTER PUEROS · GLORIA INTER VIROS</small><h1>FFDL II</h1><p>Dynasty Football · 2026 Season · League Headquarters / V15.6.1 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
@@ -85,7 +85,7 @@ iframe{display:block;max-width:100%;background:#151515}
 <script src="match-center.js?v=15.1.1"></script>
 <script src="awards.js?v=15.2"></script>
 <script src="offseason-market.js?v=15.4"></script>
-<script src="auction-pilot-config.js?v=15.5"></script>
+<script src="auction-pilot-config.js?v=15.6.1"></script>
 <script>
 const FEED_URL='https://script.google.com/macros/s/AKfycbwuB36srY4wWkWz2QXqQ_bY7TeYkmNV-prkdJ8Qds-djBRn9hVvkFO46h1IXpe3yM-S/exec'; // Deployed Apps Script web feed; also used by the Insider workflow.
 const sections=[
@@ -94,7 +94,7 @@ const sections=[
   {title:'League Central',views:[['League Central','Standings','standings'],['Opposing Teams','Opposing Teams','opposing-teams'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Awards & History','Awards & History','awards'],['Salary Cap','Salary cap','salary-cap'],['Compliance Center','Compliance','compliance'],['Rules','Rules','rules']]},
   {title:'Players',views:[['Player Database','Add players','players'],['Transactions','Transactions','transactions']]},
   {title:'Trades',views:[['Trade Center','Trade proposals','trade-center'],['Trade Block','Trade block','trade-block'],['Trade Calculator','Trade calculator','trade-calculator']]},
-  {title:'Draft & Offseason',views:[['Offseason Headquarters','Offseason HQ','offseason'],['Offseason Commissioner','Commissioner','offseason-commissioner'],['Shared Auction Pilot','Shared auctions','shared-auctions'],['RFA Marketplace','RFA marketplace','rfa'],['UFA Marketplace','UFA marketplace','ufa'],['Rookie Draft Center','Rookie draft center','rookie-draft'],['Draft & Archives','Draft history','draft']]}
+  {title:'Draft & Offseason',views:[['Offseason Headquarters','Offseason HQ','offseason'],['Free Agency','Free agency','free-agency'],['Rookie Draft Center','Rookie draft center','rookie-draft'],['Draft & Archives','Draft history','draft']]}
 ];
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -117,6 +117,7 @@ function pageFromHash(){
  if(hash==='franchises'||hash==='my-franchise')return 'My Franchise';
  if(hash==='league-news')return 'League News';
  if(hash==='injuries')return 'Player Database';
+ if(['shared-auctions','rfa','ufa','offseason-commissioner'].includes(hash))return 'Free Agency';
  return allViews.find(v=>v[2]===hash)?.[0]||'League News';
 }
 let d,page=pageFromHash(),team='',opposingTeam='',q='',historyYear='',matchRequest=0,loading=false;
@@ -398,17 +399,17 @@ function unifiedFranchise(){
 
 function render(){
  renderNavigation();
- if(page==='Shared Auction Pilot'){
+ if(page==='Free Agency'){
   const url=window.FFDLAuctionPilotURL;
   let valid=false;try{const u=new URL(url);valid=u.protocol==='https:'&&u.hostname==='script.google.com'&&/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)&&!u.search&&!u.hash&&!u.username&&!u.password}catch(e){}
-  $('main').innerHTML='<h2>Shared Auction Pilot</h2><div class="card"><h3>2027 offseason · invitation-only rehearsal</h3><p>Run qualifying offers, live RFA/UFA auctions, matching and RFA retention with other owners. This pilot uses fictional players and separate demo contracts; it does not write to ESPN or the league Google Sheet.</p>'+
-  (valid?'<a class="action-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open shared auction pilot ↗</a>':'<p class="warn">Commissioner setup required: deploy the standalone V15.6 Apps Script web app, then add its /exec URL to auction-pilot-config.js.</p>')+
-  '<p class="muted">Use the private invitation code assigned to your simulated franchise. This is not your ESPN or Google password. The existing local rehearsal remains available.</p><p><a href="#rfa">Local RFA rehearsal</a> · <a href="#offseason-commissioner">Local commissioner rehearsal</a></p></div>';return;
+  $('main').innerHTML='<h2>Free Agency</h2><div class="card"><h3>RFA &amp; UFA live auction rehearsal</h3><p>One shared marketplace for initial bids, live auctions, matching, retention and commissioner approvals. All players and contracts in the rehearsal are fictional.</p>'+
+  (valid?'<a class="action-link" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open free agency marketplace ↗</a>':'<p class="warn">Commissioner setup required: add the existing shared auction Apps Script /exec URL to auction-pilot-config.js.</p>')+
+  '<p class="muted">Owners and the commissioner use their own private invitation codes. Official league records are not affected.</p></div>';return;
  }
- if(['Offseason Commissioner','RFA Marketplace','UFA Marketplace','Rookie Draft Center'].includes(page)){
+ if(page==='Rookie Draft Center'){
   if(!$('offseason-market'))$('main').innerHTML='<div id="offseason-market"></div>';
-  if(window.FFDLMarket)FFDLMarket.mount($('offseason-market'),page==='Offseason Commissioner'?'admin':page==='RFA Marketplace'?'rfa':page==='UFA Marketplace'?'ufa':'draft');
-  else $('offseason-market').textContent='Offseason preview files unavailable. Please refresh.';
+  if(window.FFDLMarket)window.FFDLMarket.mount($('offseason-market'),'draft');
+  else $('offseason-market').textContent='Rookie draft preview files unavailable. Please refresh.';
   return;
  }
  if(page==='Awards & History'){
