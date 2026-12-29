@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-28T20:06:05Z",
+    "updated": "2026-12-29T03:06:06Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -526,7 +526,7 @@
         "name": "Isiah Pacheco",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9
       },
       "4723820": {
@@ -1068,7 +1068,7 @@
         "name": "Chase Brown",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 45,
         "highSalary": true
       },
@@ -1483,7 +1483,7 @@
         "name": "Amon-Ra St. Brown",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 42,
         "highSalary": true
       },
@@ -1583,7 +1583,7 @@
         "name": "Isaac TeSlaa",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 18
       },
       "3916387": {
@@ -1714,7 +1714,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 11
       },
       "4430656": {
@@ -2451,7 +2451,7 @@
         "name": "Isiah Pacheco",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9
       },
       "4723820": {
@@ -2993,7 +2993,7 @@
         "name": "Chase Brown",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "OUT",
+        "status": "ACTIVE",
         "salary": 45,
         "highSalary": true
       },
@@ -3408,7 +3408,7 @@
         "name": "Amon-Ra St. Brown",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 42,
         "highSalary": true
       },
@@ -3508,7 +3508,7 @@
         "name": "Isaac TeSlaa",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "ACTIVE",
+        "status": "OUT",
         "salary": 18
       },
       "3916387": {
@@ -3639,7 +3639,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 11
       },
       "4430656": {
