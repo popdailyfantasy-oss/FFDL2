@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-30T15:21:05Z",
+    "updated": "2026-12-30T21:36:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -150,19 +150,19 @@
         "status": "ACTIVE",
         "salary": 9.4
       },
-      "4430834": {
-        "name": "Jalen McMillan",
-        "team": "Team Hutchison",
-        "teamId": "1",
-        "status": "ACTIVE",
-        "salary": 9.4
-      },
       "4431353": {
         "name": "Xavier Restrepo",
         "team": "Team Hutchison",
         "teamId": "1",
         "status": "ACTIVE",
         "salary": 9.4
+      },
+      "4832846": {
+        "name": "Demond Claiborne",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "INJURY_RESERVE",
+        "salary": 8.4
       },
       "4685382": {
         "name": "Omarion Hampton",
@@ -256,7 +256,8 @@
         "team": "Ladd Zeppelin",
         "teamId": "2",
         "status": "INJURY_RESERVE",
-        "salary": 28
+        "salary": 28,
+        "highSalary": true
       },
       "4242355": {
         "name": "Jake Ferguson",
@@ -286,14 +287,6 @@
         "teamId": "2",
         "status": "ACTIVE",
         "salary": 16
-      },
-      "4241474": {
-        "name": "Brian Robinson Jr.",
-        "team": "Ladd Zeppelin",
-        "teamId": "2",
-        "status": "ACTIVE",
-        "salary": 30,
-        "highSalary": true
       },
       "4688380": {
         "name": "Cam Ward",
@@ -357,7 +350,7 @@
         "name": "Bijan Robinson",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 30.5,
         "highSalary": true
       },
@@ -554,7 +547,7 @@
         "name": "Ollie Gordon II",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 21
       },
       "5083754": {
@@ -570,6 +563,13 @@
         "teamId": "4",
         "status": "ACTIVE",
         "salary": 10
+      },
+      "4569682": {
+        "name": "Audric Estime",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE",
+        "salary": 14
       },
       "4431452": {
         "name": "Drake Maye",
@@ -809,14 +809,14 @@
         "name": "Tyler Shough",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "OUT",
+        "status": "INJURY_RESERVE",
         "salary": 15.8
       },
       "4362619": {
         "name": "Chris Rodriguez Jr.",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9.2
       },
       "4361432": {
@@ -1209,7 +1209,7 @@
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 22
       },
       "4360761": {
@@ -1388,7 +1388,7 @@
         "name": "Rhamondre Stevenson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 10
       },
       "4688813": {
@@ -1579,12 +1579,12 @@
         "status": "ACTIVE",
         "salary": 10
       },
-      "5123663": {
-        "name": "Isaac TeSlaa",
+      "4431487": {
+        "name": "Savion Williams",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
-        "salary": 18
+        "salary": 10
       },
       "3916387": {
         "name": "Lamar Jackson",
@@ -1714,7 +1714,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 11
       },
       "4430656": {
@@ -1777,6 +1777,7 @@
       "32edec8d589f513d717a",
       "3851ec2ec16d624e8709",
       "3af93516812444c7a5dd",
+      "3cc847163cadc38b7193",
       "3de942268ef75776815c",
       "454ac38f71be116fc664",
       "4642d7e1b9a32edda07a",
@@ -1796,6 +1797,7 @@
       "68257179193ab7eee599",
       "6a6d0113a5b6345fc7a7",
       "6bb3070bbb63d6b6c7a0",
+      "6c0f30012b7908000451",
       "6d57b026d7bc29cfd673",
       "71f103f74387931e1645",
       "75a7902ff06bd08d24ed",
@@ -1857,6 +1859,7 @@
       "d9bd6a4f17282c056980",
       "da64845938eb1496c7a4",
       "dcd3a45ec58b6fb1fbb0",
+      "dd70da273427e3302413",
       "e3c211c6917c82ea3b9c",
       "e49d48c6d3377840abc6",
       "e5d9b90c865d8fd29737",
@@ -1867,13 +1870,16 @@
       "ec689048d14a2600a7fd",
       "edbc464089354f9b436d",
       "edbeee2553c49e5e4d23",
+      "ef90c5d90cd92f4cd92a",
       "f0d2781cbee908f18f0d",
+      "f5e1e48dafb833eb6454",
       "f65733f6b15364469d2f",
       "f8281a9dc15a53377f55",
       "fa5944cab3d302e1ac4d",
       "fa99fda74b9ac8c4e98c",
       "fbe61aea1960d882bba5",
-      "fc46bec065db2317ad17"
+      "fc46bec065db2317ad17",
+      "fca7308a4f68e2d5aed6"
     ],
     "draft": {
       "2026-1": "Jeremiyah Love",
@@ -2130,16 +2136,6 @@
         "projection": 4.59847728,
         "position": "WR"
       },
-      "4430834": {
-        "name": "Jalen McMillan",
-        "team": "Team Hutchison",
-        "teamId": "1",
-        "status": "ACTIVE",
-        "week": 17,
-        "starter": false,
-        "projection": 2.46112833,
-        "position": "WR"
-      },
       "4431353": {
         "name": "Xavier Restrepo",
         "team": "Team Hutchison",
@@ -2149,6 +2145,16 @@
         "starter": false,
         "projection": 8.41994222,
         "position": "WR"
+      },
+      "4832846": {
+        "name": "Demond Claiborne",
+        "team": "Team Hutchison",
+        "teamId": "1",
+        "status": "INJURY_RESERVE",
+        "week": 17,
+        "starter": false,
+        "projection": 0.0,
+        "position": "RB"
       },
       "4685382": {
         "name": "Omarion Hampton",
@@ -2296,7 +2302,7 @@
         "teamId": "2",
         "status": "ACTIVE",
         "week": 17,
-        "starter": false,
+        "starter": true,
         "projection": 6.83306209,
         "position": "RB"
       },
@@ -2319,16 +2325,6 @@
         "starter": false,
         "projection": 14.45804421,
         "position": "QB"
-      },
-      "4241474": {
-        "name": "Brian Robinson Jr.",
-        "team": "Ladd Zeppelin",
-        "teamId": "2",
-        "status": "ACTIVE",
-        "week": 17,
-        "starter": true,
-        "projection": 5.22049645,
-        "position": "RB"
       },
       "4688380": {
         "name": "Cam Ward",
@@ -2414,7 +2410,7 @@
         "name": "Bijan Robinson",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 17,
         "starter": true,
         "projection": 18.15269402,
@@ -2684,7 +2680,7 @@
         "name": "Ollie Gordon II",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": true,
         "projection": 13.1477149,
@@ -2709,6 +2705,16 @@
         "starter": false,
         "projection": 11.32467878,
         "position": "WR"
+      },
+      "4569682": {
+        "name": "Audric Estime",
+        "team": "Kashyyyk Wookiees",
+        "teamId": "4",
+        "status": "ACTIVE",
+        "week": 17,
+        "starter": false,
+        "projection": 10.53119517,
+        "position": "RB"
       },
       "4431452": {
         "name": "Drake Maye",
@@ -3034,7 +3040,7 @@
         "name": "Tyler Shough",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "OUT",
+        "status": "INJURY_RESERVE",
         "week": 17,
         "starter": false,
         "projection": 0.0,
@@ -3044,7 +3050,7 @@
         "name": "Chris Rodriguez Jr.",
         "team": "Team Lionetti",
         "teamId": "6",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 17,
         "starter": false,
         "projection": 1.43401418,
@@ -3584,7 +3590,7 @@
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": true,
         "projection": 8.01803247,
@@ -3834,7 +3840,7 @@
         "name": "Rhamondre Stevenson",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": true,
         "projection": 15.66575795,
@@ -3956,7 +3962,7 @@
         "teamId": "11",
         "status": "QUESTIONABLE",
         "week": 17,
-        "starter": false,
+        "starter": true,
         "projection": 14.43164766,
         "position": "WR"
       },
@@ -3976,7 +3982,7 @@
         "teamId": "11",
         "status": "QUESTIONABLE",
         "week": 17,
-        "starter": true,
+        "starter": false,
         "projection": 14.71357053,
         "position": "WR"
       },
@@ -4100,14 +4106,14 @@
         "projection": 0.0,
         "position": "RB"
       },
-      "5123663": {
-        "name": "Isaac TeSlaa",
+      "4431487": {
+        "name": "Savion Williams",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
         "status": "ACTIVE",
         "week": 17,
         "starter": false,
-        "projection": 4.75672476,
+        "projection": 10.28862649,
         "position": "WR"
       },
       "3916387": {
@@ -4284,7 +4290,7 @@
         "name": "Samaje Perine",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 17,
         "starter": false,
         "projection": 8.71628246,
@@ -4420,10 +4426,14 @@
   },
   "matchupFloor": 15,
   "rosterDigest": {
-    "day": "2026-12-28",
+    "day": "2026-12-30",
     "changes": {
-      "341cc1a0afadd398828c": "Gibbs Me That Ass — Isaac TeSlaa: added to roster.",
-      "5ba15bb5e3102826eaaa": "Gibbs Me That Ass — Sione Vaki: no longer on roster."
+      "b928d27a57cd949f61d9": "Gibbs Me That Ass — Savion Williams: added to roster.",
+      "9013211621d527a5d908": "Kashyyyk Wookiees — Audric Estime: added to roster.",
+      "113c769f44c1b6ceac18": "Team Hutchison — Demond Claiborne: added to roster.",
+      "459de4e71dcbafd94a2c": "Ladd Zeppelin — Brian Robinson Jr.: no longer on roster.",
+      "d68604b4f4005d800f81": "Team Hutchison — Jalen McMillan: no longer on roster.",
+      "07b62dea8a4d13b3c714": "Gibbs Me That Ass — Isaac TeSlaa: no longer on roster."
     }
   },
   "injuryDigest": {

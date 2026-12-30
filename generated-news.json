@@ -2,6 +2,27 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-a538f839122260e70a7c",
+      "category": "Roster Moves",
+      "title": "Around the league: roster activity",
+      "summary": "6 roster entries or departures recorded today.",
+      "body": [
+        "Gibbs Me That Ass — Savion Williams: added to roster.",
+        "Kashyyyk Wookiees — Audric Estime: added to roster.",
+        "Team Hutchison — Demond Claiborne: added to roster.",
+        "Ladd Zeppelin — Brian Robinson Jr.: no longer on roster.",
+        "Team Hutchison — Jalen McMillan: no longer on roster.",
+        "Gibbs Me That Ass — Isaac TeSlaa: no longer on roster.",
+        "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
+      ],
+      "publishedAt": "2026-12-30T21:40:21Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Roster activity",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-fc82f05c5e4c186bfe7a",
       "category": "Playoffs",
       "title": "Doso  Squad defeats RIP Dart, 109.26–86.92",
