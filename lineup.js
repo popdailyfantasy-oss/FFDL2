@@ -67,6 +67,7 @@ function subscribe(){
  }).subscribe(state=>{connected=state==='SUBSCRIBED';if(d)connection()})}catch{connected=false}
 }
 async function load(force=false){
+ if(window.DEAuthGuard?.remaining()>0){if(d)notify(window.DEAuthGuard.message(),'error');else gate(window.DEAuthGuard.message());return}
  if(!client||Date.now()<backoff){if(force)notify('Temporary rate limit. Wait before retrying.','error');return}
  if(loading||busy){queued=true;return}
  if(!force&&Date.now()-lastLoad<1800){queued=true;setTimeout(()=>{if(queued&&!busy&&!loading){queued=false;load(false)}},1900);return}
@@ -107,7 +108,7 @@ try{theme(localStorage.getItem('de176-theme')||'dark')}catch{theme('dark')}$('th
 try{
  const c=window.DYNASTY_AUTH_CONFIG,u=new URL(c.url);
  if(location.protocol!=='https:'||u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password||!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))throw Error();
- client=window.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:window.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
+ client=window.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:window.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{})}});
  client.auth.onAuthStateChange(event=>setTimeout(()=>{if(event==='SIGNED_OUT')gate('Signed out.');else if(event==='TOKEN_REFRESHED'&&!document.hidden&&d)load(false)},0));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&d&&Date.now()-lastLoad>30000)load(false)});
  setInterval(()=>{if(!document.hidden&&d)load(false)},60000);load(true);

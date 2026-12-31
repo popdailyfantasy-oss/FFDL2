@@ -63,6 +63,7 @@ function render(){
  view(active);
 }
 async function refresh(){
+ if(window.DEAuthGuard?.remaining()>0){gate(window.DEAuthGuard.message());return}
  const tick=++epoch;
  try{
   const {data:{session}={},error}=await client.auth.getSession();if(tick!==epoch)return;
@@ -96,7 +97,7 @@ try{theme(localStorage.getItem('de175-theme')||'dark')}catch{theme('dark')}$('th
 try{
  const c=window.DYNASTY_AUTH_CONFIG,u=new URL(c.url);
  if(location.protocol!=='https:'||u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password||!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))throw Error();
- client=window.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:window.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'}});
+ client=window.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:window.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{})}});
  client.auth.onAuthStateChange(event=>setTimeout(()=>{if(event==='SIGNED_OUT')gate('Signed out.');else if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED'){if(!busy)refresh()}},0));
  window.addEventListener('pageshow',e=>{if(e.persisted&&!busy)refresh()});
  refresh();

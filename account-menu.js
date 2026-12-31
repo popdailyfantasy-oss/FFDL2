@@ -40,6 +40,7 @@ function identityFor(x){
 const isRate=e=>e?.status===429||['over_request_rate_limit','over_email_send_rate_limit','429'].includes(e?.code)||/rate limit|error 1015|too many requests/i.test(String(e?.message||''));
 function ratePause(){backoff=Date.now()+120000;publish(null,'unavailable');status.textContent='Temporary rate limit. Automatic account checks paused for two minutes.'}
 async function refresh(force=false){
+ if(window.DEAuthGuard?.remaining()>0){status.textContent=window.DEAuthGuard.message();return}
  if(signingOut||Date.now()<backoff||(!force&&Date.now()-lastCheck<15000))return;
  if(checking){scheduled=true;return}
  checking=true;lastCheck=Date.now();
@@ -79,7 +80,7 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v176-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v1761-site'}}});
 }catch{publish(null,'unavailable');return}
 client.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{
