@@ -27,15 +27,17 @@ if(!root.supabase?.createClient){setup('The authentication library could not loa
 let storage;try{storage=root.sessionStorage;storage.setItem('de171-probe','1');storage.removeItem('de171-probe')}catch(e){setup('Browser session storage is unavailable. Allow storage for this site and refresh.');return}
 const redirect=new URL('./',location.href);redirect.hash='';redirect.search='';
 const hashParams=new URLSearchParams(location.hash.slice(1)),searchParams=new URLSearchParams(location.search);
+const requestedView=searchParams.get('view');let requestedViewHandled=false;
 const initialLinkType=hashParams.get('type'),initialLinkToken=hashParams.get('access_token'),initialLinkError=hashParams.has('error')||searchParams.has('error');
-let linkHandled=false, passwordMode=false, activeUser=null, membershipEpoch=0, lastCheck=0, lastUser='', checking=false, busy=false;
+let linkHandled=false, passwordMode=false, activeUser=null, activeIdentity=null, adminVersion=0, membershipEpoch=0, lastCheck=0, lastUser='', checking=false, busy=false;
 const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{headers:{'X-Client-Info':'dynasty-elite-v171-pilot'}}});
 const clearPasswords=()=>{for(const i of ['password','new-pass','confirm-pass'])$(i).value=''};
 function cleanCallback(){if(location.hash||location.search)history.replaceState(null,'',redirect.pathname)}
-function setBusy(v){busy=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password'))b.disabled=v}
-function hideAccount(){ $('role').textContent='';$('franchise').textContent='';$('account-email').textContent='';$('membership-detail').textContent='';activeUser=null;}
+function setBusy(v){busy=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password,#send-reset,#load-members,#member-list button'))b.disabled=v||b.dataset.unavailable==='true'}
+function clearAdmin(){adminVersion++;$('commissioner-panel').hidden=true;$('assign-form').hidden=true;$('member-list').replaceChildren();$('assign-team').replaceChildren();$('owner-uuid').value='';$('admin-status').textContent=''}
+function hideAccount(){clearAdmin();activeIdentity=null;$('display-name').value=''; $('role').textContent='';$('franchise').textContent='';$('account-email').textContent='';$('membership-detail').textContent='';activeUser=null;}
 function signedOut(){membershipEpoch++;checking=false;passwordMode=false;lastUser='';lastCheck=0;hideAccount();clearPasswords();show('login')}
-function openPassword(user){membershipEpoch++;checking=false;passwordMode=true;activeUser=user||activeUser;clearPasswords();show('new-password')}
+function openPassword(user){membershipEpoch++;checking=false;passwordMode=true;clearAdmin();activeUser=user||activeUser;clearPasswords();show('new-password')}
 async function checkMembership(force=false){
  if(passwordMode)return;
  if(!force&&checking)return;
@@ -59,7 +61,14 @@ async function checkMembership(force=false){
   $('franchise').textContent=identity.franchiseName||(identity.franchiseId===null?'League account':'Franchise '+identity.franchiseId);
   $('account-email').textContent=user.email||'';
   $('membership-detail').textContent=identity.franchiseId===null?'League-level membership verified.':'Server-verified franchise '+identity.franchiseId+' · No ESPN connection required.';
+  activeIdentity=identity;
+  $('display-name').value=typeof user.user_metadata?.display_name==='string'?user.user_metadata.display_name.slice(0,80):'';
+  $('commissioner-panel').hidden=identity.role!=='commissioner';
   lastCheck=Date.now();lastUser=user.id;show('account');
+  if(!requestedViewHandled){requestedViewHandled=true;
+   if(requestedView==='password'){openPassword(user);return}
+   if(requestedView==='commissioner'&&identity.role==='commissioner'){void loadMembers();$('commissioner-panel').scrollIntoView({block:'start'});}
+  }
  }catch(e){if(epoch===membershipEpoch)blocked('Connection unavailable','Could not reach the identity service. Retry or sign out.')}
  finally{if(epoch===membershipEpoch)checking=false}
 }
@@ -113,6 +122,86 @@ for(const el of document.querySelectorAll('[data-logout]'))el.onclick=async()=>{
  catch(e){msg('Sign-out could not be confirmed. Retry, or close this tab.','error')}finally{setBusy(false)}
 };
 for(const id of ['recheck','blocked-recheck'])$(id).onclick=()=>{msg('');void checkMembership(true)};
+
+function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n}
+const adminMessage=text=>{$('admin-status').textContent=text};
+function isCommissioner(){return activeIdentity?.role==='commissioner'&&!$('account').hidden}
+function adminError(error){return error?.code==='42501'?'Commissioner access is no longer active. Recheck membership.':String(error?.message||'Request failed. Check the V17.2 migration and retry.').slice(0,220)}
+async function loadMembers(){
+ if(!isCommissioner())return;
+ const tick=++adminVersion;
+ $('assign-form').hidden=true;$('member-list').replaceChildren();$('assign-team').replaceChildren();
+ adminMessage('Loading owner accounts…');
+ try{
+  const {data,error}=await client.rpc('de_v172_members');
+  if(tick!==adminVersion||!isCommissioner())return;
+  if(error){adminMessage(adminError(error));return}
+  if(!Array.isArray(data?.franchises)||!Array.isArray(data?.members))throw Error('Unexpected response');
+  const names=new Map(data.franchises.map(t=>[t.id,t.name]));
+  const occupied=new Set(data.members.filter(m=>m.active&&['owner','commissioner'].includes(m.role)).map(m=>m.franchise_id));
+  const list=$('member-list');
+  for(const t of data.franchises){
+   const row=node('div');row.className='de-member-row';
+   row.append(node('strong',t.name));
+   const people=data.members.filter(m=>m.franchise_id===t.id);
+   if(!people.length)row.append(node('p','No owner assigned'));
+   for(const m of people){
+    const item=node('div');item.className='de-member-person';
+    item.append(node('span',m.email||'Email unavailable'),node('small',m.role+' · '+(m.active?'Active':'Inactive')+(m.email_confirmed?'':' · Email unconfirmed')+(m.banned?' · Auth blocked':'')));
+    if(m.role==='owner'){
+     const b=node('button',m.active?'Deactivate':'Activate');b.type='button';b.className='secondary';b.dataset.unavailable=String(!m.active&&(occupied.has(t.id)||!m.email_confirmed||m.banned));b.disabled=busy||b.dataset.unavailable==='true';
+     b.onclick=()=>void changeOwner(m,t);item.append(b);
+    }row.append(item);
+   }
+   list.append(row);
+   if(!occupied.has(t.id)){const o=node('option',t.name);o.value=String(t.id);$('assign-team').append(o)}
+  }
+  const other=data.members.filter(m=>!names.has(m.franchise_id));
+  for(const m of other){const row=node('div');row.className='de-member-row';row.append(node('strong','League-level account'),node('p',(m.email||'Email unavailable')+' · '+m.role+' · '+(m.active?'Active':'Inactive')));list.append(row)}
+  $('assign-form').hidden=!$('assign-team').options.length;
+  adminMessage(occupied.size+' of '+data.franchises.length+' franchises assigned.');
+ }catch(e){if(tick===adminVersion)adminMessage('Owner accounts could not be loaded. Check the migration and retry.')}
+}
+async function changeOwner(m,t){
+ if(busy||!isCommissioner())return;
+ if(!confirm((m.active?'Deactivate':'Activate')+' '+m.email+' for '+t.name+'?'))return;
+ setBusy(true);const tick=adminVersion;
+ try{
+  const {data,error}=await client.rpc('de_v172_set_owner_active',{p_user_id:m.user_id,p_active:!m.active});
+  if(tick!==adminVersion||!isCommissioner())return;
+  if(error||data?.ok!==true){adminMessage(adminError(error));return}
+  await loadMembers();
+ }catch{if(tick===adminVersion)adminMessage('Request unavailable. Refresh to verify the result.')}
+ finally{setBusy(false)}
+}
+$('load-members').onclick=()=>{if(!busy)void loadMembers()};
+$('assign-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!isCommissioner())return;
+ const id=$('owner-uuid').value.trim(),team=Number($('assign-team').value);
+ if(!/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(id)||!Number.isInteger(team)||team<1||team>12){adminMessage('Enter a valid Auth UUID and franchise.');return}
+ if(!confirm('Assign this Auth account to '+$('assign-team').selectedOptions[0].textContent+'?'))return;
+ setBusy(true);const tick=adminVersion;
+ try{
+  const {data,error}=await client.rpc('de_v172_assign_owner',{p_user_id:id,p_franchise_id:team});
+  if(tick!==adminVersion||!isCommissioner())return;
+  if(error||data?.ok!==true){adminMessage(adminError(error));return}
+  $('owner-uuid').value='';await loadMembers();
+ }catch{if(tick===adminVersion)adminMessage('Request unavailable. Refresh to verify the result.')}
+ finally{setBusy(false)}
+});
+$('profile-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!activeIdentity)return;
+ const display_name=$('display-name').value.trim().slice(0,80);setBusy(true);
+ try{const {error}=await client.auth.updateUser({data:{display_name}});if(error)throw error;msg('Display name saved.','success');await checkMembership(true)}
+ catch{msg('Unable to save display name. Try again.','error')}finally{setBusy(false)}
+});
+$('send-reset').onclick=async()=>{
+ if(busy||!activeIdentity||!activeUser?.email)return;
+ setBusy(true);
+ try{const {error}=await client.auth.resetPasswordForEmail(activeUser.email,{redirectTo:redirect.href});if(error)throw error;msg('Password reset requested. Check your inbox and spam folder.','success')}
+ catch{msg('Reset email could not be requested. Email delivery may require setup.','error')}finally{setBusy(false)}
+};
+
 // If SDK never emits initial session (e.g. interrupted connection), display recovery path.
 setTimeout(()=>{if(!$('loading').hidden&&!checking){void checkMembership(true)}},4000);
 })(typeof window==='undefined'?globalThis:window);

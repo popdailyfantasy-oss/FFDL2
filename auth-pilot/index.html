@@ -7,16 +7,16 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none';">
 <title>Dynasty Elite | Owner Login</title>
 <link rel="icon" href="dynasty-logo.png" type="image/png">
-<link rel="stylesheet" href="auth.css?v=17.1">
-<script defer src="config.js?v=17.1"></script>
+<link rel="stylesheet" href="auth.css?v=17.2">
+<script defer src="config.js?v=17.2"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="auth.js?v=17.1"></script>
+<script defer src="auth.js?v=17.2"></script>
 </head>
 <body>
-<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V17.1 pilot</p></div></div><a href="../">Return to league site</a></header>
+<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V17.2</p></div></div><a href="../">Return to league site</a></header>
 <main>
 <section id="loading" class="panel" aria-live="polite"><h2>Connecting to Dynasty Elite</h2><p>Checking account session…</p></section>
-<section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">This is the independent owner-account pilot. The existing league website remains available.</p></section>
+<section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">Dynasty Elite accounts are unavailable until configuration is ready. You can still browse the league site.</p></section>
 <section id="login" class="panel" hidden>
 <h2>Welcome back</h2><p class="muted">Sign in with your Dynasty Elite account. League access is invitation-only.</p>
 <form id="login-form">
@@ -39,10 +39,21 @@
 <div class="account-head"><div><span class="chip" id="role"></span><h2 id="franchise"></h2><p id="account-email" class="muted"></p></div><button class="secondary" type="button" data-logout>Sign out</button></div>
 <div class="tiles"><div><span class="muted">Identity</span><strong>Verified</strong></div><div><span class="muted">Membership</span><strong>Active</strong></div></div>
 <p id="membership-detail"></p>
-<p class="notice">This pilot verifies your account and franchise only. Rosters, moves, salary calculations and auctions continue on the existing site.</p>
-<div class="actions"><button id="recheck" class="secondary" type="button">Recheck membership</button><button id="change-password" class="secondary" type="button">Change password</button><a href="../">Open league headquarters</a></div>
+<p class="notice">Your account controls your Dynasty Elite franchise identity. ESPN and the league sheet still supply official lineups, contracts and moves.</p>
+<h3>Account settings</h3>
+<form id="profile-form"><label for="display-name">Owner display name (optional)</label><input id="display-name" maxlength="80" autocomplete="name" placeholder="Your name"><button type="submit" class="secondary">Save display name</button></form>
+<p class="muted small">Email is shown above. Contact the commissioner to correct your account email. Notification preferences will be available in a future release.</p>
+<div class="actions"><button id="recheck" class="secondary" type="button">Recheck membership</button><button id="change-password" class="secondary" type="button">Change password</button><button id="send-reset" class="secondary" type="button">Email password reset</button><a href="../#franchise">My franchise</a><a href="../">Open league headquarters</a></div>
+<div id="commissioner-panel" hidden>
+<h3>Commissioner · Owner accounts</h3><p class="muted">Create or invite the owner in Supabase Authentication first. After their email is confirmed, assign their Auth user UUID to an available franchise here.</p>
+<button id="load-members" class="secondary" type="button">Load / refresh owner accounts</button>
+<p id="admin-status" role="status" aria-live="polite"></p>
+<div id="member-list"></div>
+<form id="assign-form" hidden><label for="owner-uuid">Auth user UUID</label><input id="owner-uuid" autocomplete="off" spellcheck="false" required pattern="[0-9a-fA-F-]{36}" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"><label for="assign-team">Franchise</label><select id="assign-team" required></select><button type="submit" class="primary">Assign owner</button></form>
+<p class="muted small">Deactivating an owner removes their league membership access, but leaves the Auth account and all roster records intact. Commissioner assignments cannot be modified here.</p>
+</div>
 </section>
 <section id="blocked" class="panel" hidden><h2 id="blocked-title">League access not assigned</h2><p id="blocked-message"></p><div class="actions"><button id="blocked-recheck" type="button" class="primary">Recheck access</button><button class="secondary" type="button" data-logout>Sign out</button></div></section>
 <p id="message" role="status" aria-live="polite"></p>
-</main><footer>Dynasty Elite · Independent authentication test · No roster updates</footer>
+</main><footer>Dynasty Elite · Owner accounts · No roster updates</footer>
 </body></html>
