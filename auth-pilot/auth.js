@@ -36,14 +36,14 @@ try{pauseUntil=Number(storage.getItem('de176-auth-pause'))||0;resetUntil=Number(
 function pause(){pauseUntil=Date.now()+Math.max(120000,(root.DEAuthGuard?.remaining()||0)*1000);try{storage.setItem('de176-auth-pause',String(pauseUntil))}catch{}msg(root.DEAuthGuard?.message()||'Temporary rate limit. Wait at least two minutes; repeated attempts may prolong the block.','error')}
 function paused(reset=false){if(root.DEAuthGuard?.remaining()>0){msg(root.DEAuthGuard.message(),'error');return true}if(Date.now()<pauseUntil){msg('Temporary rate limit. Wait before trying again.','error');return true}if(reset&&Date.now()<resetUntil){msg('A reset was recently requested. Please wait at least 60 seconds and check your inbox.','error');return true}return false}
 function resetDelay(){resetUntil=Date.now()+60000;try{storage.setItem('de176-reset-pause',String(resetUntil))}catch{}}
-const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{...(root.DEAuthGuard?{fetch:root.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v1761-pilot'}}});
+const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{...(root.DEAuthGuard?{fetch:root.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v180-pilot'}}});
 const clearPasswords=()=>{for(const i of ['password','new-pass','confirm-pass'])$(i).value=''};
 function cleanCallback(){if(location.hash||location.search)history.replaceState(null,'',redirect.pathname)}
 function setBusy(v){busy=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password,#send-reset,#load-members,#member-list button'))b.disabled=v||b.dataset.unavailable==='true'}
 function clearAdmin(){adminVersion++;$('commissioner-panel').hidden=true;$('assign-form').hidden=true;$('member-list').replaceChildren();$('assign-team').replaceChildren();$('owner-uuid').value='';$('admin-status').textContent=''}
-function hideAccount(){clearAdmin();activeIdentity=null;$('display-name').value=''; $('role').textContent='';$('franchise').textContent='';$('account-email').textContent='';$('membership-detail').textContent='';activeUser=null;}
+function hideAccount(){clearNotifications();clearAdmin();activeIdentity=null;$('display-name').value=''; $('role').textContent='';$('franchise').textContent='';$('account-email').textContent='';$('membership-detail').textContent='';activeUser=null;}
 function signedOut(){membershipEpoch++;checking=false;passwordMode=false;lastUser='';lastCheck=0;hideAccount();clearPasswords();show('login')}
-function openPassword(user){membershipEpoch++;checking=false;passwordMode=true;clearAdmin();activeUser=user||activeUser;clearPasswords();show('new-password')}
+function openPassword(user){membershipEpoch++;checking=false;passwordMode=true;clearNotifications();clearAdmin();activeUser=user||activeUser;clearPasswords();show('new-password')}
 async function checkMembership(force=false){
  if(passwordMode)return;
  if(paused()){if(!$('loading').hidden)blocked('Temporary rate limit','Wait before rechecking your account.');return}
@@ -76,6 +76,7 @@ async function checkMembership(force=false){
   lastCheck=Date.now();lastUser=user.id;show('account');
   if(!requestedViewHandled){requestedViewHandled=true;
    if(requestedView==='password'){openPassword(user);return}
+   if(requestedView==='notifications'){void loadNotifications();$('notifications').scrollIntoView({block:'start'});}
    if(requestedView==='commissioner'&&identity.role==='commissioner'){void loadMembers();$('commissioner-panel').scrollIntoView({block:'start'});}
   }
  }catch(e){if(epoch===membershipEpoch)blocked('Connection unavailable','Could not reach the identity service. Retry or sign out.')}
@@ -134,6 +135,44 @@ for(const el of document.querySelectorAll('[data-logout]'))el.onclick=async()=>{
  catch(e){msg('Sign-out could not be confirmed. Retry, or close this tab.','error')}finally{setBusy(false)}
 };
 for(const id of ['recheck','blocked-recheck'])$(id).onclick=()=>{msg('');void checkMembership(true)};
+
+const notificationKeys=['email','sms','compliance','injuries','addDrop','waiverResults','leagueTrades','tradeProposals'];
+let notificationEpoch=0,notificationRevision=null,notificationBusy=false;
+const notificationStatus=t=>$('notification-status').textContent=t;
+function notificationControls(enabled){
+ $('notification-load').disabled=!enabled;
+ for(const k of notificationKeys)$('notify-'+k).disabled=!enabled;
+ $('notify-articles').disabled=!enabled;$('notification-save').disabled=!enabled||notificationRevision===null;
+}
+function clearNotifications(){
+ notificationEpoch++;notificationRevision=null;notificationBusy=false;
+ $('notification-form').hidden=true;
+ for(const k of notificationKeys)$('notify-'+k).checked=false;
+ $('notify-articles').value='off';notificationStatus('');notificationControls(true);
+}
+function showPreferences(data){
+ if(!Number.isInteger(data?.revision)||data.revision<0||!data.preferences||!notificationKeys.every(k=>typeof data.preferences[k]==='boolean')||!['off','breaking','all'].includes(data.preferences.articles))throw Error('Unexpected preference response');
+ notificationRevision=data.revision;
+ for(const k of notificationKeys)$('notify-'+k).checked=data.preferences[k];
+ $('notify-articles').value=data.preferences.articles;$('notification-form').hidden=false;
+}
+const notificationActive=t=>t===notificationEpoch&&!!activeIdentity&&!$('account').hidden;
+async function loadNotifications(){
+ if(notificationBusy||!activeIdentity||$('account').hidden||paused())return;
+ const tick=++notificationEpoch;notificationBusy=true;notificationRevision=null;notificationControls(false);notificationStatus('Loading preferences…');
+ try{const {data,error}=await client.rpc('de_v180_notifications');if(!notificationActive(tick))return;if(error)throw error;showPreferences(data);notificationStatus('Delivery is not active yet.')}
+ catch(e){if(notificationActive(tick)){if(rateError(e))pause();notificationStatus('Unable to load preferences. Reload after verifying the V18 database update.');}}
+ finally{if(notificationActive(tick)){notificationBusy=false;notificationControls(true)}}
+}
+$('notification-load').onclick=()=>void loadNotifications();
+$('notification-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(notificationBusy||notificationRevision===null||!activeIdentity||$('account').hidden||paused())return;
+ const tick=notificationEpoch,preferences=Object.fromEntries(notificationKeys.map(k=>[k,$('notify-'+k).checked]));preferences.articles=$('notify-articles').value;
+ notificationBusy=true;notificationControls(false);notificationStatus('Saving preferences…');
+ try{const {data,error}=await client.rpc('de_v180_save_notifications',{p_revision:notificationRevision,p_preferences:preferences});if(!notificationActive(tick))return;if(error)throw error;showPreferences(data);notificationStatus('Preferences saved. Delivery is not active yet.')}
+ catch(e){if(notificationActive(tick)){if(rateError(e))pause();notificationRevision=null;notificationStatus('Could not confirm preferences were saved. Load preferences again before retrying.');}}
+ finally{if(notificationActive(tick)){notificationBusy=false;notificationControls(true)}}
+});
 
 function node(tag,text){const n=document.createElement(tag);if(text!=null)n.textContent=String(text);return n}
 const adminMessage=text=>{$('admin-status').textContent=text};

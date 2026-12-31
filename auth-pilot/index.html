@@ -7,14 +7,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none';">
 <title>Dynasty Elite | Owner Login</title>
 <link rel="icon" href="dynasty-logo.png" type="image/png">
-<link rel="stylesheet" href="auth.css?v=17.2">
+<link rel="stylesheet" href="auth.css?v=18.0">
 <script defer src="config.js?v=17.2"></script>
 <script defer src="../auth-guard.js?v=17.6.1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="auth.js?v=17.6.1"></script>
+<script defer src="auth.js?v=18.0"></script>
 </head>
 <body>
-<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V17.6.1</p></div></div><a href="../">Return to league site</a></header>
+<header><div class="brand"><a href="../#news" class="brand-home" aria-label="Dynasty Elite Insider home"><img src="dynasty-logo.png" alt="Dynasty Elite crown"></a><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V18.0</p></div></div><a href="../">Return to league site</a></header>
 <main>
 <section id="loading" class="panel" aria-live="polite"><h2>Connecting to Dynasty Elite</h2><p>Checking account session…</p></section>
 <section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">Dynasty Elite accounts are unavailable until configuration is ready. You can still browse the league site.</p></section>
@@ -43,7 +43,30 @@
 <p class="notice">Your account controls your Dynasty Elite franchise identity. ESPN and the league sheet still supply official lineups, contracts and moves.</p>
 <h3>Account settings</h3>
 <form id="profile-form"><label for="display-name">Owner display name (optional)</label><input id="display-name" maxlength="80" autocomplete="name" placeholder="Your name"><button type="submit" class="secondary">Save display name</button></form>
-<p class="muted small">Email is shown above. Contact the commissioner to correct your account email. Notification preferences will be available in a future release.</p>
+<p class="muted small">Email is shown above. Contact the commissioner to correct your account email.</p>
+<section id="notifications">
+<h3>Notification preferences</h3>
+<p class="muted small">Choose which updates you would like to receive. Preferences are saved to your account; delivery is not active yet. No emails or text messages will be sent by V18.</p>
+<button id="notification-load" class="secondary" type="button">Load notification preferences</button>
+<p id="notification-status" role="status" aria-live="polite"></p>
+<form id="notification-form" hidden>
+<fieldset><legend>Delivery channels</legend>
+<label><input type="checkbox" id="notify-email"> Email</label>
+<label><input type="checkbox" id="notify-sms"> Text message (SMS)</label>
+</fieldset>
+<fieldset><legend>League and franchise alerts</legend>
+<label><input type="checkbox" id="notify-compliance"> My team compliance alerts</label>
+<label><input type="checkbox" id="notify-injuries"> Injuries on my team</label>
+<label><input type="checkbox" id="notify-addDrop"> My team add / drop activity</label>
+<label><input type="checkbox" id="notify-waiverResults"> My waiver results · 11 AM ET daily except Tuesday</label>
+<label><input type="checkbox" id="notify-leagueTrades"> Completed trades around the league</label>
+<label><input type="checkbox" id="notify-tradeProposals"> Trade proposals sent to me</label>
+</fieldset>
+<label for="notify-articles">Insider articles</label>
+<select id="notify-articles"><option value="off">Off</option><option value="breaking">Breaking news only</option><option value="all">All articles</option></select>
+<button id="notification-save" type="submit" class="primary">Save notification preferences</button>
+</form>
+</section>
 <div class="actions"><button id="recheck" class="secondary" type="button">Recheck membership</button><button id="change-password" class="secondary" type="button">Change password</button><button id="send-reset" class="secondary" type="button">Email password reset</button><a href="../#franchise">My franchise</a><a href="../lineup.html">Lineup manager · rehearsal</a><a href="../">Open league headquarters</a></div>
 <div id="commissioner-panel" hidden>
 <h3>Commissioner · Owner accounts</h3><p class="muted">Create or invite the owner in Supabase Authentication first. After their email is confirmed, assign their Auth user UUID to an available franchise here.</p>
