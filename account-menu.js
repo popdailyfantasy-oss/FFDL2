@@ -2,6 +2,18 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const button=$('de-account-toggle'), menu=$('de-account-menu'), status=$('de-account-status');
+let alertTeam=null;
+function showInbox(data,identity){
+ const link=$('de-alert-link'),banner=$('de-compliance-banner');if(!link||!banner)return;
+ const allowed=identity&&['owner','commissioner'].includes(identity.role)&&identity.franchiseId!=null;
+ link.hidden=!allowed;banner.hidden=true;banner.replaceChildren();
+ if(!allowed){alertTeam=null;return;}
+ link.textContent='Notifications'+(data?.unread>0?' ('+data.unread+')':'');
+ if(!data||data.team!==identity.franchiseId)return;
+ const stale=data.active?.some(x=>data.checks?.[x.kind]?.state!=='violation')||!data.enabled||data.state!=='ready'||!['published','unchanged'].includes(data.syncResult)||!Number.isFinite(Date.parse(data.checkedAt))||Date.now()-Date.parse(data.checkedAt)>45*60000;
+ if(data.active?.length){const label=document.createElement('strong');label.textContent=(stale?'Last known compliance issues':'NON-COMPLIANT')+' · '+identity.franchiseName;const details=document.createElement('span');details.textContent=data.active.map(x=>x.detail).join(' · ');const a=document.createElement('a');a.href='compliance.html';a.textContent='View violations';banner.append(label,details,a);banner.hidden=false;}
+ alertTeam=identity.franchiseId;
+}
 let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='',rosterSignature='',lastCheck=0,backoff=0;
 function publishRoster(data,state){
  const next=JSON.stringify([data?.releaseId??null,state,data?.sync?.lastAttemptAt??null,data?.sync?.lastResult??null]);
@@ -17,9 +29,11 @@ const publish=(identity,state)=>{
  $('de-my-franchise').hidden=!identity?.franchiseId;
  if($('de-lineup-link'))$('de-lineup-link').hidden=!identity;
  $('de-commissioner-link').hidden=identity?.role!=='commissioner';
+ if($('de-settlement-link'))$('de-settlement-link').hidden=identity?.role!=='commissioner';
  $('de-sign-out').hidden=!signedIn;
  status.textContent=identity?(identity.role==='commissioner'?'Commissioner':identity.role==='owner'?'Owner':'Viewer')+' · '+(identity.franchiseName||'League account'):state==='blocked'?'Account access could not be verified.':state==='unavailable'?'Account connection unavailable.':'Sign in with your Dynasty Elite account.';
  if(!identity)publishRoster(null,'signedout');
+ if(!identity||alertTeam!==identity.franchiseId)showInbox(null,identity);
  const next=JSON.stringify(identity);
  if(next!==signature){signature=next;window.dispatchEvent(new CustomEvent('de-account-change',{detail:identity}));}
 };
@@ -71,6 +85,11 @@ async function refresh(force=false){
     const roster=!re&&window.DEIndependentRosters?.valid(raw);
     const data=roster?{...roster,sync:dashboard?.sync||null,scoreboard:window.DEIndependentRosters?.validScoreboard(dashboard?.scoreboard)||null}:null;
     publishRoster(data,data?'ready':!re&&raw?.available===false?'unpublished':'unavailable');
+    if(identity.franchiseId!=null&&['owner','commissioner'].includes(identity.role)){
+     const alerts=await client.rpc('de_v183_inbox');if(tick!==version)return;
+     if(isRate(alerts.error)){backoff=Date.now()+120000;return;}
+     showInbox(alerts.error?null:alerts.data,identity);
+    }
    }catch{if(tick===version)publishRoster(null,'unavailable')}
   }
  }catch(e){if(tick===version){if(isRate(e))ratePause();else publish(null,'blocked')}}
@@ -81,7 +100,7 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v180-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v183-site'}}});
 }catch{publish(null,'unavailable');return}
 if(window.DEInlineTeam){window.DEInlineTeam.connect({
  read:team=>client.rpc('de_v1762_team',{p_team:team}),
