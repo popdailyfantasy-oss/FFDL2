@@ -1,17 +1,17 @@
 (function(){
 'use strict';
 const counts={0:1,2:2,4:3,6:1,23:1,20:12,21:2},names={0:'QB',2:'RB',4:'WR',6:'TE',23:'FLEX',20:'Bench',21:'IR'},order=[0,2,4,6,23,20,21];
-const eligible=(p,slot)=>slot===20||(slot===21&&p.irAllowed===true)||(slot===0&&p.position==='QB')||(slot===2&&p.position==='RB')||(slot===4&&p.position==='WR')||(slot===6&&p.position==='TE')||(slot===23&&['RB','WR','TE'].includes(p.position));
-function validate(players,slots){
+const eligible=(p,slot)=>slot===20||(slot===21&&p.irAllowed===true&&['O','OUT','IR','INJURY_RESERVE','INJURED_RESERVE','INJURY RESERVE','INJURED RESERVE'].includes(String(p.injury||'').trim().toUpperCase()))||(slot===0&&p.position==='QB')||(slot===2&&p.position==='RB')||(slot===4&&p.position==='WR')||(slot===6&&p.position==='TE')||(slot===23&&['RB','WR','TE'].includes(p.position));
+function validate(players,slots,previous=[]){
  if(!Array.isArray(players)||!Array.isArray(slots)||players.length!==slots.length)return false;
  const map=new Map(players.map(p=>[p.id,p])),seen=new Set(),usage={};
- return slots.every(s=>{const p=map.get(s.id);if(!p||seen.has(s.id)||!Number.isInteger(s.slot)||!Object.hasOwn(counts,s.slot)||!eligible(p,s.slot))return false;seen.add(s.id);usage[s.slot]=(usage[s.slot]||0)+1;return usage[s.slot]<=counts[s.slot]});
+ return slots.every(s=>{const p=map.get(s.id);if(!p||seen.has(s.id)||!Number.isInteger(s.slot)||!Object.hasOwn(counts,s.slot)||(!eligible(p,s.slot)&&!(s.slot===21&&previous.some(x=>x.id===s.id&&x.slot===21))))return false;seen.add(s.id);usage[s.slot]=(usage[s.slot]||0)+1;return usage[s.slot]<=counts[s.slot]});
 }
 function move(players,slots,id,to,swap=null){
  const a=slots.find(s=>s.id===id);if(!a)return null;
  const next=slots.map(s=>({...s}));next.find(s=>s.id===id).slot=to;
  if(swap!==null){if(swap===id||!slots.some(s=>s.id===swap&&s.slot===to))return null;next.find(s=>s.id===swap).slot=a.slot}
- return validate(players,next)?next:null;
+ return validate(players,next,slots)?next:null;
 }
 const signature=s=>JSON.stringify(s.slice().sort((a,b)=>a.id-b.id).map(x=>[x.id,x.slot]));
 if(typeof module==='object'&&module.exports){module.exports={counts,eligible,validate,move,signature};return}
@@ -26,7 +26,7 @@ function connection(){ $('connection').textContent=connected?'Realtime connected
 function gate(msg){epoch++;d=null;draft=[];staleRemote=false;$('app').hidden=true;$('gate').hidden=false;$('gate-msg').textContent=msg;for(const id of ['starters','bench','ir','teams'])$(id).replaceChildren();if(channel&&client){client.removeChannel(channel);channel=null;connected=false}}
 function setButtons(){
  const editable=d?.canEdit===true&&!d.stale&&!staleRemote&&!busy;
- $('save').disabled=!editable||!dirty()||!validate(d.players,draft);
+ $('save').disabled=!editable||!dirty()||!validate(d.players,draft,d.slots);
  $('reset').disabled=!d?.canEdit||busy||staleRemote;
  $('undo').disabled=!dirty()||busy;
  $('refresh').disabled=busy||loading;$('teams').disabled=busy||loading;
@@ -34,7 +34,7 @@ function setButtons(){
 function playerRow(slot,p){
  const row=node('div',null,p?'player':'player empty');row.append(node('span',names[slot],'slot'));
  if(!p){row.append(node('span','Empty'));return row}
- const info=node('div');info.append(node('strong',p.name),node('small',p.position+' · '+money(p.salary)+' · '+p.years+' yr · '+(p.injury||'—')),node('small','ESPN '+names[p.officialSlot]+' · Pts '+pts(p.points)+' · Proj '+pts(p.projection)));row.append(info);
+ const info=node('div');info.append(node('strong',p.name),node('small',p.position+' · '+money(p.salary)+' · '+p.years+' yr · '+(p.injury||'—')),node('small','ESPN '+names[p.officialSlot]+' · Pts '+pts(p.points)+' · Proj '+pts(p.projection)));if(slot===21&&!eligible(p,21))info.append(node('small','No longer IR eligible · move out'));row.append(info);
  if(d.canEdit&&!d.stale&&!staleRemote){
   const s=node('select');s.setAttribute('aria-label','Move '+p.name);s.append(option('', 'Move / swap…'));
   for(const to of order){if(to===slot||!eligible(p,to))continue;const dest=draft.filter(x=>x.slot===to);
@@ -88,7 +88,7 @@ async function load(force=false){
  finally{loading=false;if(d)setButtons();if(queued&&!busy){queued=false;setTimeout(()=>load(false),1900)}}
 }
 async function save(action){
- if(!d?.canEdit||busy||staleRemote||Date.now()<backoff||action==='save'&&(d.stale||!dirty()||!validate(d.players,draft)))return;
+ if(!d?.canEdit||busy||staleRemote||Date.now()<backoff||action==='save'&&(d.stale||!dirty()||!validate(d.players,draft,d.slots)))return;
  if(!window.confirm(action==='reset'?'Reset the saved rehearsal to the latest ESPN snapshot? This does not change ESPN.':'Save this rehearsal lineup for league members to view? Official ESPN scoring and roster will not change.'))return;
  busy=true;const tick=++epoch;render();
  try{

@@ -1,17 +1,17 @@
 (function(root){
 'use strict';
 const counts={0:1,2:2,4:3,6:1,23:1,20:12,21:2},names={0:'QB',2:'RB',4:'WR',6:'TE',23:'FLEX',20:'BN',21:'IR'},order=[0,2,4,6,23,20,21];
-const eligible=(p,s)=>s===20||(s===21&&p.irAllowed===true)||(s===0&&p.position==='QB')||(s===2&&p.position==='RB')||(s===4&&p.position==='WR')||(s===6&&p.position==='TE')||(s===23&&['RB','WR','TE'].includes(p.position));
-function valid(players,slots){
+const eligible=(p,s)=>s===20||(s===21&&p.irAllowed===true&&['O','OUT','IR','INJURY_RESERVE','INJURED_RESERVE','INJURY RESERVE','INJURED RESERVE'].includes(String(p.injury||'').trim().toUpperCase()))||(s===0&&p.position==='QB')||(s===2&&p.position==='RB')||(s===4&&p.position==='WR')||(s===6&&p.position==='TE')||(s===23&&['RB','WR','TE'].includes(p.position));
+function valid(players,slots,previous=[]){
  if(!Array.isArray(players)||!Array.isArray(slots)||players.length!==slots.length)return false;
  const map=new Map(players.map(p=>[p.id,p])),seen=new Set(),use={};
- return slots.every(s=>{const p=map.get(s.id);if(!p||seen.has(s.id)||!Number.isInteger(s.slot)||!Object.hasOwn(counts,s.slot)||!eligible(p,s.slot))return false;seen.add(s.id);use[s.slot]=(use[s.slot]||0)+1;return use[s.slot]<=counts[s.slot]});
+ return slots.every(s=>{const p=map.get(s.id);if(!p||seen.has(s.id)||!Number.isInteger(s.slot)||!Object.hasOwn(counts,s.slot)||(!eligible(p,s.slot)&&!(s.slot===21&&previous.some(x=>x.id===s.id&&x.slot===21))))return false;seen.add(s.id);use[s.slot]=(use[s.slot]||0)+1;return use[s.slot]<=counts[s.slot]});
 }
 function move(players,slots,id,to,swap=null){
  const from=slots.find(s=>s.id===id);if(!from)return null;
  const next=slots.map(x=>({...x}));next.find(s=>s.id===id).slot=to;
  if(swap!==null){if(swap===id||!slots.some(x=>x.id===swap&&x.slot===to))return null;next.find(x=>x.id===swap).slot=from.slot}
- return valid(players,next)?next:null;
+ return valid(players,next,slots)?next:null;
 }
 if(typeof module==='object'&&module.exports){module.exports={counts,eligible,valid,move};return}
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n};
@@ -52,7 +52,7 @@ const showTeam=(n,data)=>{
   for(let j=0;j<counts[slot];j++){
    const p=ps[j],tr=el('tr',null,p?'':'empty-lineup');tr.append(el('td',names[slot]));
    if(!p){tr.append(el('td','Empty'));for(let k=2;k<heads.length;k++)tr.append(el('td','—'));body.append(tr);continue}
-   const pc=el('td'),link=el('a',p.name,'de-inline-player');link.href='https://www.espn.com/nfl/player/_/id/'+p.id;link.target='_blank';link.rel='noopener';pc.append(link,el('small',p.position+(p.officialSlot!==slot?' · ESPN '+names[p.officialSlot]:''),'muted'));tr.append(pc);
+   const pc=el('td'),link=el('a',p.name,'de-inline-player');link.href='https://www.espn.com/nfl/player/_/id/'+p.id;link.target='_blank';link.rel='noopener';pc.append(link,el('small',p.position+(p.officialSlot!==slot?' · ESPN '+names[p.officialSlot]:''),'muted'));if(slot===21&&!eligible(p,21))pc.append(el('small','No longer IR eligible · move out','de-inline-warning'));tr.append(pc);
    for(const x of [money(p.salary),p.years??'—',p.injury||'—',p.tag||'—',stat(p.projection),stat(p.points),p.relief>0?money(p.relief):'—'])tr.append(el('td',x));
    const mc=el('td');
    if(editable&&!data.stale){

@@ -42,3 +42,5 @@
 .de-priority-actions button{padding:6px 10px}
 .de-priority-actions button:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:600px){.de-priority-row{grid-template-columns:24px 1fr}.de-priority-actions{grid-column:2}}
+
+.de-claim-current-cap{padding:12px 14px;border:1px solid var(--border,#666);border-radius:8px;font-weight:700;font-size:1.1rem;margin-bottom:4px}.de-claim-feedback.de-inline-error,.de-claim-metrics .de-inline-error{color:var(--danger,#dc6b62)}

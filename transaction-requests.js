@@ -3,6 +3,8 @@
 const validId=x=>Number.isSafeInteger(x)&&x>0&&x<=999999999999;
 const droppable=p=>p?.years===1&&['NOT TAGGED','NOT_TAGGED','NO','NONE'].includes(String(p.tag||'').trim().toUpperCase());
 const money=x=>typeof x==='number'&&Number.isFinite(x)?'$'+x.toFixed(2):'—';
+const capLabel=x=>!Number.isFinite(x)?'Unavailable':x<0?money(-x)+' over cap':money(x)+' available';
+const acceptable=(v,kind)=>v?.rosterCompliant===true&&(kind==='drop'||v?.capCompliant===true)&&Number.isFinite(v.capAtBid)&&(kind==='drop'||v.capAtBid>=0);
 const date=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET':'—';
 function payload(release,form){
  const ds=Array.isArray(form.drops)?form.drops.map(Number):form.drop?[Number(form.drop)]:[];
@@ -76,10 +78,11 @@ function render(){
   const pv=el('div');pv.id='de-tx-preview';
   if(preview){
    const v=preview.data,metrics=el('div',null,'de-tx-metrics');
-   for(const [l,val] of [['Current available cap',money(v.capBefore)],['Estimated cap after move',money(v.capAtBid)],['Roster size',v.rosterBefore+' → '+v.rosterAfter],['Salary removed',money(v.dropSalary)],['IR relief lost',money(v.dropRelief)]]){const item=el('div',null,'de-tx-metric');item.append(el('small',l),el('strong',val));metrics.append(item)}
+   for(const [l,val] of [['Current available cap',capLabel(v.capBefore)],['Estimated cap after move',capLabel(v.capAtBid)],['Roster size',v.rosterBefore+' → '+v.rosterAfter],['Salary removed',money(v.dropSalary)],['IR relief lost',money(v.dropRelief)]]){const item=el('div',null,'de-tx-metric');item.append(el('small',l),el('strong',val));metrics.append(item)}
    pv.append(metrics,el('p','Estimate assumes bid is the salary, with no additional IR relief. Game-time lock, veteran minimum, eligibility for the waiver period and other pending requests still require verification.','muted'));
    if(v.waiverWindowAt)pv.append(el('p','Requested waiver window: '+date(v.waiverWindowAt)));
-   pv.append(btn('Submit rehearsal request',submit,pending));
+   if(!acceptable(v,form.kind))pv.append(el('p',v.rosterCompliant!==true?'Roster size is outside the permitted range. Correct the selected drops.':'Claim is '+capLabel(v.capAtBid)+'. Lower the bid or select eligible drops.','de-inline-error'));
+   pv.append(btn('Submit rehearsal request',submit,pending||!acceptable(v,form.kind)));
   }
   box.append(pv);if(dropMode)parts.push(box);else{const detail=el('details',null,'card');detail.open=manualOpen||!!preview;detail.ontoggle=()=>{manualOpen=detail.open};detail.append(el('summary','Manual rehearsal tools (commissioner)'),box);parts.push(detail)}
  }
@@ -119,7 +122,7 @@ function getPreview(){
  preview=null;void run(async tick=>{const r=await api.preview(a);if(tick!==epoch)return;if(r.error)throw r.error;if(r.data?.releaseId!==a.p_release)throw Error('Roster changed; refresh');preview={args:a,data:r.data};notice='Review this estimate before submitting.';error=false});
 }
 function submit(){
- if(!preview||!root.confirm('Submit this rehearsal request? No official roster change or waiver award will occur.'))return;
+ if(!preview||!acceptable(preview.data,preview.args.p_kind)||!root.confirm('Submit this rehearsal request? No official roster change or waiver award will occur.'))return;
  const a={...preview.args,p_window:preview.data.waiverWindowAt||null};
  void run(async tick=>{const r=await api.submit(a);if(tick!==epoch)return;if(r.error)throw r.error;preview=null;form={kind:'drop',drop:'',name:'',id:'',pos:'QB',bid:''};dropMode=false;last=0;notice='Request submitted. Refresh requests to see the latest queue.';error=false;const fresh=await centerRead();if(tick===epoch&&!fresh.error&&Array.isArray(fresh.data?.requests)){adopt(fresh.data)}});
 }
@@ -159,7 +162,7 @@ async function loadQuick(q){
   const res=await centerRead();if(!activeQuick(q))return;if(res.error)throw res.error;
   adopt(res.data);
   if(state.franchiseId!==identity.franchiseId||!Array.isArray(state.roster?.players))throw Error('Your verified roster is unavailable.');
-  q.release=state.releaseId;q.window=state.nextWaiverAt;q.roster=state.roster;
+  q.release=state.releaseId;q.window=state.nextWaiverAt;q.roster=state.roster;q.capAvailable=state.capAvailable;
   const existing=ownRequest(q.p.id);
   if(existing){
    q.content.replaceChildren(el('p','You already have a pending claim for this player.','de-tx-window'),el('p','Bid: '+money(existing.bid)+' · '+date(existing.waiver_window_at)),...(dropNames(existing)?[el('p','Conditional drops: '+dropNames(existing))]:[]),btn('Cancel claim',()=>cancelQuick(q,existing)),btn('Close',()=>closeQuick()));
@@ -181,7 +184,7 @@ async function loadQuick(q){
   formNode.onsubmit=e=>{e.preventDefault();void submitQuick(q)};
   bid.oninput=()=>invalidateQuick(q);
   actions.append(btn('Cancel',()=>closeQuick()),submitButton);
-  formNode.append(el('p','Processes '+date(q.window),'de-tx-window'),field('Your bid ($)',bid),drop,summary,feedback,q.refresh,actions,el('small','Rehearsal only. Veteran minimum, game-time locks and player availability are not yet independently verified. No official roster change.','muted'));
+  formNode.append(el('p','Processes '+date(q.window),'de-tx-window'),el('div','Current cap: '+capLabel(q.capAvailable),'de-claim-current-cap'),field('Your bid ($)',bid),drop,summary,feedback,q.refresh,actions,el('small','Rehearsal only. Veteran minimum, game-time locks and player availability are not yet independently verified. No official roster change.','muted'));
   q.content.replaceChildren(formNode);summary.append(el('small','Roster: '+players.length+' / 22 · enter a bid for the cap estimate.','muted'));
   if(full&&!choices.length)feedback.textContent='Roster full; no eligible drop is available.';
   bid.focus();if(previousBid||previousDrops.length)invalidateQuick(q);
@@ -194,23 +197,27 @@ function invalidateQuick(q){
  q.serial++;q.verified=null;q.submit.disabled=true;q.refresh.hidden=true;clearTimeout(q.timer);
  const count=selectedDrops(q).length;q.dropLabel.textContent=count?count+' selected drop'+(count===1?'':'s'):q.full?'Select drops (required)':'Select drops (optional)';
  q.summary.replaceChildren(el('small','Roster: '+q.roster.players.length+' / 22','muted'));
- if(q.roster.players.length+1-count<18&&count>0){q.feedback.textContent='This claim would leave fewer than 18 players.';return}
- if(q.full&&!selectedDrops(q).length){q.feedback.textContent='Choose at least one player to drop.';return}
- if(!quickArgs(q)){q.feedback.textContent=q.bid.value?'Enter a whole-dollar bid from $1 to $350.':'';return}
+ if(!quickArgs(q)){q.feedback.textContent=q.bid.value?'Enter a whole-dollar bid from $1 to $350.':q.full&&!count?'Choose at least one player to drop.':'';return}
  q.feedback.textContent='Checking cap…';q.timer=setTimeout(()=>void previewQuick(q),400);
 }
 async function previewQuick(q){
  if(!activeQuick(q)||q.saving)return;
  if(q.checking){q.needs=true;return}
- const a=quickArgs(q);if(!a||q.full&&!selectedDrops(q).length)return;
+ const a=quickArgs(q);if(!a)return;
  if(root.DEAuthGuard?.remaining()>0){q.feedback.textContent=root.DEAuthGuard.message();q.refresh.hidden=false;return}
  const serial=q.serial;q.checking=true;q.needs=false;
  try{
   const res=await api.preview(a);if(!activeQuick(q)||serial!==q.serial)return;if(res.error)throw res.error;
   const v=res.data;if(v?.releaseId!==a.p_release||!Number.isFinite(v.capAtBid)||!Number.isFinite(v.rosterAfter)||!v.waiverWindowAt)throw Error('Roster changed. Recheck roster.');
-  q.verified={a,v};q.feedback.textContent='';q.submit.disabled=false;
+  const ok=acceptable(v,'waiver');
+  q.verified=ok?{a,v}:null;q.submit.disabled=!ok;
+  const issues=[];
+  if(v.capAtBid<0)issues.push('You are '+capLabel(v.capAtBid)+'. Lower your bid or select more eligible drops.');
+  if(v.rosterCompliant!==true)issues.push(v.rosterAfter>22?'Select a drop to stay within 22 players.':'Select fewer drops to stay at 18 or more players.');
+  if(!ok&&!issues.length)issues.push('Cap or roster validation unavailable. Recheck roster.');
+  q.feedback.textContent=issues.join(' ');q.feedback.className='de-claim-feedback'+(ok?'':' de-inline-error');
   const metrics=el('div',null,'de-claim-metrics');
-  for(const [label,value] of [['Cap after claim (estimate)',money(v.capAtBid)],['Roster after claim',v.rosterAfter+' / 22'],['Net cap savings from drops',money((v.dropSalary??0)-(v.dropRelief??0))]]){const card=el('div',null,'de-tx-metric');card.append(el('small',label),el('strong',value));metrics.append(card)}
+  for(const [label,value] of [['Cap after claim (at bid)',capLabel(v.capAtBid)],['Roster after claim',v.rosterAfter+' / 22'],['Net cap savings from drops',money((v.dropSalary??0)-(v.dropRelief??0))]]){const card=el('div',null,'de-tx-metric');card.append(el('small',label),el('strong',value,label.startsWith('Cap after')&&v.capAtBid<0?'de-inline-error':''));metrics.append(card)}
   q.summary.replaceChildren(metrics,el('small','At your bid; other pending claims and any newly available IR relief are not counted. Window: '+date(v.waiverWindowAt),'muted'));
  }catch(e){if(activeQuick(q)&&serial===q.serial){q.feedback.textContent=err(e);q.refresh.hidden=false}}
  finally{q.checking=false;if(activeQuick(q)&&q.needs){q.needs=false;void previewQuick(q)}}

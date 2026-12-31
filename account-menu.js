@@ -13,6 +13,7 @@ const publish=(identity,state)=>{
  $('de-sign-in').hidden=signedIn;
  $('de-account-link').hidden=!signedIn;
  $('de-password-link').hidden=!identity;
+ if($('de-notifications-link'))$('de-notifications-link').hidden=!identity;
  $('de-my-franchise').hidden=!identity?.franchiseId;
  if($('de-lineup-link'))$('de-lineup-link').hidden=!identity;
  $('de-commissioner-link').hidden=identity?.role!=='commissioner';
@@ -80,7 +81,7 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v179-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v180-site'}}});
 }catch{publish(null,'unavailable');return}
 if(window.DEInlineTeam){window.DEInlineTeam.connect({
  read:team=>client.rpc('de_v1762_team',{p_team:team}),
