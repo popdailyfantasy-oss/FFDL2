@@ -1,0 +1,118 @@
+(function(root){
+'use strict';
+function validateConfig(c){
+ if(!c||typeof c.url!=='string'||typeof c.publishableKey!=='string')return null;
+ let u;try{u=new URL(c.url)}catch(e){return null}
+ if(u.protocol!=='https:'||!/^([a-z0-9-]+)\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password)return null;
+ if(!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))return null;
+ return {url:u.origin,key:c.publishableKey};
+}
+function validateIdentity(x){
+ if(!x||x.authorized!==true||x.league_id!==1||!['commissioner','owner','viewer'].includes(x.role))return null;
+ if(x.franchise_id!==null&&(!Number.isInteger(x.franchise_id)||x.franchise_id<1||x.franchise_id>12))return null;
+ if(x.role==='owner'&&x.franchise_id===null)return null;
+ if(x.franchise_name!==null&&typeof x.franchise_name!=='string')return null;
+ return {role:x.role,franchiseId:x.franchise_id,franchiseName:x.franchise_name};
+}
+if(typeof module==='object'&&module.exports){module.exports={validateConfig,validateIdentity};return}
+const $=id=>document.getElementById(id), ids=['loading','setup','login','reset','new-password','account','blocked'];
+const msg=(text='',kind='')=>{$('message').textContent=text;$('message').className=kind};
+const show=id=>{for(const view of ids)$(view).hidden=view!==id};
+const blocked=(title,desc)=>{$('blocked-title').textContent=title;$('blocked-message').textContent=desc;show('blocked')};
+const config=validateConfig(root.DYNASTY_AUTH_CONFIG);
+const setup=text=>{$('setup-message').textContent=text;show('setup')};
+if(location.protocol!=='https:'){setup('Open the deployed HTTPS pilot, not a local file.');return}
+if(!config){setup('Commissioner setup required: enter the project URL and sb_publishable_ API key in config.js. Never use a secret key.');return}
+if(!root.supabase?.createClient){setup('The authentication library could not load. Check your connection and refresh.');return}
+let storage;try{storage=root.sessionStorage;storage.setItem('de171-probe','1');storage.removeItem('de171-probe')}catch(e){setup('Browser session storage is unavailable. Allow storage for this site and refresh.');return}
+const redirect=new URL('./',location.href);redirect.hash='';redirect.search='';
+const hashParams=new URLSearchParams(location.hash.slice(1)),searchParams=new URLSearchParams(location.search);
+const initialLinkType=hashParams.get('type'),initialLinkToken=hashParams.get('access_token'),initialLinkError=hashParams.has('error')||searchParams.has('error');
+let linkHandled=false, passwordMode=false, activeUser=null, membershipEpoch=0, lastCheck=0, lastUser='', checking=false, busy=false;
+const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{headers:{'X-Client-Info':'dynasty-elite-v171-pilot'}}});
+const clearPasswords=()=>{for(const i of ['password','new-pass','confirm-pass'])$(i).value=''};
+function cleanCallback(){if(location.hash||location.search)history.replaceState(null,'',redirect.pathname)}
+function setBusy(v){busy=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password'))b.disabled=v}
+function hideAccount(){ $('role').textContent='';$('franchise').textContent='';$('account-email').textContent='';$('membership-detail').textContent='';activeUser=null;}
+function signedOut(){membershipEpoch++;checking=false;passwordMode=false;lastUser='';lastCheck=0;hideAccount();clearPasswords();show('login')}
+function openPassword(user){membershipEpoch++;checking=false;passwordMode=true;activeUser=user||activeUser;clearPasswords();show('new-password')}
+async function checkMembership(force=false){
+ if(passwordMode)return;
+ if(!force&&checking)return;
+ const epoch=++membershipEpoch;checking=true;hideAccount();show('loading');
+ try{
+  const {data:{user}={},error}=await client.auth.getUser();
+  if(epoch!==membershipEpoch)return;
+  if(error||!user){
+   const {data:{session}={}}=await client.auth.getSession();
+   if(epoch!==membershipEpoch)return;
+   if(!session){signedOut();return}
+   blocked('Identity could not be verified','Could not verify your session with the authentication server. Retry or sign out.');return;
+  }
+  activeUser=user;
+  const {data,error:rpcError}=await client.rpc('de_v171_identity');
+  if(epoch!==membershipEpoch)return;
+  if(rpcError){blocked('Membership check unavailable','The secure membership check did not respond. Confirm the V17.1 database migration is installed and retry.');return}
+  const identity=validateIdentity(data);
+  if(!identity){blocked('League access not assigned','Your account is signed in, but the commissioner has not assigned an active franchise or league role. Contact the commissioner.');return}
+  $('role').textContent=identity.role==='commissioner'?'Commissioner':identity.role==='owner'?'Owner':'Viewer';
+  $('franchise').textContent=identity.franchiseName||(identity.franchiseId===null?'League account':'Franchise '+identity.franchiseId);
+  $('account-email').textContent=user.email||'';
+  $('membership-detail').textContent=identity.franchiseId===null?'League-level membership verified.':'Server-verified franchise '+identity.franchiseId+' · No ESPN connection required.';
+  lastCheck=Date.now();lastUser=user.id;show('account');
+ }catch(e){if(epoch===membershipEpoch)blocked('Connection unavailable','Could not reach the identity service. Retry or sign out.')}
+ finally{if(epoch===membershipEpoch)checking=false}
+}
+function handleAuth(event,session){
+ if(event==='SIGNED_OUT'){signedOut();return}
+ if(!session){
+  if(event==='INITIAL_SESSION'){signedOut();if(initialLinkToken||initialLinkError){cleanCallback();msg('This email link was invalid, expired, or already used. Request a new link.','error')}}
+  return;
+ }
+ const invitation=!linkHandled&&initialLinkType==='invite'&&initialLinkToken&&session.access_token===initialLinkToken;
+ const recovery=event==='PASSWORD_RECOVERY'||(!linkHandled&&initialLinkType==='recovery'&&initialLinkToken&&session.access_token===initialLinkToken);
+ if(invitation||recovery){linkHandled=true;cleanCallback();openPassword(session.user);msg('');return}
+ if(initialLinkToken||initialLinkError){linkHandled=true;cleanCallback()}
+ if(passwordMode)return;
+ if(event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED'||event==='SIGNED_IN'){
+  if(event==='SIGNED_IN'&&session.user?.id===lastUser&&Date.now()-lastCheck<15000)return;
+  void checkMembership();
+ }
+}
+// Keep SDK callback synchronous; the follow-up API calls run outside its auth lock.
+client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>handleAuth(event,session),0)});
+$('login-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;setBusy(true);msg('Signing in…');const email=$('email').value.trim(),password=$('password').value;clearPasswords();
+ try{
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error||!data?.session){msg('Unable to sign in. Check your email and password or contact the commissioner.','error');return}
+  msg('');await checkMembership(true);
+ }catch(e){msg('Sign-in service unavailable. Try again.','error')}finally{setBusy(false)}
+});
+$('forgot').onclick=()=>{$('reset-email').value=$('email').value;msg('');show('reset')};
+$('back-login').onclick=()=>{msg('');show('login')};
+$('reset-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;setBusy(true);msg('Requesting reset link…');
+ try{const {error}=await client.auth.resetPasswordForEmail($('reset-email').value.trim(),{redirectTo:redirect.href});
+ if(error){msg('Unable to request a reset link. Email delivery may not be configured yet; contact the commissioner.','error');return}
+ msg('If the account is eligible, a password reset email will be sent. Check your inbox and spam folder.','success');show('login');
+ }catch(e){msg('Reset service unavailable. Try again.','error')}finally{setBusy(false)}
+});
+$('password-form').addEventListener('submit',async e=>{
+ e.preventDefault();if(busy||!passwordMode)return;const p=$('new-pass').value,c=$('confirm-pass').value;
+ if(p.length<12||p!==c){msg('Use at least 12 characters and make sure both passwords match.','error');return}
+ setBusy(true);msg('Saving password…');clearPasswords();
+ try{const {error}=await client.auth.updateUser({password:p});if(error){msg('Unable to update password. Try a different password, or request a fresh recovery link.','error');return}
+ passwordMode=false;msg('Password saved.','success');await checkMembership(true);
+ }catch(e){msg('Password update unavailable. Try again.','error')}finally{setBusy(false)}
+});
+$('change-password').onclick=()=>{openPassword(activeUser);msg('')};
+for(const el of document.querySelectorAll('[data-logout]'))el.onclick=async()=>{
+ if(busy)return;setBusy(true);membershipEpoch++;checking=false;msg('Signing out…');
+ try{const {error}=await client.auth.signOut({scope:'local'});if(error){msg('Sign-out could not be confirmed. Retry, or close this tab.','error');return}signedOut();msg('Signed out.','success')}
+ catch(e){msg('Sign-out could not be confirmed. Retry, or close this tab.','error')}finally{setBusy(false)}
+};
+for(const id of ['recheck','blocked-recheck'])$(id).onclick=()=>{msg('');void checkMembership(true)};
+// If SDK never emits initial session (e.g. interrupted connection), display recovery path.
+setTimeout(()=>{if(!$('loading').hidden&&!checking){void checkMembership(true)}},4000);
+})(typeof window==='undefined'?globalThis:window);
