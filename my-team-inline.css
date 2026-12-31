@@ -1,0 +1,19 @@
+.league-brand-home{display:block;background:#000;width:104px;height:104px;border-radius:20%;overflow:hidden;flex-shrink:0;line-height:0}
+.league-brand-home .league-brand-logo{width:100%;height:100%;border-radius:0;transform:translateY(5%) scale(1.28);object-fit:contain;transition:transform .15s ease}
+.league-brand-home:hover .league-brand-logo{transform:translateY(5%) scale(1.32)}
+.league-brand-home:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.de-inline-bar,.de-inline-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.de-inline-bar{justify-content:space-between;margin:4px 0 10px}
+.de-inline-bar h3{margin:0 0 2px}
+.de-inline-scroll table{min-width:970px}
+.de-inline-scroll td,.de-inline-scroll th{vertical-align:middle}
+.de-inline-scroll td small{display:block;font-size:.72rem;line-height:1.3}
+.de-inline-scroll .de-inline-player{font-weight:650;color:var(--text);text-decoration:none}
+.de-inline-scroll .de-inline-player:hover{text-decoration:underline;color:var(--gold)}
+.de-inline-scroll select{max-width:176px;min-width:102px;font-size:.83rem;padding:7px}
+.de-inline-scroll .de-inline-button{font-size:.82rem;padding:5px 9px;display:block;margin-top:4px}
+.de-inline-onblock{color:var(--gold);font-weight:700;font-size:.83rem}
+.de-inline-success{color:var(--gold);font-weight:650}
+.de-inline-error,.de-inline-warning{color:var(--text);border-left:3px solid #d97755;background:var(--panel);padding:9px 12px}
+#de-inline-feedback:empty{display:none}
+@media(max-width:640px){.league-brand-home{width:76px;height:76px}.de-inline-bar{align-items:flex-start}.de-inline-scroll table{min-width:900px}}

@@ -80,8 +80,15 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v1761-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v1762-site'}}});
 }catch{publish(null,'unavailable');return}
+if(window.DEInlineTeam){window.DEInlineTeam.connect({
+ read:team=>client.rpc('de_v1762_team',{p_team:team}),
+ save:args=>client.rpc('de_v176_save_lineup',args),
+ trade:args=>client.rpc('de_v1762_set_trade_block',args),
+ blocks:()=>client.rpc('de_v1762_trade_block'),
+ subscribe:cb=>{if(!client.channel)return ()=>{};const channel=client.channel('de-v1762-inline-signals').on('postgres_changes',{event:'*',schema:'public',table:'de_v176_lineup_signals'},e=>cb(e.new?.franchise_id)).subscribe();return ()=>client.removeChannel(channel)}
+})}
 client.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{
   if(event==='SIGNED_OUT'){version++;scheduled=false;lastCheck=0;publish(null,'signedout');return}
