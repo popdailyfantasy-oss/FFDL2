@@ -26,6 +26,33 @@ const esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>'
 const money=x=>num(x)?'$'+x.toFixed(2):'—';
 const stat=x=>num(x)?x.toFixed(2):'—';
 const date=x=>{try{return new Date(x).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET'}catch{return esc(x)}};
+function validScoreboard(b){
+ if(!b||!Number.isInteger(b.period)||b.period<1||b.period>25||!Array.isArray(b.games)||b.games.length>12)return null;
+ const ids=new Set(),teams=new Set();
+ for(const g of b.games){
+  if(!Number.isSafeInteger(g.id)||g.id<=0||ids.has(g.id)||!isID(g.homeId)||!isID(g.awayId)||g.homeId===g.awayId||teams.has(g.homeId)||teams.has(g.awayId)||![g.homePoints,g.awayPoints].every(x=>x===null||num(x))||!['HOME','AWAY','TIE','UNDECIDED'].includes(g.winner)||typeof g.final!=='boolean'||(g.final&&(g.winner==='UNDECIDED'||g.homePoints===null||g.awayPoints===null)))return null;
+  ids.add(g.id);teams.add(g.homeId);teams.add(g.awayId);
+ }
+ return b;
+}
+function syncText(s){
+ const x=s.sync;
+ if(!x||x.lastResult==='not_run')return 'Automatic sync has not published yet. Showing the manually imported release.';
+ const fail={sheet_unavailable:'Sheet unavailable',espn_unavailable:'ESPN unavailable',reconciliation_failed:'Reconciliation failed',publish_failed:'Publish rejected'};
+ const attempt=x.lastAttemptAt?date(x.lastAttemptAt):'Unknown';
+ const success=x.lastSuccessAt?date(x.lastSuccessAt):'None';
+ if(fail[x.lastResult])return 'Last attempt: '+fail[x.lastResult]+' · '+attempt+' · Last successful sync: '+success+'. Previous verified roster retained.';
+ if(x.syncedReleaseId!==s.releaseId)return 'Showing a newer manual release. Last automated sync: '+success+'.';
+ const elapsed=Date.now()-Date.parse(x.lastSuccessAt);
+ return (elapsed>45*60*1000?'Sync delayed':'Last successful sync')+' · '+success+' · '+(x.lastResult==='unchanged'?'No source changes':'Published')+(x.lastSourceUpdated?' · Sheet verified '+x.lastSourceUpdated:'')+'.';
+}
+function scoreboardHtml(s,teamId=null){
+ const b=validScoreboard(s.scoreboard);if(!b)return '';
+ const gs=b.games.filter(g=>teamId==null||g.homeId===Number(teamId)||g.awayId===Number(teamId));
+ const label=id=>s.teams.find(t=>t.id===id)?.name||'Franchise '+id;
+ return '<div class="card"><div class="section-top"><h3>Stored matchup scores · Period '+b.period+'</h3><a href="#matchups">Matchup Center</a></div><p class="muted">'+esc(syncText(s))+' Scores last captured with this roster release.</p>'+
+ (gs.length?'<div class="cards">'+gs.map(g=>'<a class="card" style="text-decoration:none;color:var(--text)" href="#matchups/'+b.period+'/'+g.id+'"><small>'+esc(g.final?'Final':'Latest reported')+'</small><p>'+esc(label(g.awayId))+' <strong style="float:right">'+stat(g.awayPoints)+'</strong></p><p>'+esc(label(g.homeId))+' <strong style="float:right">'+stat(g.homePoints)+'</strong></p><small>Open matchup details →</small></a>').join('')+'</div>':'<p class="muted">No two-team matchups reported for this selection.</p>')+'</div>';
+}
 function render(s,teamId){
  const t=s.teams.find(x=>x.id===Number(teamId));if(!t)return '<p class="empty">Stored franchise unavailable.</p>';
  const teamName=id=>s.teams.find(x=>x.id===id)?.name||'Unknown franchise';
@@ -40,10 +67,10 @@ function render(s,teamId){
  }
  const head=['Slot','Player','Pos','Salary','Years','Injury','Tag','Captured proj.','Captured pts.','IR relief'];
  const pickRows=t.picks.slice().sort((a,b)=>a.year-b.year||a.round-b.round||a.originalId-b.originalId).map(p=>'<tr>'+[p.year,p.round,teamName(p.originalId),p.status||'—'].map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('');
- return '<div class="card de-stored-banner"><h3>Dynasty Elite roster snapshot · Week '+esc(s.week)+'</h3><p>Published '+esc(date(s.publishedAt))+' · Release '+esc(s.releaseId)+'</p><small>ESPN slots prepared '+esc(date(s.preparedAt))+' · Sheet sync '+esc(s.sourceUpdated)+'. Read-only snapshot. ESPN remains the authority for moves until standalone transactions launch.</small><p><button id="de-refresh-roster" type="button">Check for newer snapshot</button></p></div>'
- +'<div class="cards">'+metrics.map(([k,v])=>metric(k,v)).join('')+'</div><h3>Roster & lineup</h3><p class="muted">Slot placement follows the imported ESPN lineup. IR cap relief follows the sheet and does not move players between slots. Dashes indicate unavailable captured scoring. Live scoring is not part of this release.</p><div class="scroll" role="region" aria-label="Stored roster and lineup" tabindex="0"><table><thead><tr>'+head.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
+ return '<div class="card de-stored-banner"><h3>Dynasty Elite roster & scoring · Week '+esc(s.week)+'</h3><p>Published '+esc(date(s.publishedAt))+' · Release '+esc(s.releaseId)+'</p><small>ESPN slots prepared '+esc(date(s.preparedAt))+' · Sheet sync '+esc(s.sourceUpdated)+'. Read-only snapshot. ESPN remains the authority for moves until standalone transactions launch.</small><p class="muted">'+esc(syncText(s))+'</p><p><button id="de-refresh-roster" type="button">Check for newer snapshot</button></p></div>'
+ +scoreboardHtml(s,teamId)+'<div class="cards">'+metrics.map(([k,v])=>metric(k,v)).join('')+'</div><h3>Roster & lineup</h3><p class="muted">Slot placement follows the imported ESPN lineup. IR cap relief follows the sheet and does not move players between slots. Weekly scoring and projections refresh with each successful scheduled capture. Dashes indicate missing source values.</p><div class="scroll" role="region" aria-label="Stored roster and lineup" tabindex="0"><table><thead><tr>'+head.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>'
  +'<h3>Draft picks owned</h3>'+(pickRows?'<div class="scroll" tabindex="0" role="region" aria-label="Stored draft picks"><table><thead><tr><th>Year</th><th>Round</th><th>Original franchise</th><th>Status</th></tr></thead><tbody>'+pickRows+'</tbody></table></div>':'<p class="empty">No picks owned in this snapshot.</p>');
 }
-const api={valid,render};
+const api={valid,render,validScoreboard,scoreboardHtml,syncText};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.DEIndependentRosters=api;
 })(typeof window==='undefined'?globalThis:window);

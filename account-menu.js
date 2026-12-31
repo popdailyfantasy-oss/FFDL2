@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id);
 const button=$('de-account-toggle'), menu=$('de-account-menu'), status=$('de-account-status');
 let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='',rosterSignature='';
 function publishRoster(data,state){
- const next=JSON.stringify([data?.releaseId??null,state]);
+ const next=JSON.stringify([data?.releaseId??null,state,data?.sync?.lastAttemptAt??null,data?.sync?.lastResult??null]);
  if(next!==rosterSignature){rosterSignature=next;window.dispatchEvent(new CustomEvent('de-roster-change',{detail:{data,state}}))}
 }
 const publish=(identity,state)=>{
@@ -55,10 +55,17 @@ async function refresh(){
   const identity=rpcError?null:identityFor(data);publish(identity,identity?'verified':'blocked');
   if(identity){
    try{
-    const {data:raw,error:re}=await client.rpc('de_v173_rosters');
+    let {data:dashboard,error:re}=await client.rpc('de_v174_dashboard');
+    if(tick!==version)return;
+    let raw=dashboard?.roster;
+    // Safe staged rollout: the old membership-gated read remains supported.
+    if(re?.code==='PGRST202'||re?.code==='42883'){
+     const result=await client.rpc('de_v173_rosters');raw=result.data;re=result.error;dashboard=null;
+    }
     if(tick!==version)return;
     const roster=!re&&window.DEIndependentRosters?.valid(raw);
-    publishRoster(roster||null,roster?'ready':!re&&raw?.available===false?'unpublished':'unavailable');
+    const data=roster?{...roster,sync:dashboard?.sync||null,scoreboard:window.DEIndependentRosters?.validScoreboard(dashboard?.scoreboard)||null}:null;
+    publishRoster(data,data?'ready':!re&&raw?.available===false?'unpublished':'unavailable');
    }catch{if(tick===version)publishRoster(null,'unavailable')}
   }
  }catch{if(tick===version)publish(null,'blocked')}
@@ -69,7 +76,7 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v173-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v174-site'}}});
 }catch{publish(null,'unavailable');return}
 client.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{
