@@ -72,7 +72,9 @@ const showTeam=(n,data)=>{
    if(editable){
     const b=button(p.tradeBlock?'Remove':'Add',()=>mutate(data,'trade',p),busy);b.setAttribute('aria-label',(p.tradeBlock?'Remove ':'Add ')+p.name+(p.tradeBlock?' from':' to')+' trade block');tc.append(b)
    }
-   if(p.tradeOverride)tc.append(el('small','Rehearsal · sheet '+(p.sourceTrade?'Yes':'No'),'muted'));tr.append(tc);body.append(tr);
+   if(p.tradeOverride)tc.append(el('small','Rehearsal · sheet '+(p.sourceTrade?'Yes':'No'),'muted'));tr.append(tc);
+   if(editable&&root.DETransactionRequests&&p.years===1&&['NOT TAGGED','NOT_TAGGED','NO','NONE'].includes(String(p.tag||'').trim().toUpperCase())){const b=button('Request drop',()=>root.DETransactionRequests.openDrop(p.id),busy);b.setAttribute('aria-label','Request drop of '+p.name);mc.append(b)}
+   body.append(tr);
   }
  }
  table.append(body);scroll.append(table);n.replaceChildren(bar,note,...(mismatch?[mismatch]:[]),...(warning?[warning]:[]),msg,scroll);

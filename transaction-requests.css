@@ -1,0 +1,11 @@
+#de-transaction-requests{display:grid;gap:14px}
+.de-tx-form,.de-tx-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:12px 0}
+.de-tx-field{display:flex;flex-direction:column;gap:6px;font-size:.86rem;color:var(--muted)}
+.de-tx-field input,.de-tx-field select{min-width:0;width:100%;box-sizing:border-box}
+.de-tx-window{color:var(--gold);font-weight:650}
+.de-tx-metric{border:1px solid var(--border);border-radius:8px;padding:10px;display:grid;gap:6px}
+.de-tx-metric strong{color:var(--gold);font-size:1.14rem}
+.de-tx-request{padding:14px 0;border-top:1px solid var(--border)}
+.de-tx-request p{margin:5px 0}
+.de-tx-status{color:var(--gold);font-size:.84rem;text-transform:capitalize}
+#de-tx-message:empty{display:none}
