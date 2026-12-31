@@ -1,0 +1,34 @@
+name: Dynasty Elite — Roster & scoring sync
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify sources without publishing, or publish a reconciled snapshot
+        type: choice
+        options: [verify, publish]
+        default: verify
+        required: true
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: dynasty-roster-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.DE_SYNC_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and synchronize the league
+        run: node scripts/sync-worker.cjs
+        env:
+          DE_SUPABASE_URL: ${{ vars.DE_SUPABASE_URL }}
+          DE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.DE_SUPABASE_PUBLISHABLE_KEY }}
+          DE_SYNC_EMAIL: ${{ secrets.DE_SYNC_EMAIL }}
+          DE_SYNC_PASSWORD: ${{ secrets.DE_SYNC_PASSWORD }}
+          DE_SYNC_MODE: ${{ github.event_name == 'schedule' && 'publish' || inputs.mode }}
