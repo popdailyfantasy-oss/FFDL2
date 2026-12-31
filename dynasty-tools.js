@@ -1,0 +1,149 @@
+/* Dynasty Elite V15.8: browser-local planning and read-only research. No writes to league services. */
+(function(root){
+'use strict';
+const POS=['QB','RB','WR','TE'], START={QB:1,RB:2,WR:3,TE:1}, LIMIT={2:5,3:3,4:2}, CAP=350, MIN=18, MAX=22;
+const DEFAULT={QB:10,RB:6.8,WR:8.9,TE:8.7};
+const ranges={QB:[25,36],RB:[49,60],WR:[61,72],TE:[25,36]};
+const round=x=>Math.round((x+1e-9)*10)/10;
+const validNum=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+const dollars=x=>validNum(x)?'$'+x.toFixed(1):'—';
+const escape=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const teamId=r=>String(r[10]||r[1]);
+const active=d=>(d?.players||[]).filter(r=>r[9]==='ACTIVE');
+function baseline(d,id){
+ return active(d).filter(r=>teamId(r)===String(id)).map(r=>({id:String(r[0]),name:r[2],pos:r[3],salary:r[5]==null||r[5]===''?null:Number(r[5]),years:r[4]==null||r[4]===''?null:Number(r[4])-1,tag:r[7],source:'Current roster'}));
+}
+function assess(roster,minimums=DEFAULT,offset=0){
+ const signed=roster.filter(p=>p.years>offset), invalidTerm=roster.filter(p=>!Number.isInteger(p.years)||p.years<0||p.years>4), unknown=signed.filter(p=>!validNum(p.salary)||!POS.includes(p.pos)||!Number.isInteger(p.years)||p.years>4);
+ const counts=Object.fromEntries(POS.map(p=>[p,signed.filter(r=>r.pos===p).length]));
+ const short=Object.fromEntries(POS.map(p=>[p,Math.max(0,START[p]-counts[p])]));
+ const needFlex=Math.max(0,1-POS.slice(1).reduce((s,p)=>s+Math.max(0,counts[p]-START[p]),0));
+ const starterMissing=Object.values(short).reduce((s,n)=>s+n,needFlex);
+ const open=Math.max(0,MIN-signed.length);
+ const reserve=round(POS.reduce((s,p)=>s+short[p]*minimums[p],0)+needFlex*Math.min(...POS.slice(1).map(p=>minimums[p]))+Math.max(0,open-starterMissing)*Math.min(...POS.map(p=>minimums[p])));
+ const salary=round(signed.reduce((s,p)=>s+(validNum(p.salary)?p.salary:0),0));
+ const years=Object.fromEntries([2,3,4].map(y=>[y,signed.filter(p=>p.years-offset===y).length]));
+ const issues=[]; if(unknown.length||invalidTerm.length)issues.push('Unresolved contract or position');
+ if(salary>CAP)issues.push('Over salary cap');
+ if(signed.length>MAX)issues.push('Over roster maximum');
+ if(signed.length+starterMissing>MAX)issues.push('Insufficient roster room for starters');
+ if(salary+reserve>CAP)issues.push('Insufficient reserve to fill roster');
+ for(const y of [2,3,4])if(years[y]>LIMIT[y])issues.push(y+'yr contract limit exceeded');
+ return {salary,reserve,available:round(CAP-salary),spendable:round(CAP-salary-reserve),signed:signed.length,open,starterMissing,short,needFlex,years,issues,unknown:unknown.length+invalidTerm.length};
+}
+function valuation(players,contracts){
+ const c=new Map(contracts.filter(r=>Number(r[4])>1&&r[5]!==''&&r[5]!=null&&validNum(Number(r[5]))).map(r=>[String(r[0]),r]));
+ const unique=new Map(players.map(p=>[String(p.id),p]));
+ const result={};
+ for(const pos of POS){
+  const list=[...unique.values()].filter(p=>p.pos===pos&&validNum(p.points)).sort((a,b)=>b.points-a.points||String(a.name).localeCompare(String(b.name)));
+  const [lo,hi]=ranges[pos],tier=list.slice(lo-1,hi);
+  const raw=tier.length===12?tier.reduce((a,p)=>a+p.points,0)/120:null;
+  const band=raw===null?null:[1,2,2.5,3.5].map(m=>round(raw*m));
+  const candidates=new Map();
+  for(const p of list){const contract=c.get(String(p.id));const salary=contract?Number(contract[5]):null;const performance=round(p.points/10);const ask=band?Math.max(band[0],performance):performance;candidates.set(String(p.id),{name:p.name,salary,performance,ask,value:Math.max(salary??0,ask)});}
+  for(const [id,r] of c)if(r[3]===pos&&!candidates.has(id))candidates.set(id,{name:r[2],salary:Number(r[5]),performance:null,ask:null,value:Number(r[5])});
+  const top=[...candidates.values()].sort((a,b)=>b.value-a.value||a.name.localeCompare(b.name)).slice(0,5);
+  result[pos]={count:list.length,lo,hi,tier,raw,band,top,tag:top.length===5?round(top.reduce((s,p)=>s+p.value,0)/5):null};
+ }
+ return result;
+}
+function opening(points,band){if(!band||!validNum(points))return null;const salary=Math.max(round(points/10),band[0]);return {salary,years:band.reduce((y,n,i)=>salary>=n?i+1:y,1)}}
+let cache={};function read(key,fallback){try{return JSON.parse(localStorage.getItem('dynasty158:'+key))??fallback}catch(e){return cache[key]??fallback}}
+function write(key,value){cache[key]=value;try{localStorage.setItem('dynasty158:'+key,JSON.stringify(value));return true}catch(e){return false}}
+const options=(items,selected)=>items.map(([v,l])=>'<option value="'+escape(v)+'" '+(String(v)===String(selected)?'selected':'')+'>'+escape(l)+'</option>').join('');
+const table=(h,rows)=>rows.length?'<div class="scroll"><table><thead><tr>'+h.map(x=>'<th scope="col">'+escape(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+escape(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'<p class="empty">No matching records.</p>';
+const metric=(t,v)=>'<div class="card"><small>'+escape(t)+'</small><div class="big">'+escape(v)+'</div></div>';
+const cards=arr=>'<div class="cards">'+arr.map(r=>metric(...r)).join('')+'</div>';
+const heading=(t,sub)=>'<div class="de-heading"><h2>'+escape(t)+'</h2><p class="muted">'+escape(sub)+'</p></div>';
+let plannerTeam='',plannerChosen=false,researchId='',filter='',researchPos='',watchOnly=false,calendarEdit=false,flash='',researchSort='points';
+let container,ctx,mode;
+function mount(el,view,context){container=el;ctx=context;mode=view;draw()}
+function openPlayer(id){researchId=String(id);filter='';researchPos='';watchOnly=false}
+function draw(){if(!container)return;const old=container.querySelector('[data-de-focus]:focus');const focus=old?.id, caret=old?.selectionStart;
+ if(mode==='planner')planner();else if(mode==='research')research();else if(mode==='valuations')values();else if(mode==='calendar')calendar();else if(mode==='buying')buying();
+ if(focus){const target=container.querySelector('#'+focus);if(target){target.focus();try{target.setSelectionRange(caret,caret)}catch(e){}}}
+}
+function source(){return (ctx.live?'Live contract feed':'Snapshot / cached contract feed')+' · '+(ctx.data?.sourceUpdated||'timestamp unavailable')}
+function getBands(){return read('minimums',DEFAULT)}
+function plans(){return read('plans',{})}
+function savePlan(p){plannerChosen=true;const all=plans();all[plannerTeam]=p;flash=write('plans',all)?'Scenario saved on this device.':'Storage unavailable; scenario lasts for this session.'}
+function currentPlan(){return plans()[plannerTeam]}
+function freshPlan(){return {asOf:ctx.data?.sourceUpdated||'unknown',roster:baseline(ctx.data,plannerTeam),created:new Date().toISOString()}}
+function planner(){
+ if(!ctx.data){container.innerHTML=heading('Franchise planner','Waiting for league contracts.');return}
+ const teams=ctx.data.teams||[];
+ if(!plannerChosen&&ctx.session?.teamId&&teams.some(t=>String(t[0])===String(ctx.session.teamId)))plannerTeam=String(ctx.session.teamId);
+ if(!teams.some(t=>String(t[0])===plannerTeam))plannerTeam=String(ctx.session?.teamId||teams[0]?.[0]||'');
+ const plan=currentPlan(),minimums=getBands(),roster=plan?.roster||freshPlan().roster, a=assess(roster,minimums);
+ const signed=roster.filter(p=>p.years>0||!Number.isInteger(p.years)||p.years<0),exp=roster.filter(p=>p.years===0);
+ const pickRows=(ctx.data.draftPicks?.picks||[]).filter(p=>String(p.ownerId)===plannerTeam).slice().sort((a,b)=>a.year-b.year||a.round-b.round);
+ container.innerHTML=heading('Franchise planner','Build a private 2027 offseason scenario using real contracts. No changes are submitted to the league.')
+ +'<div class="de-toolbar"><label>Franchise <select id="de-team">'+options(teams.map(t=>[t[0],t[1]]),plannerTeam)+'</select></label><button id="de-reset">Start fresh from contracts</button><button id="de-csv">Export scenario CSV</button></div>'
+ +'<p class="muted">'+escape(source())+' · Scenario baseline: '+escape(plan?.asOf||ctx.data.sourceUpdated||'unknown')+'</p>'
+ +(plan&&plan.asOf!==ctx.data.sourceUpdated?'<p class="de-notice">Saved scenario uses an earlier roster snapshot. It has not been silently changed; start fresh to use the latest contracts.</p>':'')
+ +'<div class="de-notice">2027 veteran minimums are provisional planning estimates, not official values. No IR relief is applied. All signing / release / trade actions here are simulations, not legality checks for individual deals or retention restrictions. RFA rights are not signed roster spots until retained.</div>'
+ +cards([['Committed salary',a.unknown?'Unresolved':dollars(a.salary)],['Cap remaining',a.unknown?'—':dollars(a.available)],['Roster minimum reserve',dollars(a.reserve)],['Spendable cap',a.unknown?'—':(a.spendable<0?'−$'+Math.abs(a.spendable).toFixed(1):dollars(a.spendable))],['Signed roster',a.signed+' / 22'],['Unsigned rights',exp.length]])
+ +'<div class="de-split"><section class="card"><h3>Contract allocations</h3>'+[4,3,2].map(y=>'<div class="de-meter"><span>'+y+'yr</span><div class="de-track">'+Array.from({length:LIMIT[y]},(_,i)=>'<i class="'+(i<a.years[y]?'filled':'')+'"></i>').join('')+'</div><span>'+a.years[y]+' / '+LIMIT[y]+'</span></div>').join('')+'<p class="muted">Limits apply entering the season. Excess slots are flagged rather than hidden.</p></section><section class="card"><h3>Roster readiness</h3><p>'+a.open+' additional players needed to reach 18 · '+a.starterMissing+' starter vacancies</p><p>QB '+a.short.QB+' · RB '+a.short.RB+' · WR '+a.short.WR+' · TE '+a.short.TE+' · FLEX '+a.needFlex+'</p>'+(a.issues.length?'<ul class="de-warning">'+a.issues.map(x=>'<li>'+escape(x)+'</li>').join('')+'</ul>':'<p class="de-good">Scenario passes cap, reserve and contract-limit checks.</p>')+'</section></div>'
+ +'<h3>Cap-only new signing limits</h3><div class="cards">'+POS.map(pos=>{const x=assess([...roster,{id:'quote',pos,salary:0,years:1}],minimums);return metric(pos+' maximum',a.unknown||x.signed>MAX||x.signed+x.starterMissing>MAX||x.spendable<minimums[pos]?'Unavailable':dollars(x.spendable))}).join('')+'</div><p class="muted">Estimates account for the reserve released when adding a player. They exclude MYC band, individual contract eligibility and outstanding auction offers; not permission to bid.</p>'
+ +'<h3>Future contract obligations</h3><div class="card">'+[0,1,2,3].map(i=>{const x=assess(roster,minimums,i);return '<div class="de-meter"><span>'+ (2027+i)+'</span><div class="de-bar"><i style="width:'+Math.min(100,x.salary/CAP*100)+'%"></i></div><strong>'+escape(x.unknown?'Unresolved':dollars(x.salary))+'</strong></div>'}).join('')+'<p class="muted">Only signed scenario contracts; no future re-signings or automatic extensions assumed.</p></div>'
+ +'<h3>Simulate a signing, rookie or incoming trade</h3><form id="de-add" class="de-toolbar card"><label>Player <input name="player" required maxlength="100"></label><label>Position <select name="pos">'+options(POS.map(p=>[p,p]),'QB')+'</select></label><label>Salary <input name="salary" required type="number" min="0.1" max="350" step="0.1"></label><label>Years <select name="years">'+options([1,2,3,4].map(y=>[y,y+'yr']),1)+'</select></label><label>Type <select name="kind">'+options([['Signing','Free agency'],['Rookie','Rookie draft'],['Trade','Incoming trade'],['Tag','Franchise tag']], 'Signing')+'</select></label><button class="active">Add to scenario</button></form>'
+ +'<p id="de-flash" role="status" class="muted">'+escape(flash)+'</p><h3>Signed roster</h3>'+rosterTable(signed,false)
+ +'<h3>Expiring contracts / RFA rights</h3>'+rosterTable(exp,true)
+ +'<h3>Draft picks owned</h3>'+table(['Year','Round','Original team','Status'],pickRows.map(p=>[p.year,p.round,teams.find(t=>t[0]==p.originalId)?.[1]||p.originalId,p.status]))
+ +'<details class="card"><summary>Adjust provisional veteran minimum assumptions</summary><form id="de-min" class="de-toolbar">'+POS.map(p=>'<label>'+p+' <input name="'+p+'" type="number" min="0.1" max="350" step="0.1" required value="'+minimums[p]+'"></label>').join('')+'<button>Save planning assumptions</button></form></details>';
+ function rosterTable(rows,isRfa){return rows.length?'<div class="scroll"><table><thead><tr><th>Player</th><th>Pos</th><th>'+ (isRfa?'Previous salary':'2027 salary')+'</th><th>Years</th><th>Type</th><th>Scenario action</th></tr></thead><tbody>'+rows.map(p=>'<tr><td>'+escape(p.name)+'</td><td>'+escape(p.pos)+'</td><td>'+escape(dollars(p.salary))+'</td><td>'+p.years+'</td><td>'+escape(p.source)+'</td><td>'+(isRfa?'<button data-retain="'+escape(p.id)+'">Plan retention</button> <button data-remove="'+escape(p.id)+'">Release rights</button>':'<button data-remove="'+escape(p.id)+'">Remove / trade out</button>')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">None.</p>'}
+ container.querySelector('#de-team').onchange=e=>{plannerTeam=e.target.value;plannerChosen=true;flash='';draw()};
+ container.querySelector('#de-reset').onclick=()=>{if(!plan||confirm('Replace this saved scenario with current contracts?')){savePlan(freshPlan());draw()}};
+ container.querySelector('#de-add').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),p={id:'sim-'+Date.now()+'-'+Math.random().toString(36).slice(2),name:String(f.get('player')).trim(),pos:f.get('pos'),salary:Number(f.get('salary')),years:Number(f.get('years')),source:f.get('kind')};if(!p.name||!POS.includes(p.pos)||!validNum(p.salary)||p.salary<=0||p.years<1||p.years>4)return;if(roster.some(r=>r.name.toLowerCase()===p.name.toLowerCase())){flash='Player already exists; use Plan retention for an expiring contract.';draw();return}if(p.source==='Tag'&&p.years!==1){flash='Franchise tags are one year only.';draw();return}savePlan({...plan||freshPlan(),roster:[...roster,p]});draw()};
+ container.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const p=roster.find(r=>r.id===b.dataset.remove);if(!p)return;if(confirm('Remove '+p.name+' from this simulation? A real release or trade may be restricted.')){savePlan({...plan||freshPlan(),roster:roster.filter(r=>r.id!==p.id)});draw()}});
+ container.querySelectorAll('[data-retain]').forEach(b=>b.onclick=()=>{const p=roster.find(r=>r.id===b.dataset.retain);if(!p)return;const value=prompt('Proposed annual salary for '+p.name, String(minimums[p.pos]||''));if(value===null)return;const y=prompt('Proposed contract years (1–4)','1');if(y===null)return;const salary=Number(value),years=Number(y);if(!value.trim()||!validNum(salary)||salary<minimums[p.pos]||salary>350||!Number.isInteger(years)||years<1||years>4){flash='Enter a salary at or above veteran minimum and 1–4 years.';draw();return}savePlan({...plan||freshPlan(),roster:roster.map(r=>r.id===p.id?{...r,salary,years,source:'Planned RFA retention'}:r)});draw()});
+ container.querySelector('#de-min').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),m=Object.fromEntries(POS.map(p=>[p,Number(f.get(p))]));if(POS.every(p=>validNum(m[p])&&m[p]>0)){write('minimums',m);flash='Planning minimums saved; not official.';draw()}};
+ container.querySelector('#de-csv').onclick=()=>download('Dynasty_Elite_2027_scenario.csv',[['Player','Position','Salary','Years','Type'],...roster.map(p=>[p.name,p.pos,p.salary,p.years,p.source])]);
+}
+function download(name,rows){const quote=x=>'"'+String(x??'').replace(/^[=+@-](?=\D)/,"'$&").replace(/"/g,'""')+'"';const blob=new Blob([rows.map(r=>r.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function research(){
+ const contracts=active(ctx.data), cmap=new Map(contracts.map(r=>[String(r[0]),r])), players=new Map((ctx.players||[]).map(p=>[String(p.id),p]));
+ for(const r of contracts)if(!players.has(String(r[0])))players.set(String(r[0]),{id:String(r[0]),name:r[2],pos:r[3],team:ctx.data?.teams?.find(t=>String(t[0])===teamId(r))?.[1],rostered:true});
+ const v=ctx.poolReady?valuation([...players.values()],contracts):{}, watch=read('watch',[]), search=filter.toLowerCase().trim();
+ let all=[...players.values()].filter(p=>(!researchPos||p.pos===researchPos)&&(!search||[p.name,p.team,p.pos].join(' ').toLowerCase().includes(search))&&(!watchOnly||watch.includes(String(p.id))));
+ const efficiency=p=>{const r=cmap.get(String(p.id));return r&&Number(r[5])>0&&validNum(p.points)?p.points/Number(r[5]):null};
+ all.sort((a,b)=>{if(researchSort==='name')return a.name.localeCompare(b.name);const x=researchSort==='efficiency'?efficiency(a):a.points,y=researchSort==='efficiency'?efficiency(b):b.points;return (validNum(y)?y:-1)-(validNum(x)?x:-1)||a.name.localeCompare(b.name)});
+ const selected=players.get(researchId),r=selected&&cmap.get(researchId),ask=selected&&opening(selected.points,v[selected.pos]?.band);
+ container.innerHTML=heading('Player research','Research current contracts, scoring, provisional asking prices and compare production per salary dollar.')
+ +'<div class="de-toolbar"><label>Search <input id="de-search" data-de-focus value="'+escape(filter)+'" placeholder="Player or franchise"></label><label>Position <select id="de-pos">'+options([['','All positions'],...POS.map(p=>[p,p])],researchPos)+'</select></label><label>Sort <select id="de-sort">'+options([['points','Season points'],['efficiency','Points per salary dollar'],['name','Name']],researchSort)+'</select></label><label><input id="de-watch-only" type="checkbox" '+(watchOnly?'checked':'')+'> Watchlist only</label><button id="de-refresh">Refresh player data</button></div><p class="muted">'+escape(source())+' · '+(ctx.poolReady?'Retrieved ESPN pool; coverage not guaranteed exhaustive.':'Full ESPN scoring unavailable or loading; missing metrics remain blank.')+'</p>'
+ +(selected?'<section class="card de-profile"><div class="de-toolbar"><h3>'+escape(selected.name)+'</h3><button id="de-watch-selected">'+(watch.includes(researchId)?'Remove from watchlist':'Add to watchlist')+'</button><button id="de-close">Close profile</button></div><p>'+escape(selected.pos)+' · '+escape(selected.team||'Unrostered')+'</p>'+cards([['Contract salary',r&&r[5]!=null&&r[5]!==''?dollars(Number(r[5])):'—'],['Years remaining (2026)',r?.[4]??'—'],['2026 fantasy points',validNum(selected.points)?selected.points.toFixed(2):'—'],['Points per dollar',validNum(efficiency(selected))?efficiency(selected).toFixed(2):'—'],['2027 RFA estimate',ask?dollars(ask.salary)+' / '+ask.years+'yr':'—'],['Tag status',r?.[7]??'—']])+'<p class="muted">RFA estimate is a performance benchmark, not a contract extension or eligibility ruling. UFA starts at vet minimum.</p><h3>Recorded contract events</h3>'+table(['Date','Action','Salary'],(ctx.data?.events||[]).filter(e=>String(e[1])===researchId||e[2]===selected.name).slice().reverse().map(e=>[e[0],e[3],e[6]]))+'<h3>Rookie draft record</h3>'+table(['Year','Pick','Round','Franchise','Salary','Player','Years','Trade recipient'],(ctx.data?.rookieHistory?.rows||[]).filter(e=>String(e[5]).toLowerCase()===selected.name.toLowerCase()))+'</section>':'')
+ +'<p>'+all.length+' matching players · showing first '+Math.min(150,all.length)+'; search to narrow.</p><div class="scroll"><table><thead><tr><th>Player</th><th>Pos</th><th>Franchise</th><th>Salary</th><th>FPTS</th><th>FPTS / $</th><th>Watch</th></tr></thead><tbody>'+all.slice(0,150).map(p=>{const r=cmap.get(String(p.id)),eff=efficiency(p);return '<tr><td><button class="de-text-button" data-player="'+escape(p.id)+'">'+escape(p.name)+'</button></td><td>'+escape(p.pos)+'</td><td>'+escape(p.team||'—')+'</td><td>'+escape(r&&r[5]!=null&&r[5]!==''?dollars(Number(r[5])):'—')+'</td><td>'+escape(validNum(p.points)?p.points.toFixed(2):'—')+'</td><td>'+escape(validNum(eff)?eff.toFixed(2):'—')+'</td><td><button aria-label="'+escape((watch.includes(String(p.id))?'Remove ':'Watch ')+p.name)+'" data-watch="'+escape(p.id)+'">'+(watch.includes(String(p.id))?'★':'☆')+'</button></td></tr>'}).join('')+'</tbody></table></div>';
+ const setWatch=id=>{const w=read('watch',[]);write('watch',w.includes(id)?w.filter(x=>x!==id):[...w,id]);draw()};
+ container.querySelector('#de-search').oninput=e=>{filter=e.target.value;draw()};container.querySelector('#de-pos').onchange=e=>{researchPos=e.target.value;draw()};container.querySelector('#de-sort').onchange=e=>{researchSort=e.target.value;draw()};container.querySelector('#de-watch-only').onchange=e=>{watchOnly=e.target.checked;draw()};
+ container.querySelector('#de-refresh').onclick=()=>ctx.refreshPlayers(true);
+ container.querySelectorAll('[data-player]').forEach(b=>b.onclick=()=>{researchId=b.dataset.player;draw();container.querySelector('.de-profile')?.scrollIntoView({block:'nearest'})});
+ container.querySelectorAll('[data-watch]').forEach(b=>b.onclick=()=>setWatch(b.dataset.watch));
+ if(selected){container.querySelector('#de-watch-selected').onclick=()=>setWatch(researchId);container.querySelector('#de-close').onclick=()=>{researchId='';draw()}}
+}
+function values(){
+ const contracts=active(ctx.data), result=valuation(ctx.players||[],contracts);
+ const exp=contracts.filter(r=>Number(r[4])===1), pool=new Map((ctx.players||[]).map(p=>[String(p.id),p])), openings=exp.map(r=>{const p=pool.get(String(r[0]));const a=opening(p?.points,result[r[3]]?.band);return [r[2],r[3],p?.points??null,a?.salary??null,a?.years??null,r[7]]});
+ const missing=openings.filter(r=>r[2]===null).length;
+ container.innerHTML=heading('Annual valuation preview','2027 provisional values · read-only test; official calculation must use final Week 18 scoring and verified ending contracts.')
+ +'<div class="de-notice">No publish or sign action exists here. ESPN scoring period '+escape(ctx.week??'unknown')+' is not proof that Week 18 is complete. Verify data coverage and final contracts before using these numbers.</div><div class="de-toolbar"><button id="de-refresh">Refresh scoring</button><button id="de-export" '+(!ctx.poolReady||!ctx.data?'disabled':'')+'>Export RFA preview CSV</button><span class="muted">'+escape(source())+'</span></div>'
+ +(!ctx.poolReady||!ctx.data?'<p class="empty">Waiting for a verified retrieved ESPN player pool and contract data. No provisional salary bands are shown until it is available.</p>':''
+ +table(['Position','Scored players','Veteran min','2yr+','3yr+','4yr','Tag'],POS.map(p=>[p,result[p].count,...(result[p].band||[null,null,null,null]).map(dollars),dollars(result[p].tag)]))
+ +'<p class="muted">Veteran minimum = average positional rank band × 10%. Thresholds use raw minimum × 2, 2.5, 3.5; each rounded to the nearest tenth. Tags use continuing contracts only or greater 2027 asking values, one entry per player.</p>'
+ +POS.map(p=>{const v=result[p];return '<details class="card de-detail"><summary>'+p+' valuation audit · '+v.lo+'–'+v.hi+' · '+v.count+' scored players</summary><p>Unrounded vet min: '+escape(v.raw===null?'Unavailable':v.raw.toFixed(6))+'</p>'+table(['Rank','Player','2026 FPTS'],v.tier.map((r,i)=>[v.lo+i,r.name,r.points]))+'<h3>Franchise tag contributors</h3>'+table(['Player','Continuing salary','Scoring value','2027 asking benchmark','Value used'],v.top.map(r=>[r.name,dollars(r.salary),dollars(r.performance),dollars(r.ask),dollars(r.value)]))+'</details>'}).join('')
+ +'<h3>Expiring contracts · '+openings.length+' candidates</h3><p class="muted">'+missing+' missing scoring records. Tagged-player eligibility and offseason roster changes require review.</p>'+table(['Player','Pos','FPTS','RFA asking','Min years','Current tag'],openings.sort((a,b)=>(b[3]??-1)-(a[3]??-1)).map(r=>[r[0],r[1],r[2]??'—',dollars(r[3]),r[4]??'—',r[5]])));
+ container.querySelector('#de-refresh').onclick=()=>ctx.refreshPlayers(true);container.querySelector('#de-export').onclick=()=>download('Dynasty_Elite_2027_valuation_preview.csv',[['Player','Position','2026 FPTS','Provisional RFA asking','Minimum years','Current tag'],...openings]);
+}
+const DEADLINES=['Final scoring (Week 18 complete)','Franchise tag deadline','Rookie draft','Rookie contract assignment deadline','RFA initial bidding opens','RFA initial bidding closes','RFA live auction','RFA retention deadline','UFA initial bidding opens','UFA initial bidding closes','UFA live auction','UFA roster compliance deadline','Start of 2027 season','Trade deadline'];
+function calendar(){
+ const dates=read('calendar',{});container.innerHTML=heading('League calendar','Personal planning dates. Official dates remain commissioner-announced; no unconfirmed dates are populated.')
+ +'<div class="de-notice">These dates are stored in this browser only. They do not control actual auction phases or retention locks. No reminders are sent.</div><form id="de-calendar"><div class="de-calendar">'+DEADLINES.map(t=>'<label class="card"><span>'+escape(t)+'</span><input aria-label="'+escape(t)+'" name="'+escape(t)+'" type="date" value="'+escape(dates[t]||'')+'"></label>').join('')+'</div><div class="de-toolbar"><button class="active">Save my dates</button><button type="button" id="de-clear">Clear dates</button><span role="status">'+escape(flash)+'</span></div></form>';
+ container.querySelector('#de-calendar').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);flash=write('calendar',Object.fromEntries(DEADLINES.map(t=>[t,f.get(t)])))?'Dates saved on this device.':'Dates saved for this session only.';draw()};container.querySelector('#de-clear').onclick=()=>{if(confirm('Clear personal planning dates?')){write('calendar',{});flash='';draw()}};
+}
+function buying(){
+ if(!ctx.data){container.innerHTML=heading('Opponent buying power','Waiting for contract data.');return}
+ const min=getBands(),rows=ctx.data.teams.map(t=>{const rs=baseline(ctx.data,t[0]),a=assess(rs,min);return {t,a,rights:rs.filter(p=>p.years===0).length}}).sort((a,b)=>b.a.spendable-a.a.spendable);
+ container.innerHTML=heading('Opponent buying power','Baseline 2027 outlook across all 12 franchises, before rookies, tags, RFA or UFA moves.')+'<p class="muted">'+escape(source())+' · Offseason IR relief disabled · Personal provisional veteran minimum assumptions.</p>'+table(['Franchise','Returning players','RFA rights','Committed salary','Cap remaining','RMCW','Spendable cap','2yr','3yr','4yr','Readiness'],rows.map(({t,a,rights})=>[t[1],a.signed,rights,a.unknown?'—':dollars(a.salary),a.unknown?'—':a.available.toFixed(1),dollars(a.reserve),a.unknown?'—':a.spendable.toFixed(1),a.years[2]+'/5',a.years[3]+'/3',a.years[4]+'/2',a.issues.join('; ')||'Within projected limits']))+'<p class="muted">This is not live shared-auction spending power: fictional pilot rosters and future actual signings are not reflected.</p>';
+}
+const api={mount,openPlayer,baseline,assess,valuation,opening,DEFAULT};if(typeof module==='object'&&module.exports)module.exports=api;else root.DynastyTools=api;
+})(typeof window!=='undefined'?window:globalThis);
