@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Dynasty Elite | Commissioner Center</title>
+<link rel="icon" href="dynasty-logo.png">
+<link rel="stylesheet" href="commissioner.css?v=17.5">
+<script defer src="auth-pilot/config.js?v=17.2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script defer src="commissioner.js?v=17.5"></script>
+</head>
+<body>
+<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Commissioner Center · V17.5</p></div></div><div class="actions"><button id="theme" type="button">Light mode</button><a href="./">League headquarters</a></div></header>
+<main>
+<section id="gate" class="panel" aria-live="polite"><h2>Checking commissioner access</h2><p id="gate-msg">Verifying your account…</p><a href="auth-pilot/">Sign in / account settings</a></section>
+<div id="center" hidden>
+<div class="heading"><div><h2>Commissioner Center</h2><p id="signed-in" class="muted"></p></div><div class="actions"><button id="refresh" type="button">Refresh data</button><a href="auth-pilot/?view=commissioner">Manage owner accounts</a><button id="logout" type="button">Sign out</button></div></div>
+<div class="notice">Staging mode — ESPN and the Google Sheet remain authoritative. Correction requests and planned season controls do not change official rosters or enable live transactions.</div>
+<p id="message" role="status" aria-live="polite"></p>
+<nav id="tabs" aria-label="Commissioner sections">
+<button data-view="overview" type="button">Overview</button><button data-view="corrections" type="button">Contract &amp; pick corrections</button><button data-view="rules" type="button">League controls</button><button data-view="owners" type="button">Owner accounts</button><button data-view="audit" type="button">Audit log</button>
+</nav>
+<section id="overview" class="view"></section>
+<section id="corrections" class="view" hidden>
+<div class="panel"><h3>Queue a source correction</h3><p class="muted">Record the intended correction against the latest validated release. Make the correction in the official sheet first, then reconcile after the next successful sync. Do not use this form to execute trades or signings.</p>
+<form id="correction-form">
+<div class="fields"><label>Correction type<select id="kind"><option value="contract">Player contract</option><option value="pick">Draft pick ownership</option></select></label><label>Franchise<select id="franchise"></select></label><label>Player or pick<select id="target" required></select></label></div>
+<p id="current" class="muted"></p>
+<div class="fields" id="contract-fields"><label>Correct salary ($)<input id="salary" type="number" min="0" max="350" step="0.1"></label><label>Correct remaining years<input id="years" type="number" min="1" max="4" step="1"></label></div>
+<div id="pick-fields" hidden><label>Correct owner<select id="owner"></select></label></div>
+<label>Reason<textarea id="reason" required minlength="3" maxlength="500" rows="2"></textarea></label>
+<button id="queue" class="primary" type="submit">Queue correction</button>
+</form></div>
+<div class="panel"><h3>Correction queue</h3><p class="muted">Up to 250 requests, with pending requests first.</p><div id="queue-list"></div></div>
+</section>
+<section id="rules" class="view" hidden>
+<div class="panel"><h3>Season transition planning</h3><p class="muted">These controls are saved in Supabase for future independent transactions. They do not change the live phase, roll contracts forward, start bidding or stop ESPN moves. No 2027 valuations are finalized here.</p>
+<form id="controls-form"><div class="fields"><label>Planned phase<select id="phase"><option value="in_season">In-season</option><option value="season_review">Season-end review</option><option value="rookie_draft">Rookie draft</option><option value="rfa">Restricted free agency</option><option value="ufa">Unrestricted free agency</option><option value="preseason">Preseason compliance</option></select></label><label>Future independent transaction hold<select id="hold"><option value="true">Hold requested</option><option value="false">No hold requested (planning only)</option></select></label></div><label>Commissioner planning note<textarea id="note" maxlength="500" rows="3"></textarea></label><button class="primary" type="submit">Save planning controls</button></form></div>
+<div class="panel"><h3>Current approved league rules</h3><div id="rule-list"></div><p class="muted">Rule changes are not applied from this release. The current rules are shown for reference; postseason valuations and any unapproved retention windows remain pending.</p></div>
+</section>
+<section id="owners" class="view" hidden></section>
+<section id="audit" class="view" hidden></section>
+</div>
+</main><footer>Dynasty Elite · Commissioner-only administration · Official moves remain external</footer>
+</body></html>
