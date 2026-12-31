@@ -1,6 +1,7 @@
 (function(){
 'use strict';
 const counts={0:1,2:2,4:3,6:1,23:1,20:12,21:2},names={0:'QB',2:'RB',4:'WR',6:'TE',23:'FLEX',20:'Bench',21:'IR'},order=[0,2,4,6,23,20,21];
+const usable=x=>!x.stale||['preserved','source_changed'].includes(x.reconciliation);
 const eligible=(p,slot)=>slot===20||(slot===21&&p.irAllowed===true&&['O','OUT','IR','INJURY_RESERVE','INJURED_RESERVE','INJURY RESERVE','INJURED RESERVE'].includes(String(p.injury||'').trim().toUpperCase()))||(slot===0&&p.position==='QB')||(slot===2&&p.position==='RB')||(slot===4&&p.position==='WR')||(slot===6&&p.position==='TE')||(slot===23&&['RB','WR','TE'].includes(p.position));
 function validate(players,slots,previous=[]){
  if(!Array.isArray(players)||!Array.isArray(slots)||players.length!==slots.length)return false;
@@ -25,7 +26,7 @@ const notify=(text,kind='')=>{$('feedback').textContent=text;$('feedback').class
 function connection(){ $('connection').textContent=connected?'Realtime connected · fallback checks enabled':'Periodic refresh · check now with Refresh';}
 function gate(msg){epoch++;d=null;draft=[];staleRemote=false;$('app').hidden=true;$('gate').hidden=false;$('gate-msg').textContent=msg;for(const id of ['starters','bench','ir','teams'])$(id).replaceChildren();if(channel&&client){client.removeChannel(channel);channel=null;connected=false}}
 function setButtons(){
- const editable=d?.canEdit===true&&!d.stale&&!staleRemote&&!busy;
+ const editable=d?.canEdit===true&&usable(d)&&!staleRemote&&!busy;
  $('save').disabled=!editable||!dirty()||!validate(d.players,draft,d.slots);
  $('reset').disabled=!d?.canEdit||busy||staleRemote;
  $('undo').disabled=!dirty()||busy;
@@ -35,7 +36,7 @@ function playerRow(slot,p){
  const row=node('div',null,p?'player':'player empty');row.append(node('span',names[slot],'slot'));
  if(!p){row.append(node('span','Empty'));return row}
  const info=node('div');info.append(node('strong',p.name),node('small',p.position+' · '+money(p.salary)+' · '+p.years+' yr · '+(p.injury||'—')),node('small','ESPN '+names[p.officialSlot]+' · Pts '+pts(p.points)+' · Proj '+pts(p.projection)));if(slot===21&&!eligible(p,21))info.append(node('small','No longer IR eligible · move out'));row.append(info);
- if(d.canEdit&&!d.stale&&!staleRemote){
+ if(d.canEdit&&usable(d)&&!staleRemote){
   const s=node('select');s.setAttribute('aria-label','Move '+p.name);s.append(option('', 'Move / swap…'));
   for(const to of order){if(to===slot||!eligible(p,to))continue;const dest=draft.filter(x=>x.slot===to);
    if(dest.length<counts[to]&&move(d.players,draft,p.id,to))s.append(option(to+':','Move to '+names[to]));
@@ -49,9 +50,9 @@ function render(){
  if(!d)return;
  $('team-title').textContent=d.teams.find(t=>t.id===d.team)?.name||'Franchise '+d.team;
  $('lineup-info').textContent='Week '+d.week+' · ESPN release #'+d.releaseId+' · '+(d.canEdit?'Your franchise':'Read-only opposing franchise');
- $('saved-label').textContent=d.stale?'Saved lineup needs reset':staleRemote?'Another update is available':dirty()?'Unsaved changes':d.saved?'Saved rehearsal · revision '+d.revision:'ESPN snapshot · no rehearsal saved';
+ $('saved-label').textContent=staleRemote?'Another update is available':dirty()?'Unsaved changes':d.reconciliation==='preserved'?'Saved lineup reconciled':d.reconciliation==='source_changed'?'Roster changed · source lineup':d.stale?'Saved lineup needs reset':d.saved?'Saved rehearsal · revision '+d.revision:'ESPN snapshot · no rehearsal saved';
  connection();
- $('warnings').hidden=!(d.stale||staleRemote);$('warnings').textContent=d.stale?'The roster or IR eligibility changed since the last rehearsal. Reset to the latest ESPN roster before editing.':staleRemote?'A newer lineup or roster is available. Discard unsaved edits and refresh before continuing.':'';
+ $('warnings').hidden=!(d.stale||staleRemote||['preserved','source_changed'].includes(d.reconciliation));$('warnings').textContent=staleRemote?'A newer lineup or roster is available. Discard unsaved edits and refresh before continuing.':d.reconciliation==='preserved'?'Saved lineup retained after the latest source update. Continue editing.':d.reconciliation==='source_changed'?'Roster or positions changed; the latest ESPN slots are shown. Review them before saving.':d.stale?'Reconciliation unavailable; refresh after installing V18.1 or reset to ESPN.':'';
  const pmap=new Map(d.players.map(p=>[p.id,p]));
  for(const id of ['starters','bench','ir'])$(id).replaceChildren();
  for(const slot of order){const container=$(slot===20?'bench':slot===21?'ir':'starters'),ps=draft.filter(x=>x.slot===slot).map(x=>pmap.get(x.id)).filter(Boolean);
@@ -88,7 +89,7 @@ async function load(force=false){
  finally{loading=false;if(d)setButtons();if(queued&&!busy){queued=false;setTimeout(()=>load(false),1900)}}
 }
 async function save(action){
- if(!d?.canEdit||busy||staleRemote||Date.now()<backoff||action==='save'&&(d.stale||!dirty()||!validate(d.players,draft,d.slots)))return;
+ if(!d?.canEdit||busy||staleRemote||Date.now()<backoff||action==='save'&&(!usable(d)||!dirty()||!validate(d.players,draft,d.slots)))return;
  if(!window.confirm(action==='reset'?'Reset the saved rehearsal to the latest ESPN snapshot? This does not change ESPN.':'Save this rehearsal lineup for league members to view? Official ESPN scoring and roster will not change.'))return;
  busy=true;const tick=++epoch;render();
  try{

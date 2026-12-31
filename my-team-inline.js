@@ -1,6 +1,7 @@
 (function(root){
 'use strict';
 const counts={0:1,2:2,4:3,6:1,23:1,20:12,21:2},names={0:'QB',2:'RB',4:'WR',6:'TE',23:'FLEX',20:'BN',21:'IR'},order=[0,2,4,6,23,20,21];
+const usable=x=>!x.stale||['preserved','source_changed'].includes(x.reconciliation);
 const eligible=(p,s)=>s===20||(s===21&&p.irAllowed===true&&['O','OUT','IR','INJURY_RESERVE','INJURED_RESERVE','INJURY RESERVE','INJURED RESERVE'].includes(String(p.injury||'').trim().toUpperCase()))||(s===0&&p.position==='QB')||(s===2&&p.position==='RB')||(s===4&&p.position==='WR')||(s===6&&p.position==='TE')||(s===23&&['RB','WR','TE'].includes(p.position));
 function valid(players,slots,previous=[]){
  if(!Array.isArray(players)||!Array.isArray(slots)||players.length!==slots.length)return false;
@@ -32,7 +33,7 @@ const showTeam=(n,data)=>{
  const editable=data.canEdit===true&&identity?.franchiseId===data.team&&['owner','commissioner'].includes(identity?.role);
  const pmap=new Map(data.players.map(p=>[p.id,p]));
  const bar=el('div',null,'de-inline-bar'),title=el('div'),actions=el('div',null,'de-inline-actions');
- title.append(el('h3','Roster & lineup'),el('small',data.stale?'Rehearsal outdated · latest ESPN slots shown':data.saved?'Saved rehearsal · Week '+data.week+' · revision '+data.revision:'ESPN snapshot · Week '+data.week+' · no saved rehearsal','muted'));
+ title.append(el('h3','Roster & lineup'),el('small',data.reconciliation==='preserved'?'Saved lineup reconciled · Week '+data.week:data.reconciliation==='source_changed'?'Roster changed · latest ESPN slots shown':data.stale?'Rehearsal outdated · latest ESPN slots shown':data.saved?'Saved rehearsal · Week '+data.week+' · revision '+data.revision:'ESPN snapshot · Week '+data.week+' · no saved rehearsal','muted'));
  actions.append(button('Refresh lineup',()=>mount(true),busy));
  if(editable)actions.append(button('Reset to ESPN',()=>mutate(data,'reset'),busy));
  const official=el('a','Official ESPN lineup');official.href='https://fantasy.espn.com/football/team?leagueId=25556&teamId='+data.team;official.target='_blank';official.rel='noopener';actions.append(official);
@@ -40,7 +41,17 @@ const showTeam=(n,data)=>{
  const msg=el('p',notice,bad?'de-inline-error':'de-inline-success');msg.id='de-inline-feedback';msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
  const note=el('p','Rehearsal · Lineup moves and trade-block changes save here immediately. Official ESPN scoring, salary cap and Google Sheet records are unchanged. Game locks are not active.','muted');
  const mismatch=Number(n.dataset.deRelease)!==data.releaseId?el('p','Lineup release #'+data.releaseId+' is different from the cap/picks snapshot above. Check for a newer snapshot.','de-inline-warning'):null;
- const warning=data.stale?el('p','Roster or IR eligibility changed. Reset to ESPN before editing the rehearsal lineup. Trade-block controls remain available for current players.','de-inline-warning'):null;
+ const info=data.reconciliation==='preserved'?'Your saved lineup was kept after the source update. Move or swap as usual; the next save will use the current roster.':data.reconciliation==='source_changed'?'Roster or positions changed, so the latest ESPN slots are shown. Review the lineup; your next move saves this version.':data.stale?'Reconciliation unavailable. Refresh after installing V18.1 or use the existing Reset to ESPN option.':'';
+ const warning=info?el('p',info,'de-inline-warning'):null;
+ const issues=[];
+ const starterCount=data.slots.filter(s=>![20,21].includes(s.slot)).length;
+ if(starterCount<8)issues.push((8-starterCount)+' empty starting slot'+(8-starterCount===1?'':'s'));
+ if(data.players.length<18)issues.push((18-data.players.length)+' below the 18-player roster minimum');
+ if(data.players.length>22)issues.push((data.players.length-22)+' above the 22-player maximum');
+ const irCount=data.slots.filter(s=>s.slot===21&&!eligible(pmap.get(s.id),21)).length;
+ if(irCount)issues.push(irCount+' IR-ineligible player'+(irCount===1?' remains':'s remain')+' in IR');
+ if(Number.isFinite(data.capAvailable)&&data.capAvailable<0)issues.push(money(-data.capAvailable)+' over cap (official sheet)');
+ const compliance=issues.length?el('p','Review: '+issues.join(' · '),'de-inline-warning'):null;
  const scroll=el('div',null,'scroll de-inline-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Roster lineup and trade block');
  const table=el('table'),thead=el('thead'),hr=el('tr');
  const heads=['Slot','Player','Salary','Years','Injury','Tag','Proj.','FPTS','IR relief','Move / swap','Trade block'];
@@ -55,7 +66,7 @@ const showTeam=(n,data)=>{
    const pc=el('td'),link=el('a',p.name,'de-inline-player');link.href='https://www.espn.com/nfl/player/_/id/'+p.id;link.target='_blank';link.rel='noopener';pc.append(link,el('small',p.position+(p.officialSlot!==slot?' · ESPN '+names[p.officialSlot]:''),'muted'));if(slot===21&&!eligible(p,21))pc.append(el('small','No longer IR eligible · move out','de-inline-warning'));tr.append(pc);
    for(const x of [money(p.salary),p.years??'—',p.injury||'—',p.tag||'—',stat(p.projection),stat(p.points),p.relief>0?money(p.relief):'—'])tr.append(el('td',x));
    const mc=el('td');
-   if(editable&&!data.stale){
+   if(editable&&usable(data)){
     const s=el('select');s.setAttribute('aria-label','Move '+p.name);s.append(opt('','Move…'));
     for(const to of order){if(to===slot||!eligible(p,to))continue;
      if(move(data.players,data.slots,p.id,to))s.append(opt(to+':','Move to '+names[to]));
@@ -63,7 +74,7 @@ const showTeam=(n,data)=>{
       const other=pmap.get(target.id);if(other&&move(data.players,data.slots,p.id,to,target.id))s.append(opt(to+':'+target.id,'Swap: '+other.name+' ('+names[to]+')'));
      }
     }
-    s.disabled=busy||s.options.length===1;
+    s.disabled=busy||s.options.length===1;if(s.options.length===1)s.setAttribute('title','No legal moves available with the current roster');
     s.onchange=()=>{const value=s.value;s.value='';if(!value)return;const [to,swap]=value.split(':'),next=move(data.players,data.slots,p.id,Number(to),swap?Number(swap):null);if(!next)return;const label=swap?'Swap '+p.name+' and '+pmap.get(Number(swap)).name+'?':'Move '+p.name+' to '+names[to]+'?';mutate(data,'save',next,label)};
     mc.append(s);
    }else mc.append(el('span','—','muted'));
@@ -77,7 +88,7 @@ const showTeam=(n,data)=>{
    body.append(tr);
   }
  }
- table.append(body);scroll.append(table);n.replaceChildren(bar,note,...(mismatch?[mismatch]:[]),...(warning?[warning]:[]),msg,scroll);
+ table.append(body);scroll.append(table);n.replaceChildren(bar,note,...(mismatch?[mismatch]:[]),...(warning?[warning]:[]),...(compliance?[compliance]:[]),msg,scroll);
 };
 function showBlock(n,data){
  if(!n)return;const title=el('h3','Standalone trade block'),note=el('p','Shared rehearsal preferences from current rosters. Official Google Sheet trade block flags are not changed.','muted'),r=el('div',null,'de-inline-actions');
@@ -111,6 +122,7 @@ function mount(force=false){
 async function mutate(data,action,arg,label){
  if(busy||!identity||identity.franchiseId!==data.team||!data.canEdit)return;
  if(root.DEAuthGuard?.remaining()>0){message(root.DEAuthGuard.message(),true);return}
+ if(action==='save'&&!usable(data)){message('Refresh before editing the rehearsal lineup.',true);return}
  if(action==='save'&&!root.confirm(label+' Save rehearsal only (ESPN unchanged)?'))return;
  if(action==='reset'&&!root.confirm('Reset the rehearsal lineup to the latest official ESPN snapshot?'))return;
  busy=true;const tick=++epoch;inflight.clear();blockFlight=null;notice='Saving…';bad=false;showTeam(teamNode(),data);
