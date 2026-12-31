@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-30T21:36:05Z",
+    "updated": "2026-12-31T01:51:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -415,7 +415,7 @@
         "name": "Emanuel Wilson",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 8.4
       },
       "4430871": {
@@ -519,7 +519,7 @@
         "name": "Isiah Pacheco",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9
       },
       "4723820": {
@@ -568,7 +568,7 @@
         "name": "Audric Estime",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 14
       },
       "4431452": {
@@ -613,7 +613,7 @@
         "name": "Trey McBride",
         "team": "Let Mahomies Cook",
         "teamId": "5",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 32,
         "highSalary": true
       },
@@ -1409,7 +1409,7 @@
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "salary": 27,
         "highSalary": true
       },
@@ -1467,7 +1467,7 @@
         "name": "Jahmyr Gibbs",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 25,
         "highSalary": true
       },
@@ -2500,7 +2500,7 @@
         "name": "Emanuel Wilson",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": false,
         "projection": 9.08123431,
@@ -2640,7 +2640,7 @@
         "name": "Isiah Pacheco",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 17,
         "starter": false,
         "projection": 1.63720314,
@@ -2710,7 +2710,7 @@
         "name": "Audric Estime",
         "team": "Kashyyyk Wookiees",
         "teamId": "4",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": false,
         "projection": 10.53119517,
@@ -2770,7 +2770,7 @@
         "name": "Trey McBride",
         "team": "Let Mahomies Cook",
         "teamId": "5",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": true,
         "projection": 14.68889688,
@@ -3870,7 +3870,7 @@
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "ACTIVE",
+        "status": "QUESTIONABLE",
         "week": 17,
         "starter": false,
         "projection": 14.4817838,
@@ -3950,7 +3950,7 @@
         "name": "Jahmyr Gibbs",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "week": 17,
         "starter": true,
         "projection": 24.54272964,
