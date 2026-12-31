@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Dynasty Elite | Settlement rehearsal</title><link rel="icon" href="dynasty-logo.png"><link rel="stylesheet" href="settlement.css?v=18.2">
+<script defer src="auth-pilot/config.js?v=17.2"></script><script defer src="auth-guard.js?v=17.6.1"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script defer src="settlement.js?v=18.4"></script>
+</head><body><header><a href="./#news"><img src="dynasty-logo.png" alt="Dynasty Elite home"></a><div><h1>DYNASTY ELITE</h1><p>Commissioner · Settlement rehearsal</p></div><a class="back" href="./">Return to site</a></header>
+<main><section class="panel"><h2>Transaction settlement</h2><p>Simulate a batch of existing pending requests in the exact order you select. Each successful move changes only the temporary roster used by later requests in this run. Failed claims do not drop players.</p><p class="warning">Rehearsal only. No official awards, no automatic winner selection, no ESPN or sheet changes. Actual free-agent eligibility, veteran minimums and game locks are not yet verified.</p>
+<p id="status" role="status" aria-live="polite">Checking commissioner access…</p><button id="refresh" type="button" hidden>Refresh pending requests</button><a id="login-link" href="auth-pilot/" hidden>Sign in</a></section>
+<section id="workspace" hidden>
+<div class="layout"><section class="panel"><h3>Pending requests</h3><p id="release" class="muted"></p><div id="queue"></div></section>
+<section class="panel"><h3>Simulation order</h3><p class="muted">Select one waiver window at a time. Keep each owner's ranked claims in order. Cross-franchise order is your test input, not an official tiebreaker.</p><div id="order"></div><button id="run" class="primary" type="button" disabled>Run settlement rehearsal</button> <button id="stage" type="button" disabled>Save launch review</button></section></div>
+<section id="result-panel" class="panel" hidden><h3>Simulation results</h3><p id="run-label"></p><div id="results"></div><h3>Final simulated cap and roster sizes</h3><div id="teams"></div></section>
+<section class="panel"><h3>Transaction launch reviews</h3><p class="warning">Official writes remain disabled. A review is a frozen, non-executing test batch; changed data invalidates its currency.</p><div id="reviews"></div></section><section class="panel"><h3>Recent rehearsal runs</h3><div id="history"></div></section></section>
+</main></body></html>
