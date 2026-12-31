@@ -16,6 +16,7 @@ function validateIdentity(x){
 }
 if(typeof module==='object'&&module.exports){module.exports={validateConfig,validateIdentity};return}
 const $=id=>document.getElementById(id), ids=['loading','setup','login','reset','new-password','account','blocked'];
+const rateError=e=>e?.status===429||['over_request_rate_limit','over_email_send_rate_limit','429'].includes(e?.code)||/rate limit|error 1015|too many requests/i.test(String(e?.message||''));
 const msg=(text='',kind='')=>{$('message').textContent=text;$('message').className=kind};
 const show=id=>{for(const view of ids)$(view).hidden=view!==id};
 const blocked=(title,desc)=>{$('blocked-title').textContent=title;$('blocked-message').textContent=desc;show('blocked')};
@@ -30,6 +31,11 @@ const hashParams=new URLSearchParams(location.hash.slice(1)),searchParams=new UR
 const requestedView=searchParams.get('view');let requestedViewHandled=false;
 const initialLinkType=hashParams.get('type'),initialLinkToken=hashParams.get('access_token'),initialLinkError=hashParams.has('error')||searchParams.has('error');
 let linkHandled=false, passwordMode=false, activeUser=null, activeIdentity=null, adminVersion=0, membershipEpoch=0, lastCheck=0, lastUser='', checking=false, busy=false;
+let pauseUntil=0,resetUntil=0;
+try{pauseUntil=Number(storage.getItem('de176-auth-pause'))||0;resetUntil=Number(storage.getItem('de176-reset-pause'))||0}catch{}
+function pause(){pauseUntil=Date.now()+120000;try{storage.setItem('de176-auth-pause',String(pauseUntil))}catch{}msg('Temporary rate limit. Wait at least two minutes; repeated attempts may prolong the block.','error')}
+function paused(reset=false){if(Date.now()<pauseUntil){msg('Temporary rate limit. Wait before trying again.','error');return true}if(reset&&Date.now()<resetUntil){msg('A reset was recently requested. Please wait at least 60 seconds and check your inbox.','error');return true}return false}
+function resetDelay(){resetUntil=Date.now()+60000;try{storage.setItem('de176-reset-pause',String(resetUntil))}catch{}}
 const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{headers:{'X-Client-Info':'dynasty-elite-v171-pilot'}}});
 const clearPasswords=()=>{for(const i of ['password','new-pass','confirm-pass'])$(i).value=''};
 function cleanCallback(){if(location.hash||location.search)history.replaceState(null,'',redirect.pathname)}
@@ -40,12 +46,14 @@ function signedOut(){membershipEpoch++;checking=false;passwordMode=false;lastUse
 function openPassword(user){membershipEpoch++;checking=false;passwordMode=true;clearAdmin();activeUser=user||activeUser;clearPasswords();show('new-password')}
 async function checkMembership(force=false){
  if(passwordMode)return;
- if(!force&&checking)return;
+ if(paused()){if(!$('loading').hidden)blocked('Temporary rate limit','Wait before rechecking your account.');return}
+ if(checking)return;
  const epoch=++membershipEpoch;checking=true;hideAccount();show('loading');
  try{
   const {data:{user}={},error}=await client.auth.getUser();
   if(epoch!==membershipEpoch)return;
   if(error||!user){
+   if(rateError(error)){pause();blocked('Temporary rate limit','Wait before rechecking your account.');return}
    const {data:{session}={}}=await client.auth.getSession();
    if(epoch!==membershipEpoch)return;
    if(!session){signedOut();return}
@@ -54,6 +62,7 @@ async function checkMembership(force=false){
   activeUser=user;
   const {data,error:rpcError}=await client.rpc('de_v171_identity');
   if(epoch!==membershipEpoch)return;
+  if(rateError(rpcError)){pause();blocked('Temporary rate limit','Wait before rechecking your account.');return}
   if(rpcError){blocked('Membership check unavailable','The secure membership check did not respond. Confirm the V17.1 database migration is installed and retry.');return}
   const identity=validateIdentity(data);
   if(!identity){blocked('League access not assigned','Your account is signed in, but the commissioner has not assigned an active franchise or league role. Contact the commissioner.');return}
@@ -84,28 +93,31 @@ function handleAuth(event,session){
  if(initialLinkToken||initialLinkError){linkHandled=true;cleanCallback()}
  if(passwordMode)return;
  if(event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED'||event==='SIGNED_IN'){
-  if(event==='SIGNED_IN'&&session.user?.id===lastUser&&Date.now()-lastCheck<15000)return;
+  if(busy&&event==='SIGNED_IN')return;
+  if(session.user?.id===lastUser&&Date.now()-lastCheck<60000)return;
   void checkMembership();
  }
 }
 // Keep SDK callback synchronous; the follow-up API calls run outside its auth lock.
 client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>handleAuth(event,session),0)});
 $('login-form').addEventListener('submit',async e=>{
- e.preventDefault();if(busy)return;setBusy(true);msg('Signing in…');const email=$('email').value.trim(),password=$('password').value;clearPasswords();
+ e.preventDefault();if(busy||paused())return;setBusy(true);msg('Signing in…');const email=$('email').value.trim(),password=$('password').value;clearPasswords();
  try{
   const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(rateError(error)){pause();return}
   if(error||!data?.session){msg('Unable to sign in. Check your email and password or contact the commissioner.','error');return}
   msg('');await checkMembership(true);
- }catch(e){msg('Sign-in service unavailable. Try again.','error')}finally{setBusy(false)}
+ }catch(e){if(rateError(e))pause();else msg('Sign-in service unavailable. Try again.','error')}finally{setBusy(false)}
 });
 $('forgot').onclick=()=>{$('reset-email').value=$('email').value;msg('');show('reset')};
 $('back-login').onclick=()=>{msg('');show('login')};
 $('reset-form').addEventListener('submit',async e=>{
- e.preventDefault();if(busy)return;setBusy(true);msg('Requesting reset link…');
+ e.preventDefault();if(busy||paused(true))return;setBusy(true);resetDelay();msg('Requesting reset link…');
  try{const {error}=await client.auth.resetPasswordForEmail($('reset-email').value.trim(),{redirectTo:redirect.href});
+ if(rateError(error)){pause();return}
  if(error){msg('Unable to request a reset link. Email delivery may not be configured yet; contact the commissioner.','error');return}
  msg('If the account is eligible, a password reset email will be sent. Check your inbox and spam folder.','success');show('login');
- }catch(e){msg('Reset service unavailable. Try again.','error')}finally{setBusy(false)}
+ }catch(e){if(rateError(e))pause();else msg('Reset service unavailable. Try again.','error')}finally{setBusy(false)}
 });
 $('password-form').addEventListener('submit',async e=>{
  e.preventDefault();if(busy||!passwordMode)return;const p=$('new-pass').value,c=$('confirm-pass').value;
@@ -196,10 +208,10 @@ $('profile-form').addEventListener('submit',async e=>{
  catch{msg('Unable to save display name. Try again.','error')}finally{setBusy(false)}
 });
 $('send-reset').onclick=async()=>{
- if(busy||!activeIdentity||!activeUser?.email)return;
- setBusy(true);
+ if(busy||!activeIdentity||!activeUser?.email||paused(true))return;
+ setBusy(true);resetDelay();
  try{const {error}=await client.auth.resetPasswordForEmail(activeUser.email,{redirectTo:redirect.href});if(error)throw error;msg('Password reset requested. Check your inbox and spam folder.','success')}
- catch{msg('Reset email could not be requested. Email delivery may require setup.','error')}finally{setBusy(false)}
+ catch(e){if(rateError(e))pause();else msg('Reset email could not be requested. Email delivery may require setup.','error')}finally{setBusy(false)}
 };
 
 // If SDK never emits initial session (e.g. interrupted connection), display recovery path.
