@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none';">
+<title>Dynasty Elite | Owner Login</title>
+<link rel="icon" href="dynasty-logo.png" type="image/png">
+<link rel="stylesheet" href="auth.css?v=17.1">
+<script defer src="config.js?v=17.1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script defer src="auth.js?v=17.1"></script>
+</head>
+<body>
+<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V17.1 pilot</p></div></div><a href="../">Return to league site</a></header>
+<main>
+<section id="loading" class="panel" aria-live="polite"><h2>Connecting to Dynasty Elite</h2><p>Checking account session…</p></section>
+<section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">This is the independent owner-account pilot. The existing league website remains available.</p></section>
+<section id="login" class="panel" hidden>
+<h2>Welcome back</h2><p class="muted">Sign in with your Dynasty Elite account. League access is invitation-only.</p>
+<form id="login-form">
+<label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<button class="primary" type="submit">Sign in</button>
+</form>
+<button class="link" id="forgot" type="button">Forgot password?</button>
+<p class="muted small">Your session stays signed in when you refresh this tab. Close the tab or sign out on a shared device.</p>
+</section>
+<section id="reset" class="panel" hidden><h2>Reset your password</h2><p class="muted">We'll request a secure email link to choose a new password.</p>
+<form id="reset-form"><label for="reset-email">Email address</label><input id="reset-email" name="email" type="email" autocomplete="email" required><button class="primary" type="submit">Request reset link</button></form>
+<button class="link" id="back-login" type="button">Back to sign in</button>
+</section>
+<section id="new-password" class="panel" hidden><h2>Choose your password</h2><p class="muted">Finish setting up your account or choose a replacement password. Use a unique password of at least 12 characters.</p>
+<form id="password-form"><label for="new-pass">New password</label><input id="new-pass" name="newpass" type="password" autocomplete="new-password" minlength="12" required><label for="confirm-pass">Confirm password</label><input id="confirm-pass" name="confirm" type="password" autocomplete="new-password" minlength="12" required><button class="primary" type="submit">Save password</button></form>
+<button class="secondary" type="button" data-logout>Cancel and sign out</button>
+</section>
+<section id="account" class="panel" hidden>
+<div class="account-head"><div><span class="chip" id="role"></span><h2 id="franchise"></h2><p id="account-email" class="muted"></p></div><button class="secondary" type="button" data-logout>Sign out</button></div>
+<div class="tiles"><div><span class="muted">Identity</span><strong>Verified</strong></div><div><span class="muted">Membership</span><strong>Active</strong></div></div>
+<p id="membership-detail"></p>
+<p class="notice">This pilot verifies your account and franchise only. Rosters, moves, salary calculations and auctions continue on the existing site.</p>
+<div class="actions"><button id="recheck" class="secondary" type="button">Recheck membership</button><button id="change-password" class="secondary" type="button">Change password</button><a href="../">Open league headquarters</a></div>
+</section>
+<section id="blocked" class="panel" hidden><h2 id="blocked-title">League access not assigned</h2><p id="blocked-message"></p><div class="actions"><button id="blocked-recheck" type="button" class="primary">Recheck access</button><button class="secondary" type="button" data-logout>Sign out</button></div></section>
+<p id="message" role="status" aria-live="polite"></p>
+</main><footer>Dynasty Elite · Independent authentication test · No roster updates</footer>
+</body></html>
