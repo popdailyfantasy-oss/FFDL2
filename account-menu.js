@@ -2,7 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const button=$('de-account-toggle'), menu=$('de-account-menu'), status=$('de-account-status');
-let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='',rosterSignature='';
+let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='',rosterSignature='',lastCheck=0,backoff=0;
 function publishRoster(data,state){
  const next=JSON.stringify([data?.releaseId??null,state,data?.sync?.lastAttemptAt??null,data?.sync?.lastResult??null]);
  if(next!==rosterSignature){rosterSignature=next;window.dispatchEvent(new CustomEvent('de-roster-change',{detail:{data,state}}))}
@@ -14,6 +14,7 @@ const publish=(identity,state)=>{
  $('de-account-link').hidden=!signedIn;
  $('de-password-link').hidden=!identity;
  $('de-my-franchise').hidden=!identity?.franchiseId;
+ if($('de-lineup-link'))$('de-lineup-link').hidden=!identity;
  $('de-commissioner-link').hidden=identity?.role!=='commissioner';
  $('de-sign-out').hidden=!signedIn;
  status.textContent=identity?(identity.role==='commissioner'?'Commissioner':identity.role==='owner'?'Owner':'Viewer')+' · '+(identity.franchiseName||'League account'):state==='blocked'?'Account access could not be verified.':state==='unavailable'?'Account connection unavailable.':'Sign in with your Dynasty Elite account.';
@@ -36,22 +37,23 @@ function identityFor(x){
  if(x.franchise_name!==null&&typeof x.franchise_name!=='string')return null;
  return {role:x.role,franchiseId:x.franchise_id,franchiseName:x.franchise_name};
 }
-async function refresh(){
- if(signingOut)return;
+const isRate=e=>e?.status===429||['over_request_rate_limit','over_email_send_rate_limit','429'].includes(e?.code)||/rate limit|error 1015|too many requests/i.test(String(e?.message||''));
+function ratePause(){backoff=Date.now()+120000;publish(null,'unavailable');status.textContent='Temporary rate limit. Automatic account checks paused for two minutes.'}
+async function refresh(force=false){
+ if(signingOut||Date.now()<backoff||(!force&&Date.now()-lastCheck<15000))return;
  if(checking){scheduled=true;return}
- checking=true;
+ checking=true;lastCheck=Date.now();
  const tick=++version;
  // Abort stale identity after signout. An unverified response never sets a role.
  try{
   const {data:{session}={},error}=await client.auth.getSession();
   if(tick!==version)return;
-  if(error){publish(null,'unavailable');return}
+  if(error){if(isRate(error))ratePause();else publish(null,'unavailable');return}
   if(!session){publish(null,'signedout');return}
-  const {data:{user}={},error:uerr}=await client.auth.getUser();
-  if(tick!==version)return;
-  if(uerr||!user){publish(null,'blocked');return}
+  // The identity RPC validates the JWT and membership on the server.
   const {data,error:rpcError}=await client.rpc('de_v171_identity');
   if(tick!==version)return;
+  if(isRate(rpcError)){ratePause();return}
   const identity=rpcError?null:identityFor(data);publish(identity,identity?'verified':'blocked');
   if(identity){
    try{
@@ -63,24 +65,25 @@ async function refresh(){
      const result=await client.rpc('de_v173_rosters');raw=result.data;re=result.error;dashboard=null;
     }
     if(tick!==version)return;
+    if(isRate(re)){backoff=Date.now()+120000;status.textContent='Temporary rate limit. Automatic roster checks paused for two minutes.';return}
     const roster=!re&&window.DEIndependentRosters?.valid(raw);
     const data=roster?{...roster,sync:dashboard?.sync||null,scoreboard:window.DEIndependentRosters?.validScoreboard(dashboard?.scoreboard)||null}:null;
     publishRoster(data,data?'ready':!re&&raw?.available===false?'unpublished':'unavailable');
    }catch{if(tick===version)publishRoster(null,'unavailable')}
   }
- }catch{if(tick===version)publish(null,'blocked')}
- finally{checking=false;if(scheduled){scheduled=false;setTimeout(refresh,0)}}
+ }catch(e){if(tick===version){if(isRate(e))ratePause();else publish(null,'blocked')}}
+ finally{checking=false;if(scheduled){scheduled=false;setTimeout(()=>refresh(false),0)}}
 }
 const c=validConfig(window.DYNASTY_AUTH_CONFIG);
 if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(null,'unavailable');return}
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v174-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v176-site'}}});
 }catch{publish(null,'unavailable');return}
 client.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{
-  if(event==='SIGNED_OUT'){version++;scheduled=false;publish(null,'signedout');return}
+  if(event==='SIGNED_OUT'){version++;scheduled=false;lastCheck=0;publish(null,'signedout');return}
   if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED')void refresh();
  },0)
 });
@@ -90,9 +93,9 @@ $('de-sign-out').onclick=async()=>{
  catch{status.textContent='Sign-out could not be confirmed. Retry or close this tab.'}
  finally{signingOut=false;b.disabled=false}
 };
-window.addEventListener('de-refresh-roster',()=>void refresh());
+window.addEventListener('de-refresh-roster',()=>void refresh(true));
 window.addEventListener('pageshow',()=>void refresh());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
-setInterval(()=>{if(!document.hidden)void refresh()},60000);
+setInterval(()=>{if(!document.hidden)void refresh()},120000);
 void refresh();
 })();
