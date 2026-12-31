@@ -2,6 +2,24 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-0e1892178ef65aba73c1",
+      "category": "Roster Moves",
+      "title": "Around the league: roster activity",
+      "summary": "3 roster entries or departures recorded today.",
+      "body": [
+        "Ladd Zeppelin — Alvin Kamara: added to roster.",
+        "Ladd Zeppelin — Jahan Dotson: added to roster.",
+        "Ladd Zeppelin — AJ Barner: added to roster.",
+        "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
+      ],
+      "publishedAt": "2026-12-31T17:30:21Z",
+      "author": "FFDL II Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Roster activity",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-a538f839122260e70a7c",
       "category": "Roster Moves",
       "title": "Around the league: roster activity",
@@ -603,7 +621,6 @@
     }
   ],
   "lastSuccessfulSources": [
-    "ESPN",
     "Sheet"
   ],
   "checkedDate": "2026-12-31"
