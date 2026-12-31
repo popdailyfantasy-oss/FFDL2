@@ -9,3 +9,23 @@
 .de-tx-request p{margin:5px 0}
 .de-tx-status{color:var(--gold);font-size:.84rem;text-transform:capitalize}
 #de-tx-message:empty{display:none}
+/* Compact waiver dialog; matches existing Dynasty Elite themes. */
+.de-claim-add{background:var(--gold);color:#111;border:1px solid var(--gold);font-weight:750;white-space:nowrap;padding:7px 12px}
+.de-claim-add:disabled{opacity:.48;cursor:not-allowed}
+.de-claim-pending{white-space:nowrap;color:var(--gold);padding:7px 10px}
+.de-claim-dialog{width:min(94vw,490px);max-height:90dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 16px 65px #0007}
+.de-claim-dialog::backdrop{background:rgba(0,0,0,.66)}
+.de-claim-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.de-claim-head h2{margin:0;color:var(--gold);font-size:1.45rem;line-height:1.2}
+.de-claim-head button{font-size:1.35rem;line-height:1;padding:6px 10px}
+.de-claim-dialog>p{margin:6px 0 14px}
+.de-claim-form{display:grid;gap:12px}
+.de-claim-form p{margin:0}
+.de-claim-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.de-claim-feedback{color:var(--text);font-size:.91rem}
+.de-claim-feedback:empty{display:none}
+.de-claim-actions{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:4px}
+.de-claim-content>button{margin-right:8px}
+#de-quick-claim-status{color:var(--gold);font-weight:650;margin:5px 0}
+#de-quick-claim-status:empty{display:none}
+@media(max-width:480px){.de-claim-dialog{padding:16px}.de-claim-head h2{font-size:1.25rem}}
