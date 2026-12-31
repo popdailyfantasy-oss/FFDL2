@@ -90,7 +90,7 @@ iframe{display:block;max-width:100%;background:#151515}
 <link rel="apple-touch-icon" href="dynasty-logo.png">
 </head>
 <body>
-<header class="league-brand-header"><img class="league-brand-logo" src="dynasty-logo.png" alt="Dynasty Elite crown logo" width="104" height="104"><div class="league-brand-copy"><h1>Dynasty Elite</h1><p>Fantasy Football · 2026 Season · League Headquarters / V17.2 Beta</p><small id="status" role="status">Loading league data…</small><small id="de-owner-header" role="status"></small><small id="sessionHeader" role="status">ESPN connection not checked</small></div><div class="de-header-actions"><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><div id="de-account-control"><button type="button" id="de-account-toggle" aria-expanded="false" aria-controls="de-account-menu">Sign in ▾</button><div id="de-account-menu" hidden><small id="de-account-status" role="status">Checking account…</small><a id="de-sign-in" href="auth-pilot/">Sign in</a><a id="de-account-link" href="auth-pilot/" hidden>My account / settings</a><button id="de-my-franchise" type="button" hidden>My franchise</button><a id="de-password-link" href="auth-pilot/?view=password" hidden>Change password</a><a id="de-commissioner-link" href="auth-pilot/?view=commissioner" hidden>Commissioner · Owner accounts</a><button id="de-sign-out" type="button" hidden>Sign out</button></div></div></div></header>
+<header class="league-brand-header"><img class="league-brand-logo" src="dynasty-logo.png" alt="Dynasty Elite crown logo" width="104" height="104"><div class="league-brand-copy"><h1>Dynasty Elite</h1><p>Fantasy Football · 2026 Season · League Headquarters / V17.3 Beta</p><small id="status" role="status">Loading league data…</small><small id="de-owner-header" role="status"></small><small id="sessionHeader" role="status">ESPN connection not checked</small></div><div class="de-header-actions"><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><div id="de-account-control"><button type="button" id="de-account-toggle" aria-expanded="false" aria-controls="de-account-menu">Sign in ▾</button><div id="de-account-menu" hidden><small id="de-account-status" role="status">Checking account…</small><a id="de-sign-in" href="auth-pilot/">Sign in</a><a id="de-account-link" href="auth-pilot/" hidden>My account / settings</a><button id="de-my-franchise" type="button" hidden>My franchise</button><a id="de-password-link" href="auth-pilot/?view=password" hidden>Change password</a><a id="de-commissioner-link" href="auth-pilot/?view=commissioner" hidden>Commissioner · Owner accounts</a><button id="de-sign-out" type="button" hidden>Sign out</button></div></div></div></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
@@ -169,6 +169,11 @@ function pickList(filterTeam){
  return (filterTeam==null?'<p class="muted">Ownership from the league sheet; unresolved and conditional picks require review.</p>':'')+table(['Year','Round','Original franchise','Current owner','Status'],picks.map(x=>[x.year,x.round,name(x.originalId),name(x.ownerId),x.status]));
 }
 function opposingTeams(){
+ if(deIdentity&&deStored){
+  const teams=deStored.teams;
+  if(!teams.some(t=>String(t.id)===opposingTeam))opposingTeam=String(teams.find(t=>t.id!==myFranchiseId())?.id||teams[0].id);
+  return '<p class="muted">Browse all 12 independently stored franchise rosters.</p><div class="opposing-grid">'+teams.map(t=>'<button type="button" data-opposing-team="'+t.id+'" class="'+(String(t.id)===opposingTeam?'selected':'')+'" aria-pressed="'+(String(t.id)===opposingTeam)+'">'+esc(t.name)+(t.id===myFranchiseId()?' <small>(My Team)</small>':'')+'</button>').join('')+'</div>'+window.DEIndependentRosters.render(deStored,opposingTeam);
+ }
  if(!d)return '<p role="status">League roster data is loading or unavailable.</p>';
  if(!d.teams.some(r=>String(r[0])===opposingTeam))opposingTeam=String(d.teams.find(r=>Number(r[0])!==myFranchiseId())?.[0]??d.teams[0]?.[0]??'');
  const cap=d.cap.find(r=>String(r[0])===opposingTeam);
@@ -306,7 +311,7 @@ async function loadPlayerPool(force=false){
  poolFlight=task;playerResults();return task;
 }
 
-let deIdentity=null,espnSession=null,sessionState='Waiting for the Chrome extension',pendingSession=null,sessionTimer=null,lastSessionAt=0,manualFranchise=false,feedIsLive=false;
+let deIdentity=null,deStored=null,deStoredState="checking",espnSession=null,sessionState='Waiting for the Chrome extension',pendingSession=null,sessionTimer=null,lastSessionAt=0,manualFranchise=false,feedIsLive=false;
 const slotNames={0:'QB',2:'RB',4:'WR',6:'TE',23:'FLEX',20:'Bench',21:'IR'};
 const slotOrder=[0,2,4,6,23,20,21];
 function teamURL(id){return 'https://fantasy.espn.com/football/team?leagueId=25556'+(id?'&teamId='+id:'')}
@@ -314,6 +319,7 @@ function myFranchiseId(){return deIdentity?deIdentity.franchiseId:espnSession?.t
 function linkedESPN(){return deIdentity&&espnSession?.teamId!==deIdentity.franchiseId?null:espnSession}
 function addURL(){return 'https://fantasy.espn.com/football/players/add?leagueId=25556'+(linkedESPN()?'&teamId='+linkedESPN().teamId:'')}
 function sessionLabel(){
+ if(deIdentity&&deStored)return 'Dynasty Elite roster release '+deStored.releaseId+' · ESPN connection optional for roster viewing';
  if(deIdentity&&espnSession&&!linkedESPN())return 'ESPN team differs from your Dynasty Elite account. ESPN franchise shortcuts paused.';
  return espnSession?'ESPN My Team detected: '+espnSession.teamName+' · Team '+espnSession.teamId:sessionState+' · Public view';
 }
@@ -329,6 +335,7 @@ function validSession(data){
  return Object.entries(data.counts).every(([k,v])=>/^\d+$/.test(k)&&Number.isInteger(v)&&v>=0&&v<=40);
 }
 function requestSession(force=false){
+ if(!force&&deIdentity&&deStored&&(page==='My Franchise'||page==='Opposing Teams'||page==='League News'))return;
  if(pendingSession)return;
  if(!force&&lastSessionAt&&Date.now()-lastSessionAt<45000)return;
  const requestId=crypto.randomUUID();
@@ -376,9 +383,15 @@ window.addEventListener('de-account-change',e=>{
  updateSessionUI();
  if(page==='Franchise Planner')render();
 });
+window.addEventListener('de-roster-change',e=>{
+ deStored=e.detail?.data||null;deStoredState=e.detail?.state||'unavailable';
+ if($('sessionHeader'))$('sessionHeader').textContent=sessionLabel();
+ if(page==='My Franchise'||page==='Opposing Teams')render();
+});
 window.addEventListener('de-open-my-franchise',()=>{returnMyTeam();go('My Franchise')});
 
 function sessionControls(){
+ if(deIdentity&&deStored)return '<div class="card manager-card"><div><h3>Manage your franchise</h3><p class="muted">Roster information is stored in Dynasty Elite. Lineup changes, releases and waivers remain on ESPN for now.</p></div><div class="manager-actions"><a class="action-link" href="'+teamURL(deIdentity.franchiseId)+'" target="_blank" rel="noopener">Manage on ESPN</a></div></div>';
  const active=linkedESPN();
  return '<div class="card manager-card"><div><h3>'+esc(active?'Manage '+active.teamName:'Connect your ESPN franchise')+'</h3><p class="muted">'+esc(active?'Detected from ESPN My Team navigation; ESPN remains the authority for roster moves.':sessionState)+'</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions">'
  +(active?'<a class="action-link" href="'+teamURL(active.teamId)+'" target="_blank" rel="noopener">Manage lineup / releases on ESPN</a><a class="action-link secondary-link" href="'+addURL()+'" target="_blank" rel="noopener">Add players / waivers on ESPN</a>':'<a class="action-link" href="https://fantasy.espn.com/football/league?leagueId=25556" target="_blank" rel="noopener">Open ESPN league</a>')
@@ -416,6 +429,14 @@ function lineupTable(session,hasContracts){
  +'<div class="scroll" tabindex="0" role="region" aria-label="ESPN roster and lineup"><table><thead><tr>'+heading.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+result+'</tbody></table></div>';
 }
 function unifiedFranchise(){
+ if(deIdentity&&deStored){
+  const teams=deStored.teams;
+  if(myFranchiseId()&&!manualFranchise)team=String(myFranchiseId());
+  if(!teams.some(t=>t.id==team))team=String(teams[0].id);
+  const selected=teams.find(t=>t.id==team);
+  const own=selected.id===myFranchiseId();
+  return '<div class="section-top"><h3>'+esc((own?'My Team · ':'Browse franchise · ')+selected.name)+'</h3><div class="team-actions"><label for="team">Franchise <select id="team">'+teams.map(t=>'<option value="'+t.id+'" '+(t.id==team?'selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select></label>'+(myFranchiseId()&&!own?'<button id="return-my-team" type="button">Return to My Team</button>':'')+'</div></div>'+window.DEIndependentRosters.render(deStored,team);
+ }
  const availableTeams=d?.teams|| (deIdentity?.franchiseId?[[deIdentity.franchiseId,deIdentity.franchiseName||'My Franchise']]:espnSession?[[espnSession.teamId,espnSession.teamName]]:[]);
  if(!availableTeams.length)return '<p role="status">Roster and salary information is loading or unavailable. Open ESPN or recheck the franchise connection.</p>';
  if(myFranchiseId()&&!manualFranchise)team=String(myFranchiseId());
@@ -431,7 +452,7 @@ function unifiedFranchise(){
   h+=cards([['Scoring period',lineup.week],['Rostered players',lineup.rows.length],['Record',lineup.record||'—'],['Matchup',m?.name||'Not published']]);
   if(m)h+='<div class="card"><small>ESPN matchup points</small><div class="match-score">'+esc(fmtStat(m.yourPoints))+' <span class="muted">–</span> '+esc(fmtStat(m.opponentPoints))+'</div><p class="muted">'+esc(selected)+' vs '+esc(m.name)+'</p></div>';
   h+=lineupTable(lineup,!!d);
- }else h+=(own?'<p class="muted">Your Dynasty Elite franchise is selected. Lineup slots are unavailable until ESPN is connected or the independent lineup feed is installed. Contract injury status does not establish lineup placement.</p>':'')+'<h3>Roster & contracts</h3>'+table(ph,playerRows(roster));
+ }else h+=(own?'<p class="muted">Your Dynasty Elite franchise is selected. A published Dynasty Elite lineup is not available. Showing the existing contract feed; ESPN is needed for lineup slots until a snapshot is published. Injury status does not establish lineup placement.</p>':'')+'<h3>Roster & contracts</h3>'+table(ph,playerRows(roster));
  return h+'<h3>Draft picks owned</h3>'+pickList(team);
 }
 
@@ -497,10 +518,10 @@ function render(){
   return;
  }
  let h='<h2>'+esc(page==='League Central'?'League Central':page==='Draft & Archives'?'Draft & Offseason':page==='My Franchise'?'My Team':page==='Player Database'?'Players':page)+'</h2>';
- if(page==='My Franchise'){h+=sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a> <a class="action-link" href="#offseason">Offseason preview →</a> <a class="action-link" href="#planner">Plan 2027 roster →</a></p>'+unifiedFranchise()}
+ if(page==='My Franchise'){h+=(deIdentity&&!deStored?'<p class="muted">'+(deStoredState==='unpublished'?'No independent roster snapshot has been published yet.':deStoredState==='unavailable'?'Independent roster service unavailable; fallback data below.':'Checking independent roster snapshot…')+'</p>':'')+sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a> <a class="action-link" href="#offseason">Offseason preview →</a> <a class="action-link" href="#planner">Plan 2027 roster →</a></p>'+unifiedFranchise()}
  else if(page==='Player Database'){h+=playersView()}
  else if(page==='Trade Calculator'){h+='<div class="section-top"><p class="muted">Experimental asset values · Existing valuation model unchanged</p><a href="trade-lab.html" target="_blank" rel="noopener">Open full screen</a></div><iframe id="trade-lab-frame" title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>'}
- else if(!d){h+='<p role="status">League data is loading or unavailable. Dynasty Elite Insider and the Franchise Manager remain accessible.</p>'}
+ else if(!d&&!(page==='Opposing Teams'&&deIdentity&&deStored)){h+='<p role="status">League data is loading or unavailable. Dynasty Elite Insider and the Franchise Manager remain accessible.</p>'}
  else switch(page){
   case 'League Central':
    h+=cards([['Franchises',d.teams.length],['Active contracts',active().length],['Salary cap','$350'],['IR relief',money(d.cap.reduce((a,r)=>a+Number(r[3]||0),0))]])+
@@ -528,6 +549,7 @@ function render(){
  for(const b of document.querySelectorAll('[data-opposing-team]'))b.onclick=()=>{opposingTeam=b.dataset.opposingTeam;render();document.querySelector('[data-opposing-team][aria-pressed="true"]')?.focus()};
  if($('recheck-session')){$('recheck-session').disabled=!!pendingSession;$('recheck-session').onclick=()=>requestSession(true)}
  if($('return-my-team'))$('return-my-team').onclick=returnMyTeam;
+ if($('de-refresh-roster'))$('de-refresh-roster').onclick=()=>{window.dispatchEvent(new Event('de-refresh-roster'));$('de-refresh-roster').textContent='Checking…';setTimeout(()=>{if($('de-refresh-roster'))$('de-refresh-roster').textContent='Check for newer snapshot'},3000)};
  if($('history-year'))$('history-year').onchange=e=>{historyYear=e.target.value;render()};
  if($('query')){
   $('query').oninput=e=>{q=e.target.value;playerResults()};
@@ -592,6 +614,7 @@ setInterval(()=>{if(!document.hidden&&$('matches'))window.FFDLMatches?.refresh(t
 </script>
 <script defer src="auth-pilot/config.js?v=17.2"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="account-menu.js?v=17.2"></script>
+<script defer src="independent-rosters.js?v=17.3"></script>
+<script defer src="account-menu.js?v=17.3"></script>
 </body>
 </html>

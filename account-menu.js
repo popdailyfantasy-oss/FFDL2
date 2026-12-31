@@ -2,7 +2,11 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const button=$('de-account-toggle'), menu=$('de-account-menu'), status=$('de-account-status');
-let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='';
+let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='',rosterSignature='';
+function publishRoster(data,state){
+ const next=JSON.stringify([data?.releaseId??null,state]);
+ if(next!==rosterSignature){rosterSignature=next;window.dispatchEvent(new CustomEvent('de-roster-change',{detail:{data,state}}))}
+}
 const publish=(identity,state)=>{
  button.textContent=identity?(identity.franchiseName||'My Account')+' ▾':state==='blocked'?'Account ▾':'Sign in ▾';
  const signedIn=!!identity||state==='blocked';
@@ -13,6 +17,7 @@ const publish=(identity,state)=>{
  $('de-commissioner-link').hidden=identity?.role!=='commissioner';
  $('de-sign-out').hidden=!signedIn;
  status.textContent=identity?(identity.role==='commissioner'?'Commissioner':identity.role==='owner'?'Owner':'Viewer')+' · '+(identity.franchiseName||'League account'):state==='blocked'?'Account access could not be verified.':state==='unavailable'?'Account connection unavailable.':'Sign in with your Dynasty Elite account.';
+ if(!identity)publishRoster(null,'signedout');
  const next=JSON.stringify(identity);
  if(next!==signature){signature=next;window.dispatchEvent(new CustomEvent('de-account-change',{detail:identity}));}
 };
@@ -48,6 +53,14 @@ async function refresh(){
   const {data,error:rpcError}=await client.rpc('de_v171_identity');
   if(tick!==version)return;
   const identity=rpcError?null:identityFor(data);publish(identity,identity?'verified':'blocked');
+  if(identity){
+   try{
+    const {data:raw,error:re}=await client.rpc('de_v173_rosters');
+    if(tick!==version)return;
+    const roster=!re&&window.DEIndependentRosters?.valid(raw);
+    publishRoster(roster||null,roster?'ready':!re&&raw?.available===false?'unpublished':'unavailable');
+   }catch{if(tick===version)publishRoster(null,'unavailable')}
+  }
  }catch{if(tick===version)publish(null,'blocked')}
  finally{checking=false;if(scheduled){scheduled=false;setTimeout(refresh,0)}}
 }
@@ -56,7 +69,7 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  const storage=window.sessionStorage;
  storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v172-site'}}});
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v173-site'}}});
 }catch{publish(null,'unavailable');return}
 client.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{
@@ -70,6 +83,7 @@ $('de-sign-out').onclick=async()=>{
  catch{status.textContent='Sign-out could not be confirmed. Retry or close this tab.'}
  finally{signingOut=false;b.disabled=false}
 };
+window.addEventListener('de-refresh-roster',()=>void refresh());
 window.addEventListener('pageshow',()=>void refresh());
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
 setInterval(()=>{if(!document.hidden)void refresh()},60000);
