@@ -11,10 +11,10 @@
 <script defer src="config.js?v=17.2"></script>
 <script defer src="../auth-guard.js?v=17.6.1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="auth.js?v=18.0"></script>
+<script defer src="auth.js?v=18.3"></script>
 </head>
 <body>
-<header><div class="brand"><a href="../#news" class="brand-home" aria-label="Dynasty Elite Insider home"><img src="dynasty-logo.png" alt="Dynasty Elite crown"></a><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V18.0</p></div></div><a href="../">Return to league site</a></header>
+<header><div class="brand"><a href="../#news" class="brand-home" aria-label="Dynasty Elite Insider home"><img src="dynasty-logo.png" alt="Dynasty Elite crown"></a><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V18.3</p></div></div><a href="../">Return to league site</a></header>
 <main>
 <section id="loading" class="panel" aria-live="polite"><h2>Connecting to Dynasty Elite</h2><p>Checking account session…</p></section>
 <section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">Dynasty Elite accounts are unavailable until configuration is ready. You can still browse the league site.</p></section>
@@ -46,7 +46,7 @@
 <p class="muted small">Email is shown above. Contact the commissioner to correct your account email.</p>
 <section id="notifications">
 <h3>Notification preferences</h3>
-<p class="muted small">Choose which updates you would like to receive. Preferences are saved to your account; delivery is not active yet. No emails or text messages will be sent by V18.</p>
+<p class="muted small">Compliance notices are mandatory in your site inbox. Injury and roster-change notices are optional. Email, SMS, verified waiver results, trade alerts and article delivery are not active yet.</p>
 <button id="notification-load" class="secondary" type="button">Load notification preferences</button>
 <p id="notification-status" role="status" aria-live="polite"></p>
 <form id="notification-form" hidden>
@@ -55,7 +55,7 @@
 <label><input type="checkbox" id="notify-sms"> Text message (SMS)</label>
 </fieldset>
 <fieldset><legend>League and franchise alerts</legend>
-<label><input type="checkbox" id="notify-compliance"> My team compliance alerts</label>
+<label><input type="checkbox" id="notify-compliance"> My team compliance alerts (future email/SMS)</label>
 <label><input type="checkbox" id="notify-injuries"> Injuries on my team</label>
 <label><input type="checkbox" id="notify-addDrop"> My team add / drop activity</label>
 <label><input type="checkbox" id="notify-waiverResults"> My waiver results · 11 AM ET daily except Tuesday</label>

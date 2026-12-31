@@ -160,7 +160,7 @@ const notificationActive=t=>t===notificationEpoch&&!!activeIdentity&&!$('account
 async function loadNotifications(){
  if(notificationBusy||!activeIdentity||$('account').hidden||paused())return;
  const tick=++notificationEpoch;notificationBusy=true;notificationRevision=null;notificationControls(false);notificationStatus('Loading preferences…');
- try{const {data,error}=await client.rpc('de_v180_notifications');if(!notificationActive(tick))return;if(error)throw error;showPreferences(data);notificationStatus('Delivery is not active yet.')}
+ try{const {data,error}=await client.rpc('de_v180_notifications');if(!notificationActive(tick))return;if(error)throw error;showPreferences(data);notificationStatus('In-site compliance notices active; injury and roster-change alerts follow preferences. Email/SMS not active.')}
  catch(e){if(notificationActive(tick)){if(rateError(e))pause();notificationStatus('Unable to load preferences. Reload after verifying the V18 database update.');}}
  finally{if(notificationActive(tick)){notificationBusy=false;notificationControls(true)}}
 }
@@ -169,7 +169,7 @@ $('notification-form').addEventListener('submit',async e=>{
  e.preventDefault();if(notificationBusy||notificationRevision===null||!activeIdentity||$('account').hidden||paused())return;
  const tick=notificationEpoch,preferences=Object.fromEntries(notificationKeys.map(k=>[k,$('notify-'+k).checked]));preferences.articles=$('notify-articles').value;
  notificationBusy=true;notificationControls(false);notificationStatus('Saving preferences…');
- try{const {data,error}=await client.rpc('de_v180_save_notifications',{p_revision:notificationRevision,p_preferences:preferences});if(!notificationActive(tick))return;if(error)throw error;showPreferences(data);notificationStatus('Preferences saved. Delivery is not active yet.')}
+ try{const {data,error}=await client.rpc('de_v180_save_notifications',{p_revision:notificationRevision,p_preferences:preferences});if(!notificationActive(tick))return;if(error)throw error;showPreferences(data);notificationStatus('Preferences saved. In-site compliance notices active; injury and roster-change alerts follow preferences. Email/SMS not active.')}
  catch(e){if(notificationActive(tick)){if(rateError(e))pause();notificationRevision=null;notificationStatus('Could not confirm preferences were saved. Load preferences again before retrying.');}}
  finally{if(notificationActive(tick)){notificationBusy=false;notificationControls(true)}}
 });
