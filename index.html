@@ -85,11 +85,12 @@ iframe{display:block;max-width:100%;background:#151515}
 <link rel="stylesheet" href="awards.css?v=15.2">
 <link rel="stylesheet" href="offseason-market.css?v=15.4">
 <link rel="stylesheet" href="dynasty-tools.css?v=15.8">
+<link rel="stylesheet" href="account-menu.css?v=17.2">
 <link rel="icon" type="image/png" href="dynasty-logo.png">
 <link rel="apple-touch-icon" href="dynasty-logo.png">
 </head>
 <body>
-<header class="league-brand-header"><img class="league-brand-logo" src="dynasty-logo.png" alt="Dynasty Elite crown logo" width="104" height="104"><div class="league-brand-copy"><h1>Dynasty Elite</h1><p>Fantasy Football · 2026 Season · League Headquarters / V15.8 Beta</p><small id="status" role="status">Loading league data…</small><small id="sessionHeader" role="status">ESPN connection not checked</small></div><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button></header>
+<header class="league-brand-header"><img class="league-brand-logo" src="dynasty-logo.png" alt="Dynasty Elite crown logo" width="104" height="104"><div class="league-brand-copy"><h1>Dynasty Elite</h1><p>Fantasy Football · 2026 Season · League Headquarters / V17.2 Beta</p><small id="status" role="status">Loading league data…</small><small id="de-owner-header" role="status"></small><small id="sessionHeader" role="status">ESPN connection not checked</small></div><div class="de-header-actions"><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><div id="de-account-control"><button type="button" id="de-account-toggle" aria-expanded="false" aria-controls="de-account-menu">Sign in ▾</button><div id="de-account-menu" hidden><small id="de-account-status" role="status">Checking account…</small><a id="de-sign-in" href="auth-pilot/">Sign in</a><a id="de-account-link" href="auth-pilot/" hidden>My account / settings</a><button id="de-my-franchise" type="button" hidden>My franchise</button><a id="de-password-link" href="auth-pilot/?view=password" hidden>Change password</a><a id="de-commissioner-link" href="auth-pilot/?view=commissioner" hidden>Commissioner · Owner accounts</a><button id="de-sign-out" type="button" hidden>Sign out</button></div></div></div></header>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
 <main id="main"></main>
@@ -169,12 +170,12 @@ function pickList(filterTeam){
 }
 function opposingTeams(){
  if(!d)return '<p role="status">League roster data is loading or unavailable.</p>';
- if(!d.teams.some(r=>String(r[0])===opposingTeam))opposingTeam=String(d.teams.find(r=>Number(r[0])!==espnSession?.teamId)?.[0]??d.teams[0]?.[0]??'');
+ if(!d.teams.some(r=>String(r[0])===opposingTeam))opposingTeam=String(d.teams.find(r=>Number(r[0])!==myFranchiseId())?.[0]??d.teams[0]?.[0]??'');
  const cap=d.cap.find(r=>String(r[0])===opposingTeam);
  const roster=d.players.filter(r=>r[9]==='ACTIVE'&&(String(r[1])===opposingTeam||String(r[10])===opposingTeam));
  const teams=[...d.teams].sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
  return '<p class="muted">Browse the rosters, contracts, salary cap and draft picks of all 12 franchises. Select a team below.</p>'
- +'<div class="opposing-grid">'+teams.map(r=>'<button type="button" data-opposing-team="'+esc(r[0])+'" class="'+(String(r[0])===opposingTeam?'selected':'')+'" aria-pressed="'+(String(r[0])===opposingTeam)+'">'+esc(r[1])+(Number(r[0])===espnSession?.teamId?' <small>(My Team)</small>':'')+'</button>').join('')+'</div>'
+ +'<div class="opposing-grid">'+teams.map(r=>'<button type="button" data-opposing-team="'+esc(r[0])+'" class="'+(String(r[0])===opposingTeam?'selected':'')+'" aria-pressed="'+(String(r[0])===opposingTeam)+'">'+esc(r[1])+(Number(r[0])===myFranchiseId()?' <small>(My Team)</small>':'')+'</button>').join('')+'</div>'
  +'<div class="section-top"><h3>'+esc(name(opposingTeam))+'</h3><a href="'+teamURL(opposingTeam)+'" target="_blank" rel="noopener">View on ESPN</a></div>'
  +'<p class="muted">Owner: '+esc(owner(opposingTeam))+' · Read-only contract roster</p>'
  +cards([['Rostered players',roster.length],['Salary obligations',money(cap?.[2])],['IR relief',money(cap?.[3])],['Adjusted salary',money(cap?.[4])],['Available cap',money(cap?.[5])]])
@@ -305,12 +306,15 @@ async function loadPlayerPool(force=false){
  poolFlight=task;playerResults();return task;
 }
 
-let espnSession=null,sessionState='Waiting for the Chrome extension',pendingSession=null,sessionTimer=null,lastSessionAt=0,manualFranchise=false,feedIsLive=false;
+let deIdentity=null,espnSession=null,sessionState='Waiting for the Chrome extension',pendingSession=null,sessionTimer=null,lastSessionAt=0,manualFranchise=false,feedIsLive=false;
 const slotNames={0:'QB',2:'RB',4:'WR',6:'TE',23:'FLEX',20:'Bench',21:'IR'};
 const slotOrder=[0,2,4,6,23,20,21];
 function teamURL(id){return 'https://fantasy.espn.com/football/team?leagueId=25556'+(id?'&teamId='+id:'')}
-function addURL(){return 'https://fantasy.espn.com/football/players/add?leagueId=25556'+(espnSession?'&teamId='+espnSession.teamId:'')}
+function myFranchiseId(){return deIdentity?deIdentity.franchiseId:espnSession?.teamId||null}
+function linkedESPN(){return deIdentity&&espnSession?.teamId!==deIdentity.franchiseId?null:espnSession}
+function addURL(){return 'https://fantasy.espn.com/football/players/add?leagueId=25556'+(linkedESPN()?'&teamId='+linkedESPN().teamId:'')}
 function sessionLabel(){
+ if(deIdentity&&espnSession&&!linkedESPN())return 'ESPN team differs from your Dynasty Elite account. ESPN franchise shortcuts paused.';
  return espnSession?'ESPN My Team detected: '+espnSession.teamName+' · Team '+espnSession.teamId:sessionState+' · Public view';
 }
 function updateSessionUI(){
@@ -344,7 +348,7 @@ function acceptSession(m){
  if(m.ok===true&&validSession(m.data)){
   const previous=espnSession?.teamId;
   espnSession=m.data;
-  if(!manualFranchise||previous&&previous!==espnSession.teamId){team=String(espnSession.teamId);manualFranchise=false}
+  if(!deIdentity&&(!manualFranchise||previous&&previous!==espnSession.teamId)){team=String(espnSession.teamId);manualFranchise=false}
   sessionState='ESPN My Team detected';
  }else{
   espnSession=null;sessionState=typeof m.error==='string'?m.error.slice(0,200):'ESPN My Team connection could not be validated.';
@@ -363,9 +367,19 @@ window.addEventListener('message',e=>{
   if(!pendingSession)setTimeout(()=>requestSession(true),1200);
  }
 });
-function returnMyTeam(){if(!espnSession)return;manualFranchise=false;team=String(espnSession.teamId);render()}
+function returnMyTeam(){const id=myFranchiseId();if(!id)return;manualFranchise=false;team=String(id);render()}
+window.addEventListener('de-account-change',e=>{
+ const previous=deIdentity?.franchiseId;
+ deIdentity=e.detail||null;
+ if(previous!==deIdentity?.franchiseId){manualFranchise=false;team=String(myFranchiseId()||'')}
+ $('de-owner-header').textContent=deIdentity?'Dynasty Elite account: '+(deIdentity.franchiseName||'League account')+' · '+deIdentity.role:'';
+ updateSessionUI();
+ if(page==='Franchise Planner')render();
+});
+window.addEventListener('de-open-my-franchise',()=>{returnMyTeam();go('My Franchise')});
+
 function sessionControls(){
- const active=espnSession;
+ const active=linkedESPN();
  return '<div class="card manager-card"><div><h3>'+esc(active?'Manage '+active.teamName:'Connect your ESPN franchise')+'</h3><p class="muted">'+esc(active?'Detected from ESPN My Team navigation; ESPN remains the authority for roster moves.':sessionState)+'</p><p id="bridgeStatus" role="status"></p></div><div class="manager-actions">'
  +(active?'<a class="action-link" href="'+teamURL(active.teamId)+'" target="_blank" rel="noopener">Manage lineup / releases on ESPN</a><a class="action-link secondary-link" href="'+addURL()+'" target="_blank" rel="noopener">Add players / waivers on ESPN</a>':'<a class="action-link" href="https://fantasy.espn.com/football/league?leagueId=25556" target="_blank" rel="noopener">Open ESPN league</a>')
  +'<button id="recheck-session" type="button" class="secondary-action">'+(pendingSession?'Checking…':'Recheck ESPN')+'</button><button id="launch" type="button" class="secondary-action">Open legacy manager (backup)</button></div></div>';
@@ -402,22 +416,22 @@ function lineupTable(session,hasContracts){
  +'<div class="scroll" tabindex="0" role="region" aria-label="ESPN roster and lineup"><table><thead><tr>'+heading.map(x=>'<th scope="col">'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+result+'</tbody></table></div>';
 }
 function unifiedFranchise(){
- const availableTeams=d?.teams|| (espnSession?[[espnSession.teamId,espnSession.teamName]]:[]);
+ const availableTeams=d?.teams|| (deIdentity?.franchiseId?[[deIdentity.franchiseId,deIdentity.franchiseName||'My Franchise']]:espnSession?[[espnSession.teamId,espnSession.teamName]]:[]);
  if(!availableTeams.length)return '<p role="status">Roster and salary information is loading or unavailable. Open ESPN or recheck the franchise connection.</p>';
- if(espnSession&&!manualFranchise)team=String(espnSession.teamId);
+ if(myFranchiseId()&&!manualFranchise)team=String(myFranchiseId());
  if(!availableTeams.some(r=>r[0]==team))team=String(availableTeams[0][0]);
- const own=espnSession&&Number(team)===espnSession.teamId,cap=d?.cap?.find(r=>r[0]==team);
+ const own=Number(team)===myFranchiseId(),lineup=own?linkedESPN():null,cap=d?.cap?.find(r=>r[0]==team);
  const selected=availableTeams.find(r=>r[0]==team)?.[1]||'Franchise';
  const roster=(d?.players||[]).filter(r=>r[1]==team||r[10]==team);
- let h='<div class="section-top"><h3>'+esc(own?'My Team · '+selected:'Browse franchise · '+selected)+'</h3><div class="team-actions"><label for="team">Franchise <select id="team">'+availableTeams.map(r=>'<option value="'+esc(r[0])+'" '+(team==r[0]?'selected':'')+'>'+esc(r[1])+'</option>').join('')+'</select></label>'+(espnSession&&!own?'<button id="return-my-team" type="button">Return to My Team</button>':'')+'</div></div>';
- if(!own)h+='<p class="muted">Public roster view'+(d?' · Owner: '+esc(owner(team)):'')+'. Browsing does not change the detected ESPN franchise.</p>';
+ let h='<div class="section-top"><h3>'+esc(own?'My Team · '+selected:'Browse franchise · '+selected)+'</h3><div class="team-actions"><label for="team">Franchise <select id="team">'+availableTeams.map(r=>'<option value="'+esc(r[0])+'" '+(team==r[0]?'selected':'')+'>'+esc(r[1])+'</option>').join('')+'</select></label>'+(myFranchiseId()&&!own?'<button id="return-my-team" type="button">Return to My Team</button>':'')+'</div></div>';
+ if(!own)h+='<p class="muted">Public roster view'+(d?' · Owner: '+esc(owner(team)):'')+'. Browsing does not change your assigned franchise.</p>';
  h+=cards([['Salary obligations',money(cap?.[2])],['IR relief',money(cap?.[3])],['Adjusted salary',money(cap?.[4])],['Available cap',money(cap?.[5])]]);
- if(own){
-  const m=espnSession.matchup;
-  h+=cards([['Scoring period',espnSession.week],['Rostered players',espnSession.rows.length],['Record',espnSession.record||'—'],['Matchup',m?.name||'Not published']]);
+ if(lineup){
+  const m=lineup.matchup;
+  h+=cards([['Scoring period',lineup.week],['Rostered players',lineup.rows.length],['Record',lineup.record||'—'],['Matchup',m?.name||'Not published']]);
   if(m)h+='<div class="card"><small>ESPN matchup points</small><div class="match-score">'+esc(fmtStat(m.yourPoints))+' <span class="muted">–</span> '+esc(fmtStat(m.opponentPoints))+'</div><p class="muted">'+esc(selected)+' vs '+esc(m.name)+'</p></div>';
-  h+=lineupTable(espnSession,!!d);
- }else h+='<h3>Roster & contracts</h3>'+table(ph,playerRows(roster));
+  h+=lineupTable(lineup,!!d);
+ }else h+=(own?'<p class="muted">Your Dynasty Elite franchise is selected. Lineup slots are unavailable until ESPN is connected or the independent lineup feed is installed. Contract injury status does not establish lineup placement.</p>':'')+'<h3>Roster & contracts</h3>'+table(ph,playerRows(roster));
  return h+'<h3>Draft picks owned</h3>'+pickList(team);
 }
 
@@ -425,7 +439,7 @@ const dynastyViews={'Franchise Planner':'planner','Player Research':'research','
 function mountDynastyTools(){
  if(!dynastyViews[page])return;
  if(!$('dynasty-tools'))$('main').innerHTML='<div id="dynasty-tools"></div>';
- if(window.DynastyTools)DynastyTools.mount($('dynasty-tools'),dynastyViews[page],{data:d,live:feedIsLive,session:espnSession,players:playerPool,week:poolWeek,poolReady,refreshPlayers:loadPlayerPool});
+ if(window.DynastyTools)DynastyTools.mount($('dynasty-tools'),dynastyViews[page],{data:d,live:feedIsLive,session:linkedESPN(),players:playerPool,week:poolWeek,poolReady,refreshPlayers:loadPlayerPool});
  else $('dynasty-tools').textContent='Planning tools unavailable. Refresh after installing the V15.8 files.';
 }
 function render(){
@@ -452,19 +466,19 @@ function render(){
  }
  if(page==='Offseason Headquarters'){
   if(!$('offseason-center'))$('main').innerHTML='<div id="offseason-center"></div>';
-  if(window.FFDLOffseason)FFDLOffseason.mount($('offseason-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load});
+  if(window.FFDLOffseason)FFDLOffseason.mount($('offseason-center'),{data:d,live:feedIsLive,session:linkedESPN(),refresh:load});
   else $('offseason-center').textContent='Offseason Headquarters files unavailable. Please refresh or contact the commissioner.';
   return;
  }
  if(page==='Compliance Center'){
   if(!$('compliance-center'))$('main').innerHTML='<div id="compliance-center"></div>';
-  if(window.FFDLCompliance)FFDLCompliance.mount($('compliance-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load});
+  if(window.FFDLCompliance)FFDLCompliance.mount($('compliance-center'),{data:d,live:feedIsLive,session:linkedESPN(),refresh:load});
   else $('compliance-center').textContent='Compliance Center files unavailable. Please refresh or contact the commissioner.';
   return;
  }
  if(page==='Trade Center'){
   if(!$('trade-center'))$('main').innerHTML='<div id="trade-center"></div>';
-  if(window.FFDLTrade)FFDLTrade.mount($('trade-center'),{data:d,live:feedIsLive,session:espnSession,refresh:load,recheck:()=>requestSession(true)});
+  if(window.FFDLTrade)FFDLTrade.mount($('trade-center'),{data:d,live:feedIsLive,session:linkedESPN(),refresh:load,recheck:()=>requestSession(true)});
   else $('trade-center').textContent='Trade Center files unavailable. Please refresh or contact the commissioner.';
   return;
  }
@@ -510,7 +524,7 @@ function render(){
  $('main').innerHTML=h;
  if($('trade-lab-frame'))window.FFDLTheme?.attachCalculator($('trade-lab-frame'));
  if($('launch'))$('launch').onclick=()=>{window.postMessage({type:'FFDL124_OPEN_MANAGER'},location.origin);$('bridgeStatus').textContent='Legacy backup requested. The main Dynasty Elite interface is this website. If no tab opens, check whether the extension is enabled.'};
- if($('team'))$('team').onchange=e=>{team=e.target.value;manualFranchise=!espnSession||Number(team)!==espnSession.teamId;render()};
+ if($('team'))$('team').onchange=e=>{team=e.target.value;manualFranchise=Number(team)!==myFranchiseId();render()};
  for(const b of document.querySelectorAll('[data-opposing-team]'))b.onclick=()=>{opposingTeam=b.dataset.opposingTeam;render();document.querySelector('[data-opposing-team][aria-pressed="true"]')?.focus()};
  if($('recheck-session')){$('recheck-session').disabled=!!pendingSession;$('recheck-session').onclick=()=>requestSession(true)}
  if($('return-my-team'))$('return-my-team').onclick=returnMyTeam;
@@ -576,5 +590,8 @@ setInterval(()=>{if(!document.hidden&&$('matches'))window.FFDLMatches?.refresh(t
   renameNewsroom();
 })();
 </script>
+<script defer src="auth-pilot/config.js?v=17.2"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script defer src="account-menu.js?v=17.2"></script>
 </body>
 </html>

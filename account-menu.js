@@ -1,0 +1,77 @@
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const button=$('de-account-toggle'), menu=$('de-account-menu'), status=$('de-account-status');
+let client=null, version=0, checking=false, scheduled=false, signingOut=false, signature='';
+const publish=(identity,state)=>{
+ button.textContent=identity?(identity.franchiseName||'My Account')+' ▾':state==='blocked'?'Account ▾':'Sign in ▾';
+ const signedIn=!!identity||state==='blocked';
+ $('de-sign-in').hidden=signedIn;
+ $('de-account-link').hidden=!signedIn;
+ $('de-password-link').hidden=!identity;
+ $('de-my-franchise').hidden=!identity?.franchiseId;
+ $('de-commissioner-link').hidden=identity?.role!=='commissioner';
+ $('de-sign-out').hidden=!signedIn;
+ status.textContent=identity?(identity.role==='commissioner'?'Commissioner':identity.role==='owner'?'Owner':'Viewer')+' · '+(identity.franchiseName||'League account'):state==='blocked'?'Account access could not be verified.':state==='unavailable'?'Account connection unavailable.':'Sign in with your Dynasty Elite account.';
+ const next=JSON.stringify(identity);
+ if(next!==signature){signature=next;window.dispatchEvent(new CustomEvent('de-account-change',{detail:identity}));}
+};
+function toggle(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open))}
+button.onclick=()=>{toggle(menu.hidden)};
+document.addEventListener('click',e=>{if(!$('de-account-control').contains(e.target))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggle(false);button.focus()}});
+$('de-my-franchise').onclick=()=>{toggle(false);window.dispatchEvent(new Event('de-open-my-franchise'))};
+function validConfig(c){
+ try{const u=new URL(c.url);return u.protocol==='https:'&&/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)&&u.pathname==='/'&&!u.search&&!u.hash&&!u.port&&!u.username&&!u.password&&/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey)?{url:u.origin,key:c.publishableKey}:null}catch{return null}
+}
+function identityFor(x){
+ if(!x||x.authorized!==true||x.league_id!==1||!['commissioner','owner','viewer'].includes(x.role))return null;
+ if(x.franchise_id!==null&&(!Number.isInteger(x.franchise_id)||x.franchise_id<1||x.franchise_id>12))return null;
+ if(x.role==='owner'&&x.franchise_id===null)return null;
+ if(x.franchise_name!==null&&typeof x.franchise_name!=='string')return null;
+ return {role:x.role,franchiseId:x.franchise_id,franchiseName:x.franchise_name};
+}
+async function refresh(){
+ if(signingOut)return;
+ if(checking){scheduled=true;return}
+ checking=true;
+ const tick=++version;
+ // Abort stale identity after signout. An unverified response never sets a role.
+ try{
+  const {data:{session}={},error}=await client.auth.getSession();
+  if(tick!==version)return;
+  if(error){publish(null,'unavailable');return}
+  if(!session){publish(null,'signedout');return}
+  const {data:{user}={},error:uerr}=await client.auth.getUser();
+  if(tick!==version)return;
+  if(uerr||!user){publish(null,'blocked');return}
+  const {data,error:rpcError}=await client.rpc('de_v171_identity');
+  if(tick!==version)return;
+  const identity=rpcError?null:identityFor(data);publish(identity,identity?'verified':'blocked');
+ }catch{if(tick===version)publish(null,'blocked')}
+ finally{checking=false;if(scheduled){scheduled=false;setTimeout(refresh,0)}}
+}
+const c=validConfig(window.DYNASTY_AUTH_CONFIG);
+if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(null,'unavailable');return}
+try{
+ const storage=window.sessionStorage;
+ storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
+ client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false,flowType:'implicit'},global:{headers:{'X-Client-Info':'dynasty-elite-v172-site'}}});
+}catch{publish(null,'unavailable');return}
+client.auth.onAuthStateChange((event,session)=>{
+ setTimeout(()=>{
+  if(event==='SIGNED_OUT'){version++;scheduled=false;publish(null,'signedout');return}
+  if(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED')void refresh();
+ },0)
+});
+$('de-sign-out').onclick=async()=>{
+ const b=$('de-sign-out');b.disabled=true;signingOut=true;version++;scheduled=false;publish(null,'blocked');
+ try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;version++;publish(null,'signedout');toggle(false)}
+ catch{status.textContent='Sign-out could not be confirmed. Retry or close this tab.'}
+ finally{signingOut=false;b.disabled=false}
+};
+window.addEventListener('pageshow',()=>void refresh());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refresh()});
+setInterval(()=>{if(!document.hidden)void refresh()},60000);
+void refresh();
+})();
