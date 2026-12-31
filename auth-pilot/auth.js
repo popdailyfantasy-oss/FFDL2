@@ -33,10 +33,10 @@ const initialLinkType=hashParams.get('type'),initialLinkToken=hashParams.get('ac
 let linkHandled=false, passwordMode=false, activeUser=null, activeIdentity=null, adminVersion=0, membershipEpoch=0, lastCheck=0, lastUser='', checking=false, busy=false;
 let pauseUntil=0,resetUntil=0;
 try{pauseUntil=Number(storage.getItem('de176-auth-pause'))||0;resetUntil=Number(storage.getItem('de176-reset-pause'))||0}catch{}
-function pause(){pauseUntil=Date.now()+120000;try{storage.setItem('de176-auth-pause',String(pauseUntil))}catch{}msg('Temporary rate limit. Wait at least two minutes; repeated attempts may prolong the block.','error')}
-function paused(reset=false){if(Date.now()<pauseUntil){msg('Temporary rate limit. Wait before trying again.','error');return true}if(reset&&Date.now()<resetUntil){msg('A reset was recently requested. Please wait at least 60 seconds and check your inbox.','error');return true}return false}
+function pause(){pauseUntil=Date.now()+Math.max(120000,(root.DEAuthGuard?.remaining()||0)*1000);try{storage.setItem('de176-auth-pause',String(pauseUntil))}catch{}msg(root.DEAuthGuard?.message()||'Temporary rate limit. Wait at least two minutes; repeated attempts may prolong the block.','error')}
+function paused(reset=false){if(root.DEAuthGuard?.remaining()>0){msg(root.DEAuthGuard.message(),'error');return true}if(Date.now()<pauseUntil){msg('Temporary rate limit. Wait before trying again.','error');return true}if(reset&&Date.now()<resetUntil){msg('A reset was recently requested. Please wait at least 60 seconds and check your inbox.','error');return true}return false}
 function resetDelay(){resetUntil=Date.now()+60000;try{storage.setItem('de176-reset-pause',String(resetUntil))}catch{}}
-const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{headers:{'X-Client-Info':'dynasty-elite-v171-pilot'}}});
+const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{...(root.DEAuthGuard?{fetch:root.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v1761-pilot'}}});
 const clearPasswords=()=>{for(const i of ['password','new-pass','confirm-pass'])$(i).value=''};
 function cleanCallback(){if(location.hash||location.search)history.replaceState(null,'',redirect.pathname)}
 function setBusy(v){busy=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password,#send-reset,#load-members,#member-list button'))b.disabled=v||b.dataset.unavailable==='true'}
@@ -105,9 +105,9 @@ $('login-form').addEventListener('submit',async e=>{
  try{
   const {data,error}=await client.auth.signInWithPassword({email,password});
   if(rateError(error)){pause();return}
-  if(error||!data?.session){msg('Unable to sign in. Check your email and password or contact the commissioner.','error');return}
+  if(error||!data?.session){const diagnostic=root.DEAuthGuard?.info();const code=error?.status||diagnostic?.last?.status;msg(root.DEAuthGuard?.message()||(code===400?'Sign-in rejected (HTTP 400). Check your email and password.':code?'Sign-in failed (HTTP '+Number(code)+'). Contact the commissioner.':'Unable to sign in. Check your connection and credentials.'),'error');return}
   msg('');await checkMembership(true);
- }catch(e){if(rateError(e))pause();else msg('Sign-in service unavailable. Try again.','error')}finally{setBusy(false)}
+ }catch(e){if(rateError(e))pause();else msg(root.DEAuthGuard?.message()||'Sign-in service unavailable. Try again.','error')}finally{setBusy(false)}
 });
 $('forgot').onclick=()=>{$('reset-email').value=$('email').value;msg('');show('reset')};
 $('back-login').onclick=()=>{msg('');show('login')};
@@ -214,6 +214,7 @@ $('send-reset').onclick=async()=>{
  catch(e){if(rateError(e))pause();else msg('Reset email could not be requested. Email delivery may require setup.','error')}finally{setBusy(false)}
 };
 
+if(root.DEAuthGuard){const updateGuard=()=>{$('guard-status').textContent=root.DEAuthGuard.message()};updateGuard();setInterval(updateGuard,1000)}
 // If SDK never emits initial session (e.g. interrupted connection), display recovery path.
 setTimeout(()=>{if(!$('loading').hidden&&!checking){void checkMembership(true)}},4000);
 })(typeof window==='undefined'?globalThis:window);

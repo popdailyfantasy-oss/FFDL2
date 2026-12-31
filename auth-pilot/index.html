@@ -9,11 +9,12 @@
 <link rel="icon" href="dynasty-logo.png" type="image/png">
 <link rel="stylesheet" href="auth.css?v=17.2">
 <script defer src="config.js?v=17.2"></script>
+<script defer src="../auth-guard.js?v=17.6.1"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="auth.js?v=17.6"></script>
+<script defer src="auth.js?v=17.6.1"></script>
 </head>
 <body>
-<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V17.6</p></div></div><a href="../">Return to league site</a></header>
+<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V17.6.1</p></div></div><a href="../">Return to league site</a></header>
 <main>
 <section id="loading" class="panel" aria-live="polite"><h2>Connecting to Dynasty Elite</h2><p>Checking account session…</p></section>
 <section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">Dynasty Elite accounts are unavailable until configuration is ready. You can still browse the league site.</p></section>
@@ -54,6 +55,7 @@
 </div>
 </section>
 <section id="blocked" class="panel" hidden><h2 id="blocked-title">League access not assigned</h2><p id="blocked-message"></p><div class="actions"><button id="blocked-recheck" type="button" class="primary">Recheck access</button><button class="secondary" type="button" data-logout>Sign out</button></div></section>
+<p id="guard-status" role="status" aria-live="polite"></p>
 <p id="message" role="status" aria-live="polite"></p>
 </main><footer>Dynasty Elite · Owner accounts · No roster updates</footer>
 </body></html>
