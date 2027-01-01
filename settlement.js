@@ -60,7 +60,7 @@ $('run').onclick=()=>void execute(false);$('stage').onclick=()=>void execute(tru
 try{
  const c=root.DYNASTY_AUTH_CONFIG,u=new URL(c.url);
  if(location.protocol!=='https:'||u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password||!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))throw Error();
- client=root.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:root.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(root.DEAuthGuard?{fetch:root.DEAuthGuard.fetch}:{})}});
+ client=root.DESession.create(u.origin,c.publishableKey,{});
  client.auth.onAuthStateChange(e=>{if(e==='SIGNED_OUT')setTimeout(()=>gate('Signed out.'),0)});
  void load();
 }catch{gate('Connection not configured. Verify existing auth-pilot/config.js.')}

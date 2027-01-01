@@ -67,7 +67,7 @@ async function refresh(){
  const tick=++epoch;
  try{
   const {data:{session}={},error}=await client.auth.getSession();if(tick!==epoch)return;
-  if(error||!session){gate('Sign in with your commissioner account in this tab.');return}
+  if(error||!session){gate('Sign in with your commissioner account on this device.');return}
   const {data:{user}={},error:ue}=await client.auth.getUser();if(tick!==epoch)return;if(ue||!user){gate('Account could not be verified.');return}
   const id=await client.rpc('de_v171_identity');if(tick!==epoch)return;
   if(id.error||id.data?.authorized!==true||id.data?.role!=='commissioner'||id.data?.league_id!==1){gate('Commissioner access required.');return}
@@ -91,13 +91,13 @@ $('correction-form').onsubmit=e=>{e.preventDefault();if(!d)return;const kind=$('
 $('controls-form').onsubmit=e=>{e.preventDefault();if(d)mutate('de_v175_controls',{p_revision:d.controls.revision,p_phase:$('phase').value,p_hold:$('hold').value==='true',p_note:$('note').value},'Save planning controls only? This does not change the official league phase or ESPN transaction access.')};
 function resolve(q,action){mutate('de_v175_resolve',{p_id:q.correction_id,p_action:action},action==='cancelled'?'Cancel this correction request? No official data will change.':'Confirm the matching change is now present in the latest synced source?')}
 $('refresh').onclick=()=>{if(!busy){status('');refresh()}};
-$('logout').onclick=async()=>{gate('Signing out…');try{const r=await client.auth.signOut({scope:'local'});gate(r.error?'Sign-out not confirmed. Close this tab or retry from account settings.':'Signed out.')}catch{gate('Sign-out not confirmed. Close this tab.')}};
+$('logout').onclick=async()=>{gate('Signing out…');try{const r=await client.auth.signOut({scope:'local'});gate(r.error?'Sign-out not confirmed. Retry from account settings before leaving this device.':'Signed out.')}catch{gate('Sign-out not confirmed. Retry signing out before leaving this device.')}};
 function theme(value){document.documentElement.dataset.theme=value;$('theme').textContent=value==='light'?'Dark mode':'Light mode';try{localStorage.setItem('de175-theme',value)}catch{}}
 try{theme(localStorage.getItem('de175-theme')||'dark')}catch{theme('dark')}$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='light'?'dark':'light');
 try{
  const c=window.DYNASTY_AUTH_CONFIG,u=new URL(c.url);
  if(location.protocol!=='https:'||u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password||!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))throw Error();
- client=window.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:window.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{})}});
+ client=window.DESession.create(u.origin,c.publishableKey,{});
  client.auth.onAuthStateChange(event=>setTimeout(()=>{if(event==='SIGNED_OUT')gate('Signed out.');else if(event==='TOKEN_REFRESHED'||event==='USER_UPDATED'){if(!busy)refresh()}},0));
  window.addEventListener('pageshow',e=>{if(e.persisted&&!busy)refresh()});
  refresh();

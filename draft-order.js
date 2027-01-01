@@ -78,7 +78,7 @@ $('reopen').onclick=()=>void mutate('de_v184_reopen_draft',{p_revision:data.revi
 function theme(t){document.documentElement.dataset.theme=t;$('theme').textContent=t==='light'?'Dark mode':'Light mode';try{localStorage.setItem('de183-theme',t)}catch{}}
 try{theme(localStorage.getItem('de183-theme')||'dark')}catch{theme('dark')}$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='light'?'dark':'light');
 try{const c=root.DYNASTY_AUTH_CONFIG,u=new URL(c.url);if(location.protocol!=='https:'||u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password||!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))throw Error();
- client=root.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:root.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(root.DEAuthGuard?{fetch:root.DEAuthGuard.fetch}:{})}});
+ client=root.DESession.create(u.origin,c.publishableKey,{});
  client.auth.onAuthStateChange(e=>{if(e==='SIGNED_OUT')setTimeout(()=>gate('Signed out.'),0)});void load();
 }catch{gate('Connection not configured. Verify existing auth-pilot/config.js.')}
 })(typeof window==='undefined'?globalThis:window);

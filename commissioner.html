@@ -2,18 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Dynasty Elite | Commissioner Center</title>
 <link rel="icon" href="dynasty-logo.png">
 <link rel="stylesheet" href="commissioner.css?v=17.5">
 <script defer src="auth-pilot/config.js?v=17.2"></script>
+<script defer src="auth-guard.js?v=18.5"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="commissioner.js?v=17.5"></script>
+<script defer src="de-session.js?v=18.5"></script>
+<script defer src="commissioner.js?v=18.5"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171717">
+<link rel="apple-touch-icon" href="de-app-192.png">
+<link rel="stylesheet" href="de-session.css?v=18.5">
 </head>
 <body>
-<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Commissioner Center · V18.4</p></div></div><div class="actions"><button id="theme" type="button">Light mode</button><a href="./">League headquarters</a></div></header>
+<header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Commissioner Center · V18.5</p></div></div><div class="actions"><button id="theme" type="button">Light mode</button><a href="./">League headquarters</a></div></header>
 <main>
 <section id="gate" class="panel" aria-live="polite"><h2>Checking commissioner access</h2><p id="gate-msg">Verifying your account…</p><a href="auth-pilot/">Sign in / account settings</a></section>
 <div id="center" hidden>

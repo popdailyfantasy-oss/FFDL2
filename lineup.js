@@ -52,6 +52,8 @@ function render(){
  $('lineup-info').textContent='Week '+d.week+' · ESPN release #'+d.releaseId+' · '+(d.canEdit?'Your franchise':'Read-only opposing franchise');
  $('saved-label').textContent=staleRemote?'Another update is available':dirty()?'Unsaved changes':d.reconciliation==='preserved'?'Saved lineup reconciled':d.reconciliation==='source_changed'?'Roster changed · source lineup':d.stale?'Saved lineup needs reset':d.saved?'Saved rehearsal · revision '+d.revision:'ESPN snapshot · no rehearsal saved';
  connection();
+ const ir=d.irOptimization;
+ if($('ir-policy'))$('ir-policy').textContent=ir?'Automatic IR: highest eligible bench/IR salaries; starters never moved. '+(Number.isFinite(ir.irSalary)?'Eligible IR slot salary '+money(ir.irSalary)+'. ':'')+(Number.isFinite(ir.sheetRelief)?'Official sheet relief '+money(ir.sheetRelief)+'. ':'')+(ir.warning||'')+(ir.changes?.length?' · '+ir.changes.map(x=>x.name+' → '+names[x.to]).join(', '):''):'';
  $('warnings').hidden=!(d.stale||staleRemote||['preserved','source_changed'].includes(d.reconciliation));$('warnings').textContent=staleRemote?'A newer lineup or roster is available. Discard unsaved edits and refresh before continuing.':d.reconciliation==='preserved'?'Saved lineup retained after the latest source update. Continue editing.':d.reconciliation==='source_changed'?'Roster or positions changed; the latest ESPN slots are shown. Review them before saving.':d.stale?'Reconciliation unavailable; refresh after installing V18.1 or reset to ESPN.':'';
  const pmap=new Map(d.players.map(p=>[p.id,p]));
  for(const id of ['starters','bench','ir'])$(id).replaceChildren();
@@ -75,7 +77,7 @@ async function load(force=false){
  loading=true;lastLoad=Date.now();const tick=++epoch;if(d)setButtons();
  try{
   const {data:{session}={},error}=await client.auth.getSession();if(tick!==epoch)return;
-  if(error||!session){if(isRate(error))throw error;gate('Please sign in to Dynasty Elite in this tab.');return}
+  if(error||!session){if(isRate(error))throw error;gate('Please sign in to Dynasty Elite on this device.');return}
   const result=await client.rpc('de_v176_lineup',{p_team:requested});if(tick!==epoch)return;
   if(result.error){if(isRate(result.error))throw result.error;gate(result.error.code==='42501'?'Active league membership required.':'Lineup manager unavailable. Check V17.6 database installation.');return}
   const next=result.data;if(!next||!Array.isArray(next.players)||!Array.isArray(next.slots)||!Array.isArray(next.teams)){gate('Invalid lineup response. Refresh later.');return}
@@ -90,26 +92,26 @@ async function load(force=false){
 }
 async function save(action){
  if(!d?.canEdit||busy||staleRemote||Date.now()<backoff||action==='save'&&(!usable(d)||!dirty()||!validate(d.players,draft,d.slots)))return;
- if(!window.confirm(action==='reset'?'Reset the saved rehearsal to the latest ESPN snapshot? This does not change ESPN.':'Save this rehearsal lineup for league members to view? Official ESPN scoring and roster will not change.'))return;
+ if(!window.confirm(action==='reset'?'Reset the saved rehearsal to the latest ESPN snapshot? This does not change ESPN.':'Save this rehearsal lineup? IR slots will automatically optimize. Official ESPN scoring and roster will not change.'))return;
  busy=true;const tick=++epoch;render();
  try{
   const result=await client.rpc('de_v176_save_lineup',{p_team:d.team,p_week:d.week,p_revision:d.revision,p_token:d.rosterToken,p_slots:action==='save'?draft:null,p_action:action});
   if(tick!==epoch)return;
   if(result.error){if(isRate(result.error)){backoff=Date.now()+120000;notify('Rate limited. Wait before retrying.','error')}else if(result.error.code==='42501'){gate('Your edit access is no longer active.')}else{notify(result.error.message||'Save rejected. Refresh before retrying.','error');staleRemote=/refresh|stale|changed/i.test(result.error.message||'');}return}
-  d=result.data;draft=d.slots.map(s=>({...s}));staleRemote=false;notify('Saved to Dynasty Elite immediately. ESPN was not changed.','good');
+  d=result.data;draft=d.slots.map(s=>({...s}));staleRemote=false;notify('Saved to Dynasty Elite immediately. ESPN was not changed.'+(d.automaticMoves?.length?' Automatic IR: '+d.automaticMoves.map(x=>x.name+' → '+names[x.to]).join(', '):''),'good');
  }catch{if(tick===epoch){staleRemote=true;notify('Save could not be confirmed. Refresh before retrying.','error')}}
  finally{busy=false;if(d)render();if(queued){queued=false;setTimeout(()=>load(false),1900)}}
 }
 $('save').onclick=()=>save('save');$('reset').onclick=()=>save('reset');$('undo').onclick=()=>{if(d){draft=d.slots.map(s=>({...s}));render();if(staleRemote)load(true)}};
 $('refresh').onclick=()=>{if(!dirty()||confirm('Discard unsaved edits and refresh?'))load(true)};
 $('teams').onchange=()=>{const next=Number($('teams').value);if(dirty()&&!confirm('Discard unsaved edits and switch teams?')){$('teams').value=String(d.team);return}requested=next;load(true)};
-$('logout').onclick=async()=>{if(dirty()&&!confirm('Discard unsaved edits and sign out?'))return;gate('Signing out…');try{const r=await client.auth.signOut({scope:'local'});gate(r.error?'Sign-out could not be confirmed. Close this tab.':'Signed out.')}catch{gate('Sign-out could not be confirmed. Close this tab.')}};
+$('logout').onclick=async()=>{if(dirty()&&!confirm('Discard unsaved edits and sign out?'))return;gate('Signing out…');try{const r=await client.auth.signOut({scope:'local'});gate(r.error?'Sign-out could not be confirmed. Retry signing out before leaving this device.':'Signed out.')}catch{gate('Sign-out could not be confirmed. Retry signing out before leaving this device.')}};
 function theme(v){document.documentElement.dataset.theme=v;$('theme').textContent=v==='light'?'Dark mode':'Light mode';try{localStorage.setItem('de176-theme',v)}catch{}}
 try{theme(localStorage.getItem('de176-theme')||'dark')}catch{theme('dark')}$('theme').onclick=()=>theme(document.documentElement.dataset.theme==='light'?'dark':'light');
 try{
  const c=window.DYNASTY_AUTH_CONFIG,u=new URL(c.url);
  if(location.protocol!=='https:'||u.protocol!=='https:'||!/^[a-z0-9-]+\.supabase\.co$/.test(u.hostname)||u.pathname!=='/'||u.search||u.hash||u.port||u.username||u.password||!/^sb_publishable_[A-Za-z0-9_-]{12,}$/.test(c.publishableKey))throw Error();
- client=window.supabase.createClient(u.origin,c.publishableKey,{auth:{storage:window.sessionStorage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{})}});
+ client=window.DESession.create(u.origin,c.publishableKey,{});
  client.auth.onAuthStateChange(event=>setTimeout(()=>{if(event==='SIGNED_OUT')gate('Signed out.');else if(event==='TOKEN_REFRESHED'&&!document.hidden&&d)load(false)},0));
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&d&&Date.now()-lastLoad>30000)load(false)});
  setInterval(()=>{if(!document.hidden&&d)load(false)},60000);load(true);

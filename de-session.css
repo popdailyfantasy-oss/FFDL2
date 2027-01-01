@@ -1,0 +1,4 @@
+#login .de-session-choice{display:flex;gap:10px;align-items:center;min-height:44px}
+#login .de-session-choice input{width:20px;height:20px;margin:0;flex:none;accent-color:#d6b76e}
+#login #session-description{margin:0 0 9px;line-height:1.45}
+@media(display-mode:standalone){body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}

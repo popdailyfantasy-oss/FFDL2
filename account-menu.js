@@ -98,9 +98,7 @@ async function refresh(force=false){
 const c=validConfig(window.DYNASTY_AUTH_CONFIG);
 if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(null,'unavailable');return}
 try{
- const storage=window.sessionStorage;
- storage.setItem('de172-probe','1');storage.removeItem('de172-probe');
- client=window.supabase.createClient(c.url,c.key,{auth:{storage,storageKey:'dynasty-elite-v171-auth',persistSession:true,autoRefreshToken:false,detectSessionInUrl:false,flowType:'implicit'},global:{...(window.DEAuthGuard?{fetch:window.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v183-site'}}});
+ client=window.DESession.create(c.url,c.key,{});
 }catch{publish(null,'unavailable');return}
 if(window.DEInlineTeam){window.DEInlineTeam.connect({
  read:team=>client.rpc('de_v1762_team',{p_team:team}),
@@ -125,7 +123,7 @@ client.auth.onAuthStateChange((event,session)=>{
 $('de-sign-out').onclick=async()=>{
  const b=$('de-sign-out');b.disabled=true;signingOut=true;version++;scheduled=false;publish(null,'blocked');
  try{const {error}=await client.auth.signOut({scope:'local'});if(error)throw error;version++;publish(null,'signedout');toggle(false)}
- catch{status.textContent='Sign-out could not be confirmed. Retry or close this tab.'}
+ catch{status.textContent='Sign-out could not be confirmed. Retry signing out before leaving this device.'}
  finally{signingOut=false;b.disabled=false}
 };
 window.addEventListener('de-refresh-roster',()=>void refresh(true));

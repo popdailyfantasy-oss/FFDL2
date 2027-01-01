@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Dynasty Elite | Settlement rehearsal</title><link rel="icon" href="dynasty-logo.png"><link rel="stylesheet" href="settlement.css?v=18.2">
-<script defer src="auth-pilot/config.js?v=17.2"></script><script defer src="auth-guard.js?v=17.6.1"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script defer src="settlement.js?v=18.4"></script>
+<script defer src="auth-pilot/config.js?v=17.2"></script><script defer src="auth-guard.js?v=18.5"></script><script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script defer src="de-session.js?v=18.5"></script><script defer src="settlement.js?v=18.5"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171717">
+<link rel="apple-touch-icon" href="de-app-192.png">
+<link rel="stylesheet" href="de-session.css?v=18.5">
 </head><body><header><a href="./#news"><img src="dynasty-logo.png" alt="Dynasty Elite home"></a><div><h1>DYNASTY ELITE</h1><p>Commissioner · Settlement rehearsal</p></div><a class="back" href="./">Return to site</a></header>
 <main><section class="panel"><h2>Transaction settlement</h2><p>Simulate a batch of existing pending requests in the exact order you select. Each successful move changes only the temporary roster used by later requests in this run. Failed claims do not drop players.</p><p class="warning">Rehearsal only. No official awards, no automatic winner selection, no ESPN or sheet changes. Actual free-agent eligibility, veteran minimums and game locks are not yet verified.</p>
 <p id="status" role="status" aria-live="polite">Checking commissioner access…</p><button id="refresh" type="button" hidden>Refresh pending requests</button><a id="login-link" href="auth-pilot/" hidden>Sign in</a></section>

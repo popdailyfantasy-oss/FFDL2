@@ -1,16 +1,21 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Dynasty Elite | Lineup Manager</title><link rel="icon" href="dynasty-logo.png"><link rel="stylesheet" href="lineup.css?v=17.6">
-<script defer src="auth-pilot/config.js?v=17.2"></script><script defer src="auth-guard.js?v=17.6.1"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script><script defer src="lineup.js?v=18.1"></script>
-</head><body><header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Independent Lineup Manager · V18.1</p></div></div><div class="actions"><button id="theme" type="button">Light mode</button><a href="./#franchise">League headquarters</a></div></header>
+<script defer src="auth-pilot/config.js?v=17.2"></script><script defer src="auth-guard.js?v=18.5"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
+<script defer src="de-session.js?v=18.5"></script><script defer src="lineup.js?v=18.5"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#171717">
+<link rel="apple-touch-icon" href="de-app-192.png">
+<link rel="stylesheet" href="de-session.css?v=18.5">
+</head><body><header><div class="brand"><img src="dynasty-logo.png" alt="Dynasty Elite crown"><div><h1>DYNASTY ELITE</h1><p>Independent Lineup Manager · V18.2</p></div></div><div class="actions"><button id="theme" type="button">Light mode</button><a href="./#franchise">League headquarters</a></div></header>
 <main><section id="gate" class="panel"><h2>Lineup manager</h2><p id="gate-msg" aria-live="polite">Checking league access…</p><a href="auth-pilot/">Sign in / account settings</a></section>
 <div id="app" hidden>
 <div class="heading"><div><h2 id="team-title">Lineup manager</h2><p class="muted" id="lineup-info"></p></div><div class="actions"><label for="teams">Franchise</label><select id="teams"></select><button id="refresh" type="button">Refresh</button><a href="auth-pilot/">My account</a><button id="logout" type="button">Sign out</button></div></div>
 <div class="notice"><strong>Rehearsal mode</strong> · Saved lineups are visible to league members but do not change your ESPN lineup, official league scoring, roster ownership or cap relief. Game-day locks are not yet enforced. Use ESPN for official moves.</div>
 <div class="bar"><div><strong id="saved-label"></strong><small id="connection" class="muted"></small></div><div class="actions"><button id="undo" type="button">Discard unsaved edits</button><button id="reset" type="button">Reset to ESPN snapshot</button><button id="save" type="button" class="primary">Save rehearsal lineup</button></div></div>
-<p id="feedback" aria-live="polite" role="status"></p>
+<p id="ir-policy" class="muted" role="status"></p><p id="feedback" aria-live="polite" role="status"></p>
 <div id="warnings" class="panel" hidden></div>
 <div class="grid"><section class="panel"><h3>Starting lineup <small id="starter-count"></small></h3><div id="starters"></div></section><div><section class="panel"><h3>Bench <small id="bench-count"></small></h3><div id="bench"></div></section><section class="panel"><h3>Injured reserve <small id="ir-count"></small></h3><div id="ir"></div></section></div></div>
 <p class="muted">Move players using the slot selector. To move into an occupied slot, choose a player to swap with. The server validates every saved lineup. Salary, captured points and injury labels are sourced separately and do not change when you save.</p>
