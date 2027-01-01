@@ -84,7 +84,7 @@ class News:
     def publish(self, key, category, title, summary, body, source, breaking=False, kind="Report", revise=False):
         uid = "auto-"+str(self.season)+"-"+digest(key)
         a = {"id":uid,"category":category,"title":title,"summary":summary,"body":body,
-             "publishedAt":iso(self.now),"author":"FFDL II Insider","source":source,
+             "publishedAt":iso(self.now),"author":"Dynasty Elite Insider","source":source,
              "kind":kind,"status":"published","breaking":breaking}
         old=self.articles.get(uid)
         if old:
@@ -406,6 +406,96 @@ class News:
         if not roster or not all(r["status"] for r in roster.values()): return False
         self.injuries(roster,ESPN_SOURCE,iso(self.now)); return True
 
+    def scoring_highlights(self, league, box, nfl, week, period):
+        # Explicit weekly scoring only; never use matchup aggregates or projections.
+        if any(x.get("id")!=25556 or x.get("seasonId")!=self.season for x in (league,box)):
+            raise ValueError("Wrong league/season")
+        if box.get("scoringPeriodId")!=week or nfl.get("season",{}).get("year")!=self.season or nfl.get("season",{}).get("type")!=2 or nfl.get("week",{}).get("number")!=week:
+            raise ValueError("Wrong scoring week")
+        settings=league["settings"]["scheduleSettings"]
+        if week not in settings.get("matchupPeriods",{}).get(str(period),[period]): raise ValueError("Week not in matchup")
+        teams={ident(t["id"]):item_text(t.get("name")) or " ".join(filter(None,[item_text(t.get("location")),item_text(t.get("nickname"))])) for t in league["teams"]}
+        if len(teams)!=12 or not all(teams.values()): raise ValueError("Incomplete teams")
+        expected={ident(m["id"]):(ident(m["home"]["teamId"]),ident(m["away"]["teamId"])) for m in league["schedule"] if m.get("matchupPeriodId")==period and (m.get("home") or {}).get("teamId") and (m.get("away") or {}).get("teamId")}
+        eastern=ZoneInfo("America/New_York"); today=self.now.astimezone(eastern).date()
+        games={}
+        for event in nfl.get("events",[]):
+            try:
+                c=event["competitions"][0]; st=c.get("status",event.get("status",{})).get("type",{})
+                day=stamp(event["date"]).astimezone(eastern).date()
+                if day not in {today,today-timedelta(days=1)} or st.get("state") not in {"in","post"}: continue
+                for t in c["competitors"]: games[ident(t["team"]["id"])]=(day,st.get("completed") is True)
+            except (KeyError,TypeError,ValueError,IndexError): continue
+        regular=int(settings["matchupPeriodCount"])
+        for m in box["schedule"]:
+            try:
+                if m.get("matchupPeriodId")!=period: continue
+                mid=ident(m["id"]); pair=tuple(ident(m[side]["teamId"]) for side in ("home","away"))
+                if expected.get(mid)!=pair or pair[0]==pair[1]: continue
+                byday={}; seen=set()
+                for side,tid in zip(("home","away"),pair):
+                    entries=m[side]["rosterForCurrentScoringPeriod"]["entries"]
+                    if not isinstance(entries,list) or not entries: raise ValueError("Incomplete lineup")
+                    for e in entries:
+                        if e.get("lineupSlotId") not in {0,2,4,6,23}: continue
+                        q=e["playerPoolEntry"]; p=q["player"]; pid=ident(p["id"])
+                        if pid in seen: raise ValueError("Duplicate player")
+                        seen.add(pid)
+                        game=games.get(str(p.get("proTeamId")))
+                        if not game: continue
+                        pos={1:"QB",2:"RB",3:"WR",4:"TE"}.get(p.get("defaultPositionId"))
+                        if not pos or not item_text(p.get("fullName")): continue
+                        weekly=next((s for s in p.get("stats",[]) if s.get("seasonId")==self.season and s.get("scoringPeriodId")==week and s.get("statSourceId")==0 and s.get("statSplitTypeId")==1),None)
+                        try: pts=number(weekly.get("appliedTotal") if weekly is not None else q.get("appliedStatTotal"))
+                        except ValueError: continue
+                        day,done=game
+                        byday.setdefault(day,{}).setdefault(tid,[]).append((pts,p["fullName"],pos,done))
+                for day, groups in byday.items():
+                    features=[]
+                    for tid, players in groups.items():
+                        players.sort(reverse=True)
+                        qualified=[p for p in players if p[0]>=(30 if p[2]=="QB" else 25)]
+                        if len(players)>=2 and players[1][0]>=18 and players[0][0]+players[1][0]>=45:
+                            chosen=players[:2]+[p for p in qualified if p not in players[:2]]
+                            headline=f"{teams[tid]}: {chosen[0][1]} and {chosen[1][1]} combine for {chosen[0][0]+chosen[1][0]:.2f}"
+                        elif qualified:
+                            chosen=qualified; headline=f"{teams[tid]}: {chosen[0][1]} posts {chosen[0][0]:.2f}"
+                        else: continue
+                        features.append((sum(p[0] for p in chosen),headline,teams[tid],chosen))
+                    if not features: continue
+                    features.sort(reverse=True)
+                    provisional=any(not p[3] for _,_,_,chosen in features for p in chosen)
+                    title=features[0][1]+(" points so far" if provisional else " fantasy points")
+                    summary=f"Week {week} scoring highlights · {teams[pair[1]]} vs. {teams[pair[0]]} · {day.strftime('%b %d')}"
+                    body=[f"{name}: "+", ".join(f"{p[1]} ({p[0]:.2f} fantasy points"+(", live" if not p[3] else "")+")" for p in chosen)+"." for _,_,name,chosen in features]
+                    body.append("Starting-lineup fantasy points from ESPN for this scoring day. "+("Live totals are provisional and can change. " if provisional else "NFL game totals may still receive stat corrections. ")+"These highlights do not declare a fantasy matchup winner.")
+                    special=self.config.get("specialMatchups",{}).get(f"{self.season}:{period}:{mid}",{})
+                    category="Tournament" if special.get("category")=="Tournament" else "Playoffs" if period>regular else "Matchups"
+                    # Update the same story rather than generating repeated articles during games.
+                    key=["scoring-day",week,mid,str(day)]
+                    self.publish(key,category,title,summary,body,ESPN_SOURCE,False,"Scoring highlights",revise=True)
+            except (KeyError,TypeError,ValueError,IndexError): continue
+
+    def collect_highlights(self, league, offline_box=None, offline_nfl=None):
+        status=league["status"]; week=league.get("scoringPeriodId") or status.get("latestScoringPeriod")
+        if not isinstance(week,int) or not 1<=week<=18: return
+        settings=league["settings"]["scheduleSettings"]; periods=settings.get("matchupPeriods",{})
+        # Check the current and preceding NFL week for late Sunday/Monday recaps.
+        for w in ([week] if offline_box else [week,week-1]):
+            if w<1: continue
+            matches=[int(k) for k,v in periods.items() if w in v]
+            period=matches[0] if len(matches)==1 else w if not periods else None
+            if period is None: continue
+            try:
+                nfl=offline_nfl or fetch(f"https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates={self.season}&seasontype=2&week={w}")
+                if not offline_nfl:
+                    today=self.now.astimezone(ZoneInfo("America/New_York")).date()
+                    if not any(stamp(e["date"]).astimezone(ZoneInfo("America/New_York")).date() in {today,today-timedelta(days=1)} for e in nfl.get("events",[]) if e.get("date")): continue
+                box=offline_box or fetch(ESPN.format(season=self.season)+f"&scoringPeriodId={w}&matchupPeriodId={period}&view=mBoxscore&view=mLiveScoring")
+                self.scoring_highlights(league,box,nfl,w,period)
+            except Exception as exc:
+                print("Scoring highlights unavailable ("+type(exc).__name__+")",file=sys.stderr)
+
     def finish(self):
         self.archive["articles"]=sorted(self.articles.values(),key=lambda a:(a["publishedAt"],a["id"]),reverse=True)
         return self.archive,self.state
@@ -416,6 +506,8 @@ def main():
     p.add_argument("--sheet-fixture",type=Path)
     p.add_argument("--espn-fixture",type=Path)
     p.add_argument("--offline",action="store_true")
+    p.add_argument("--box-fixture",type=Path)
+    p.add_argument("--nfl-fixture",type=Path)
     p.add_argument("--now",help="ISO time for offline tests only")
     args=p.parse_args()
     if args.now and not args.offline: p.error("--now requires --offline")
@@ -433,6 +525,8 @@ def main():
                 elif args.offline: continue
                 else: data=fetch(ESPN.format(season=season))
                 espn_inj=service.espn(data)
+                if args.box_fixture and args.nfl_fixture: service.collect_highlights(data,read(args.box_fixture,{}),read(args.nfl_fixture,{}))
+                elif not args.offline: service.collect_highlights(data)
             else:
                 if args.sheet_fixture: data=read(args.sheet_fixture,{})
                 elif args.offline: continue
