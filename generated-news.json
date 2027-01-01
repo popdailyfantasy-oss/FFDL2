@@ -2,6 +2,23 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-360ee912c09e3acee21c",
+      "category": "Injuries",
+      "title": "Injury report: Carnell Tate and 1 other notable update",
+      "summary": "2 significant status changes reported today across FFDL II.",
+      "body": [
+        "Gibbs Me That Ass — Carnell Tate: questionable to out. Coverage basis: among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable).",
+        "Gibbs Me That Ass — DJ Moore: questionable to out. Coverage basis: among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable).",
+        "Only significant worsening designations are included. Status is not a diagnosis or a return timetable. Check ESPN before setting lineups."
+      ],
+      "publishedAt": "2027-01-01T19:47:40Z",
+      "author": "Dynasty Elite Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Daily injury report",
+      "status": "published",
+      "breaking": true
+    },
+    {
       "id": "auto-2026-0e1892178ef65aba73c1",
       "category": "Roster Moves",
       "title": "Around the league: roster activity",

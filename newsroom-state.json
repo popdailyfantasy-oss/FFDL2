@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2027-01-01T11:51:05Z",
+    "updated": "2027-01-01T19:36:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -379,7 +379,7 @@
         "name": "Pat Freiermuth",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9.6
       },
       "2577417": {
@@ -1223,7 +1223,7 @@
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 22
       },
       "4360761": {
@@ -1489,7 +1489,7 @@
         "name": "DJ Moore",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 23,
         "highSalary": true
       },
@@ -1505,7 +1505,7 @@
         "name": "Carnell Tate",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 26.8,
         "highSalary": true
       },
@@ -1527,7 +1527,7 @@
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 15.8
       },
       "4685555": {
@@ -1634,7 +1634,7 @@
         "name": "CeeDee Lamb",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 48,
         "highSalary": true
       },
@@ -1692,7 +1692,7 @@
         "name": "Drake London",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 42,
         "highSalary": true
       },
@@ -2332,7 +2332,7 @@
         "name": "Pat Freiermuth",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 9.6
       },
       "2577417": {
@@ -3176,7 +3176,7 @@
         "name": "Kyle Pitts Sr.",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 22
       },
       "4360761": {
@@ -3442,7 +3442,7 @@
         "name": "DJ Moore",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 23,
         "highSalary": true
       },
@@ -3458,7 +3458,7 @@
         "name": "Carnell Tate",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 26.8,
         "highSalary": true
       },
@@ -3480,7 +3480,7 @@
         "name": "Denzel Boston",
         "team": "Gibbs Me That Ass",
         "teamId": "11",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 15.8
       },
       "4685555": {
@@ -3587,7 +3587,7 @@
         "name": "CeeDee Lamb",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 48,
         "highSalary": true
       },
@@ -3645,7 +3645,7 @@
         "name": "Drake London",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 42,
         "highSalary": true
       },
@@ -3811,11 +3811,21 @@
     }
   },
   "injuryDigest": {
-    "day": "2026-12-27",
+    "day": "2027-01-01",
     "changes": {
-      "4685415": {
-        "player": "Travis Hunter",
-        "team": "RIP Dart",
+      "3915416": {
+        "player": "DJ Moore",
+        "team": "Gibbs Me That Ass",
+        "before": "QUESTIONABLE",
+        "after": "OUT",
+        "reasons": [
+          "among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable)"
+        ],
+        "source": "FFDL II live Google Sheets feed (ESPN-synced)"
+      },
+      "4871023": {
+        "player": "Carnell Tate",
+        "team": "Gibbs Me That Ass",
         "before": "QUESTIONABLE",
         "after": "OUT",
         "reasons": [
