@@ -36,10 +36,23 @@ try{pauseUntil=Number(storage.getItem('de176-auth-pause'))||0;resetUntil=Number(
 function pause(){pauseUntil=Date.now()+Math.max(120000,(root.DEAuthGuard?.remaining()||0)*1000);try{storage.setItem('de176-auth-pause',String(pauseUntil))}catch{}msg(root.DEAuthGuard?.message()||'Temporary rate limit. Wait at least two minutes; repeated attempts may prolong the block.','error')}
 function paused(reset=false){if(root.DEAuthGuard?.remaining()>0){msg(root.DEAuthGuard.message(),'error');return true}if(Date.now()<pauseUntil){msg('Temporary rate limit. Wait before trying again.','error');return true}if(reset&&Date.now()<resetUntil){msg('A reset was recently requested. Please wait at least 60 seconds and check your inbox.','error');return true}return false}
 function resetDelay(){resetUntil=Date.now()+60000;try{storage.setItem('de176-reset-pause',String(resetUntil))}catch{}}
-const client=root.supabase.createClient(config.url,config.key,{auth:{persistSession:true,autoRefreshToken:false,detectSessionInUrl:true,flowType:'implicit',storage,storageKey:'dynasty-elite-v171-auth'},global:{...(root.DEAuthGuard?{fetch:root.DEAuthGuard.fetch}:{}),headers:{'X-Client-Info':'dynasty-elite-v180-pilot'}}});
+let client;
+try{client=root.DESession.create(config.url,config.key,{detectSessionInUrl:true,headers:{'X-Client-Info':'dynasty-elite-v185-pilot'}})}
+catch{setup('Authentication storage or protection is unavailable. Refresh the page or allow browser storage.');return}
+function describeMode(){
+ const temporary=root.DESession.temporary();
+ $('keep-signed-in').checked=!temporary;
+ $('session-description').textContent=temporary?'Temporary session: stays in this tab only. Sign out before leaving a shared device.':'Stay signed in on this device until you sign out or your session is revoked. Use a temporary session on shared devices.';
+ $('account-session-mode').textContent=temporary?'Temporary tab session':'Remembered on this device';
+}
+describeMode();
+$('keep-signed-in').onchange=()=>{
+ if(busy){describeMode();return}
+ try{root.DESession.switchMode(!$('keep-signed-in').checked)}catch(e){describeMode();msg(e.message||'Unable to change session mode.','error')}
+};
 const clearPasswords=()=>{for(const i of ['password','new-pass','confirm-pass'])$(i).value=''};
 function cleanCallback(){if(location.hash||location.search)history.replaceState(null,'',redirect.pathname)}
-function setBusy(v){busy=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password,#send-reset,#load-members,#member-list button'))b.disabled=v||b.dataset.unavailable==='true'}
+function setBusy(v){busy=v;$('keep-signed-in').disabled=v;for(const b of document.querySelectorAll('button[type=submit],button[data-logout],#recheck,#blocked-recheck,#change-password,#send-reset,#load-members,#member-list button'))b.disabled=v||b.dataset.unavailable==='true'}
 function clearAdmin(){adminVersion++;$('commissioner-panel').hidden=true;$('assign-form').hidden=true;$('member-list').replaceChildren();$('assign-team').replaceChildren();$('owner-uuid').value='';$('admin-status').textContent=''}
 function hideAccount(){clearNotifications();clearAdmin();activeIdentity=null;$('display-name').value=''; $('role').textContent='';$('franchise').textContent='';$('account-email').textContent='';$('membership-detail').textContent='';activeUser=null;}
 function signedOut(){membershipEpoch++;checking=false;passwordMode=false;lastUser='';lastCheck=0;hideAccount();clearPasswords();show('login')}
@@ -56,7 +69,7 @@ async function checkMembership(force=false){
    if(rateError(error)){pause();blocked('Temporary rate limit','Wait before rechecking your account.');return}
    const {data:{session}={}}=await client.auth.getSession();
    if(epoch!==membershipEpoch)return;
-   if(!session){signedOut();return}
+   if(!session){if(root.DESession.hasStoredSession()||root.DEAuthGuard?.remaining()>0){blocked('Account connection interrupted','Your saved session could not be checked. Retry when the connection is available.');return}signedOut();return}
    blocked('Identity could not be verified','Could not verify your session with the authentication server. Retry or sign out.');return;
   }
   activeUser=user;
@@ -85,7 +98,7 @@ async function checkMembership(force=false){
 function handleAuth(event,session){
  if(event==='SIGNED_OUT'){signedOut();return}
  if(!session){
-  if(event==='INITIAL_SESSION'){signedOut();if(initialLinkToken||initialLinkError){cleanCallback();msg('This email link was invalid, expired, or already used. Request a new link.','error')}}
+  if(event==='INITIAL_SESSION'){if(root.DEAuthGuard?.remaining()>0||root.DESession.hasStoredSession()){blocked('Account connection interrupted','Your saved session could not be checked. Wait for the connection to recover and recheck access.');return}signedOut();if(initialLinkToken||initialLinkError){cleanCallback();msg('This email link was invalid, expired, or already used. Request a new link.','error')}}
   return;
  }
  const invitation=!linkHandled&&initialLinkType==='invite'&&initialLinkToken&&session.access_token===initialLinkToken;
@@ -95,6 +108,7 @@ function handleAuth(event,session){
  if(passwordMode)return;
  if(event==='INITIAL_SESSION'||event==='TOKEN_REFRESHED'||event==='USER_UPDATED'||event==='SIGNED_IN'){
   if(busy&&event==='SIGNED_IN')return;
+  if(event==='TOKEN_REFRESHED'&&activeIdentity&&session.user?.id===lastUser)return;
   if(session.user?.id===lastUser&&Date.now()-lastCheck<60000)return;
   void checkMembership();
  }
@@ -131,8 +145,8 @@ $('password-form').addEventListener('submit',async e=>{
 $('change-password').onclick=()=>{openPassword(activeUser);msg('')};
 for(const el of document.querySelectorAll('[data-logout]'))el.onclick=async()=>{
  if(busy)return;setBusy(true);membershipEpoch++;checking=false;msg('Signing out…');
- try{const {error}=await client.auth.signOut({scope:'local'});if(error){msg('Sign-out could not be confirmed. Retry, or close this tab.','error');return}signedOut();msg('Signed out.','success')}
- catch(e){msg('Sign-out could not be confirmed. Retry, or close this tab.','error')}finally{setBusy(false)}
+ try{const {error}=await client.auth.signOut({scope:'local'});if(error){msg('Sign-out could not be confirmed. Retry signing out before leaving this device.','error');return}signedOut();msg('Signed out.','success')}
+ catch(e){msg('Sign-out could not be confirmed. Retry signing out before leaving this device.','error')}finally{setBusy(false)}
 };
 for(const id of ['recheck','blocked-recheck'])$(id).onclick=()=>{msg('');void checkMembership(true)};
 
@@ -253,6 +267,7 @@ $('send-reset').onclick=async()=>{
  catch(e){if(rateError(e))pause();else msg('Reset email could not be requested. Email delivery may require setup.','error')}finally{setBusy(false)}
 };
 
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy&&!passwordMode&&!$('blocked').hidden&&root.DESession.hasStoredSession()&&Date.now()-lastCheck>60000&&!root.DEAuthGuard?.remaining())void checkMembership()});
 if(root.DEAuthGuard){const updateGuard=()=>{$('guard-status').textContent=root.DEAuthGuard.message()};updateGuard();setInterval(updateGuard,1000)}
 // If SDK never emits initial session (e.g. interrupted connection), display recovery path.
 setTimeout(()=>{if(!$('loading').hidden&&!checking){void checkMembership(true)}},4000);

@@ -2,31 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none';">
 <title>Dynasty Elite | Owner Login</title>
 <link rel="icon" href="dynasty-logo.png" type="image/png">
 <link rel="stylesheet" href="auth.css?v=18.0">
 <script defer src="config.js?v=17.2"></script>
-<script defer src="../auth-guard.js?v=17.6.1"></script>
+<script defer src="../auth-guard.js?v=18.5"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
-<script defer src="auth.js?v=18.3"></script>
+<script defer src="../de-session.js?v=18.5"></script>
+<script defer src="auth.js?v=18.5"></script>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#171717">
+<link rel="apple-touch-icon" href="../de-app-192.png">
+<link rel="stylesheet" href="../de-session.css?v=18.5">
 </head>
 <body>
-<header><div class="brand"><a href="../#news" class="brand-home" aria-label="Dynasty Elite Insider home"><img src="dynasty-logo.png" alt="Dynasty Elite crown"></a><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V18.3</p></div></div><a href="../">Return to league site</a></header>
+<header><div class="brand"><a href="../#news" class="brand-home" aria-label="Dynasty Elite Insider home"><img src="dynasty-logo.png" alt="Dynasty Elite crown"></a><div><h1>DYNASTY ELITE</h1><p>Owner accounts · V18.5</p></div></div><a href="../">Return to league site</a></header>
 <main>
 <section id="loading" class="panel" aria-live="polite"><h2>Connecting to Dynasty Elite</h2><p>Checking account session…</p></section>
 <section id="setup" class="panel" hidden><h2>Connection not ready</h2><p id="setup-message"></p><p class="muted">Dynasty Elite accounts are unavailable until configuration is ready. You can still browse the league site.</p></section>
 <section id="login" class="panel" hidden>
 <h2>Welcome back</h2><p class="muted">Sign in with your Dynasty Elite account. League access is invitation-only.</p>
 <form id="login-form">
+<label class="de-session-choice"><input type="checkbox" id="keep-signed-in" checked> Keep me signed in on this device</label>
+<p id="session-description" class="muted small">Choose before entering credentials.</p>
 <label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="username" required>
 <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required>
 <button class="primary" type="submit">Sign in</button>
 </form>
 <button class="link" id="forgot" type="button">Forgot password?</button>
-<p class="muted small">Your session stays signed in when you refresh this tab. Close the tab or sign out on a shared device.</p>
+<p class="muted small">Change this option before entering your email and password; the page reloads to use the selected storage mode. Always sign out on shared devices.</p>
 </section>
 <section id="reset" class="panel" hidden><h2>Reset your password</h2><p class="muted">We'll request a secure email link to choose a new password.</p>
 <form id="reset-form"><label for="reset-email">Email address</label><input id="reset-email" name="email" type="email" autocomplete="email" required><button class="primary" type="submit">Request reset link</button></form>
@@ -41,7 +48,7 @@
 <div class="tiles"><div><span class="muted">Identity</span><strong>Verified</strong></div><div><span class="muted">Membership</span><strong>Active</strong></div></div>
 <p id="membership-detail"></p>
 <p class="notice">Your account controls your Dynasty Elite franchise identity. ESPN and the league sheet still supply official lineups, contracts and moves.</p>
-<h3>Account settings</h3>
+<h3>Account settings</h3><p class="muted small">Session: <strong id="account-session-mode"></strong>. Sign out to change how this device remembers your account.</p>
 <form id="profile-form"><label for="display-name">Owner display name (optional)</label><input id="display-name" maxlength="80" autocomplete="name" placeholder="Your name"><button type="submit" class="secondary">Save display name</button></form>
 <p class="muted small">Email is shown above. Contact the commissioner to correct your account email.</p>
 <section id="notifications">
