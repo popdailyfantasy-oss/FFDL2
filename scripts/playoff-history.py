@@ -35,7 +35,7 @@ def main():
         try:
             url=f"https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{y}/segments/0/leagues/25556?view=mMatchup&view=mMatchupScore&view=mTeam&view=mSettings"
             archive["seasons"][str(y)]=project(fetch(url),y);success+=1;print(f"{y}: verified")
-        except Exception as e: print(f"{y}: unavailable ({type(e).__name__}); previous archive retained")
+        except Exception as e: print(f"{y}: unavailable ({type(e).__name__}, HTTP {getattr(e, 'code', 'unknown')}); previous archive retained")
     if success: write(path,archive)
     else: print("No historical seasons verified; archive unchanged.")
 if __name__=="__main__":main()
