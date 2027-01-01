@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2026-12-31T22:51:06Z",
+    "updated": "2027-01-01T03:36:07Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -436,7 +436,7 @@
         "name": "Emanuel Wilson",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 8.4
       },
       "4430871": {
@@ -549,13 +549,6 @@
         "teamId": "4",
         "status": "ACTIVE",
         "salary": 9.4
-      },
-      "4569559": {
-        "name": "Devaughn Vele",
-        "team": "Kashyyyk Wookiees",
-        "teamId": "4",
-        "status": "ACTIVE",
-        "salary": 10
       },
       "3046439": {
         "name": "Hunter Henry",
@@ -1177,7 +1170,7 @@
         "name": "Christian McCaffrey",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 43,
         "highSalary": true
       },
@@ -1774,6 +1767,7 @@
       "059ad4cbe8d1031ccfe2",
       "0644a4b92df29260d127",
       "0823183c99cb37737530",
+      "0c8551a2ffdbfdd26f8b",
       "0dc9206f02fd9d0d17e1",
       "0e8468a2d417bdede241",
       "0f85b23574366a48dc63",
@@ -2395,7 +2389,7 @@
         "name": "Emanuel Wilson",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 8.4
       },
       "4430871": {
@@ -2508,13 +2502,6 @@
         "teamId": "4",
         "status": "ACTIVE",
         "salary": 9.4
-      },
-      "4569559": {
-        "name": "Devaughn Vele",
-        "team": "Kashyyyk Wookiees",
-        "teamId": "4",
-        "status": "ACTIVE",
-        "salary": 10
       },
       "3046439": {
         "name": "Hunter Henry",
@@ -3136,7 +3123,7 @@
         "name": "Christian McCaffrey",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "QUESTIONABLE",
+        "status": "DOUBTFUL",
         "salary": 43,
         "highSalary": true
       },
@@ -3819,7 +3806,8 @@
     "changes": {
       "519f75a80173cfdf9476": "Ladd Zeppelin — Alvin Kamara: added to roster.",
       "61047c9d5e8e240717bc": "Ladd Zeppelin — Jahan Dotson: added to roster.",
-      "b4f55266cf6dc41e8f33": "Ladd Zeppelin — AJ Barner: added to roster."
+      "b4f55266cf6dc41e8f33": "Ladd Zeppelin — AJ Barner: added to roster.",
+      "a540cb18c96c43dd16d5": "Kashyyyk Wookiees — Devaughn Vele: no longer on roster."
     }
   },
   "injuryDigest": {

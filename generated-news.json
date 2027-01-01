@@ -5,11 +5,12 @@
       "id": "auto-2026-0e1892178ef65aba73c1",
       "category": "Roster Moves",
       "title": "Around the league: roster activity",
-      "summary": "3 roster entries or departures recorded today.",
+      "summary": "4 roster entries or departures recorded today.",
       "body": [
         "Ladd Zeppelin — Alvin Kamara: added to roster.",
         "Ladd Zeppelin — Jahan Dotson: added to roster.",
         "Ladd Zeppelin — AJ Barner: added to roster.",
+        "Kashyyyk Wookiees — Devaughn Vele: no longer on roster.",
         "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
       ],
       "publishedAt": "2026-12-31T17:30:21Z",
@@ -623,5 +624,5 @@
   "lastSuccessfulSources": [
     "Sheet"
   ],
-  "checkedDate": "2026-12-31"
+  "checkedDate": "2027-01-01"
 }
