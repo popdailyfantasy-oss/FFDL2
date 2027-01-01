@@ -17,7 +17,7 @@ function move(players,slots,id,to,swap=null){
 if(typeof module==='object'&&module.exports){module.exports={counts,eligible,valid,move};return}
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n};
 const opt=(v,t)=>{const n=el('option',t);n.value=String(v);return n}, money=x=>typeof x==='number'?'$'+x.toFixed(2):'—', stat=x=>typeof x==='number'?x.toFixed(2):'—';
-let api=null,identity=null,unsub=null,cache=new Map(),inflight=new Map(),epoch=0,busy=false,blockCache=null,blockFlight=null,notice='',bad=false,remoteTimer=null;
+let mobileFull=false,api=null,identity=null,unsub=null,cache=new Map(),inflight=new Map(),epoch=0,busy=false,blockCache=null,blockFlight=null,notice='',bad=false,remoteTimer=null;
 const teamNode=()=>document.querySelector('[data-de-inline-team]'),blockNode=()=>$('de-pilot-trade-block');
 function message(text,error=false){notice=text;bad=error;const n=$('de-inline-feedback');if(n){n.textContent=text;n.className=error?'de-inline-error':'de-inline-success'}}
 function connect(bridge){api=bridge;mount()}
@@ -51,8 +51,10 @@ const showTeam=(n,data)=>{
  const irCount=data.slots.filter(s=>s.slot===21&&!eligible(pmap.get(s.id),21)).length;
  if(irCount)issues.push(irCount+' IR-ineligible player'+(irCount===1?' remains':'s remain')+' in IR');
  if(Number.isFinite(data.capAvailable)&&data.capAvailable<0)issues.push(money(-data.capAvailable)+' over cap (official sheet)');
+ const ir=data.irOptimization;
+ const irInfo=ir?el('p','Automatic IR · highest-salary eligible bench/IR players. '+(Number.isFinite(ir.irSalary)?'Eligible IR slot salary: '+money(ir.irSalary)+'. ':'')+(Number.isFinite(ir.sheetRelief)?'Official sheet relief: '+money(ir.sheetRelief)+'. ':'')+(Number.isFinite(ir.topTwoEligible)&&ir.irSalary!==ir.topTwoEligible?'Top-two eligible roster total: '+money(ir.topTwoEligible)+' (may include a starter). ':'')+(ir.warning||'')+' '+(ir.changes?.length?'Automatic moves: '+ir.changes.map(x=>x.name+' → '+names[x.to]).join(', '):''),'muted'):null;
  const compliance=issues.length?el('p','Review: '+issues.join(' · '),'de-inline-warning'):null;
- const scroll=el('div',null,'scroll de-inline-scroll');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Roster lineup and trade block');
+ const scroll=el('div',null,'scroll de-inline-scroll'+(mobileFull?' de-mobile-full':''));const view=button(mobileFull?'Compact view':'Full stats',()=>{mobileFull=!mobileFull;scroll.className='scroll de-inline-scroll'+(mobileFull?' de-mobile-full':'');view.textContent=mobileFull?'Compact view':'Full stats';view.setAttribute('aria-pressed',String(mobileFull))});view.className+=' de-mobile-toggle';view.setAttribute('aria-pressed',String(mobileFull));actions.append(view);scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Roster lineup and trade block');
  const table=el('table'),thead=el('thead'),hr=el('tr');
  const heads=['Slot','Player','Salary','Years','Injury','Tag','Proj.','FPTS','IR relief','Move / swap','Trade block'];
  for(const h of heads){const th=el('th',h);th.scope='col';hr.append(th)}thead.append(hr);table.append(thead);
@@ -62,8 +64,8 @@ const showTeam=(n,data)=>{
   const ps=data.slots.filter(s=>s.slot===slot).map(s=>pmap.get(s.id)).filter(Boolean);
   for(let j=0;j<counts[slot];j++){
    const p=ps[j],tr=el('tr',null,p?'':'empty-lineup');tr.append(el('td',names[slot]));
-   if(!p){tr.append(el('td','Empty'));for(let k=2;k<heads.length;k++)tr.append(el('td','—'));body.append(tr);continue}
-   const pc=el('td'),link=el('a',p.name,'de-inline-player');link.href='https://www.espn.com/nfl/player/_/id/'+p.id;link.target='_blank';link.rel='noopener';pc.append(link,el('small',p.position+(p.officialSlot!==slot?' · ESPN '+names[p.officialSlot]:''),'muted'));if(slot===21&&!eligible(p,21))pc.append(el('small','No longer IR eligible · move out','de-inline-warning'));tr.append(pc);
+   if(!p){const empty=el('td','Empty');empty.append(el('small',names[slot],'de-mobile-summary'));tr.append(empty);for(let k=2;k<heads.length;k++)tr.append(el('td','—'));body.append(tr);continue}
+   const pc=el('td'),link=el('a',p.name,'de-inline-player');link.href='https://www.espn.com/nfl/player/_/id/'+p.id;link.target='_blank';link.rel='noopener';pc.append(link,el('small',p.position+(p.officialSlot!==slot?' · ESPN '+names[p.officialSlot]:''),'muted'));if(slot===21&&!eligible(p,21))pc.append(el('small','No longer IR eligible · move out','de-inline-warning'));pc.append(el('small',names[slot]+' · '+money(p.salary)+' · '+(p.years??'—')+' yr · '+(p.injury||'—')+' · '+(p.tag||'—'),'de-mobile-summary'),el('small','Proj '+stat(p.projection)+' · FPTS '+stat(p.points)+(p.relief>0?' · IR relief '+money(p.relief):''),'de-mobile-summary'));tr.append(pc);
    for(const x of [money(p.salary),p.years??'—',p.injury||'—',p.tag||'—',stat(p.projection),stat(p.points),p.relief>0?money(p.relief):'—'])tr.append(el('td',x));
    const mc=el('td');
    if(editable&&usable(data)){
@@ -88,7 +90,7 @@ const showTeam=(n,data)=>{
    body.append(tr);
   }
  }
- table.append(body);scroll.append(table);n.replaceChildren(bar,note,...(mismatch?[mismatch]:[]),...(warning?[warning]:[]),...(compliance?[compliance]:[]),msg,scroll);
+ table.append(body);scroll.append(table);n.replaceChildren(bar,note,...(mismatch?[mismatch]:[]),...(warning?[warning]:[]),...(compliance?[compliance]:[]),...(irInfo?[irInfo]:[]),msg,scroll);
 };
 function showBlock(n,data){
  if(!n)return;const title=el('h3','Standalone trade block'),note=el('p','Shared rehearsal preferences from current rosters. Official Google Sheet trade block flags are not changed.','muted'),r=el('div',null,'de-inline-actions');
@@ -123,7 +125,7 @@ async function mutate(data,action,arg,label){
  if(busy||!identity||identity.franchiseId!==data.team||!data.canEdit)return;
  if(root.DEAuthGuard?.remaining()>0){message(root.DEAuthGuard.message(),true);return}
  if(action==='save'&&!usable(data)){message('Refresh before editing the rehearsal lineup.',true);return}
- if(action==='save'&&!root.confirm(label+' Save rehearsal only (ESPN unchanged)?'))return;
+ if(action==='save'&&!root.confirm(label+' Save rehearsal only? IR slots automatically optimize after the move (ESPN unchanged).'))return;
  if(action==='reset'&&!root.confirm('Reset the rehearsal lineup to the latest official ESPN snapshot?'))return;
  busy=true;const tick=++epoch;inflight.clear();blockFlight=null;notice='Saving…';bad=false;showTeam(teamNode(),data);
  try{
@@ -133,7 +135,7 @@ async function mutate(data,action,arg,label){
   let next=result.data;
   if(action!=='trade'){const pmap=new Map(data.players.map(p=>[p.id,p]));next={...next,players:next.players.map(p=>({...pmap.get(p.id),...p}))}}
   cache.set(data.team,{data:next,at:Date.now()});blockCache=null;
-  notice=action==='trade'?(arg.tradeBlock?'Removed from':'Added to')+' the standalone trade block.':'Rehearsal lineup saved. ESPN unchanged.';bad=false;
+  notice=action==='trade'?(arg.tradeBlock?'Removed from':'Added to')+' the standalone trade block.':'Rehearsal lineup saved. ESPN unchanged.'+(result.data.automaticMoves?.length?' Automatic IR: '+result.data.automaticMoves.map(x=>x.name+' → '+names[x.to]).join(', '):'');bad=false;
  }catch(e){if(tick===epoch){notice=errorText(e);bad=true;cache.delete(data.team)}}
  finally{if(tick===epoch){busy=false;const cur=cache.get(data.team);if(cur){showTeam(teamNode(),cur.data);if(action!=='trade')readTeam(data.team,true)}else{message(notice,bad);mount(true)}}}
 }

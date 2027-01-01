@@ -1,7 +1,7 @@
 'use strict';
 // Installable shell with an offline notice only. Never cache league data,
 // authentication callbacks, tokens, scripts, user pages, or API responses.
-const CACHE='dynasty-elite-v185-offline',OFFLINE=new URL('offline.html',self.registration.scope).href;
+const CACHE='dynasty-elite-v186-offline',OFFLINE=new URL('offline.html',self.registration.scope).href;
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.add(new Request(OFFLINE,{cache:'reload'}))));
 });
