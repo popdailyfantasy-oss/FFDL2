@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2027-01-01T19:36:05Z",
+    "updated": "2027-01-02T01:06:05Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -90,7 +90,7 @@
         "name": "Zach Charbonnet",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 20,
         "highSalary": true
       },
@@ -429,7 +429,7 @@
         "name": "Deebo Samuel Sr.",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 15
       },
       "4887558": {
@@ -627,7 +627,7 @@
         "name": "Trey McBride",
         "team": "Let Mahomies Cook",
         "teamId": "5",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 32,
         "highSalary": true
       },
@@ -1068,7 +1068,7 @@
         "name": "J.J. McCarthy",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "OUT",
+        "status": "INJURY_RESERVE",
         "salary": 7.9
       },
       "4685441": {
@@ -1120,7 +1120,7 @@
         "name": "Mike Washington Jr.",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9
       },
       "4683062": {
@@ -1170,7 +1170,7 @@
         "name": "Christian McCaffrey",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "DOUBTFUL",
+        "status": "OUT",
         "salary": 43,
         "highSalary": true
       },
@@ -1331,7 +1331,7 @@
         "name": "Mike Evans",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 22,
         "highSalary": true
       },
@@ -1423,7 +1423,7 @@
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 27,
         "highSalary": true
       },
@@ -1756,7 +1756,7 @@
         "name": "Darren Waller",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9.6
       }
     },
@@ -2043,7 +2043,7 @@
         "name": "Zach Charbonnet",
         "team": "Team Hutchison",
         "teamId": "1",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 20,
         "highSalary": true
       },
@@ -2382,7 +2382,7 @@
         "name": "Deebo Samuel Sr.",
         "team": "Skwiat Riot",
         "teamId": "3",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 15
       },
       "4887558": {
@@ -2580,7 +2580,7 @@
         "name": "Trey McBride",
         "team": "Let Mahomies Cook",
         "teamId": "5",
-        "status": "QUESTIONABLE",
+        "status": "ACTIVE",
         "salary": 32,
         "highSalary": true
       },
@@ -3021,7 +3021,7 @@
         "name": "J.J. McCarthy",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "OUT",
+        "status": "INJURY_RESERVE",
         "salary": 7.9
       },
       "4685441": {
@@ -3073,7 +3073,7 @@
         "name": "Mike Washington Jr.",
         "team": "Team Gardella",
         "teamId": "8",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9
       },
       "4683062": {
@@ -3123,7 +3123,7 @@
         "name": "Christian McCaffrey",
         "team": "RIP Dart",
         "teamId": "9",
-        "status": "DOUBTFUL",
+        "status": "OUT",
         "salary": 43,
         "highSalary": true
       },
@@ -3284,7 +3284,7 @@
         "name": "Mike Evans",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 22,
         "highSalary": true
       },
@@ -3376,7 +3376,7 @@
         "name": "DeVonta Smith",
         "team": "No Regarretts",
         "teamId": "10",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 27,
         "highSalary": true
       },
@@ -3709,7 +3709,7 @@
         "name": "Darren Waller",
         "team": "Doso  Squad",
         "teamId": "12",
-        "status": "QUESTIONABLE",
+        "status": "OUT",
         "salary": 9.6
       }
     }
@@ -3826,6 +3826,36 @@
       "4871023": {
         "player": "Carnell Tate",
         "team": "Gibbs Me That Ass",
+        "before": "QUESTIONABLE",
+        "after": "OUT",
+        "reasons": [
+          "among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable)"
+        ],
+        "source": "FFDL II live Google Sheets feed (ESPN-synced)"
+      },
+      "3117251": {
+        "player": "Christian McCaffrey",
+        "team": "RIP Dart",
+        "before": "DOUBTFUL",
+        "after": "OUT",
+        "reasons": [
+          "among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable)"
+        ],
+        "source": "FFDL II live Google Sheets feed (ESPN-synced)"
+      },
+      "16737": {
+        "player": "Mike Evans",
+        "team": "No Regarretts",
+        "before": "QUESTIONABLE",
+        "after": "OUT",
+        "reasons": [
+          "among the franchise's five highest-paid contracts (salary proxy; lineup and projection unavailable)"
+        ],
+        "source": "FFDL II live Google Sheets feed (ESPN-synced)"
+      },
+      "4241478": {
+        "player": "DeVonta Smith",
+        "team": "No Regarretts",
         "before": "QUESTIONABLE",
         "after": "OUT",
         "reasons": [
