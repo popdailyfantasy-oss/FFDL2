@@ -2,6 +2,22 @@
   "schema": 1,
   "articles": [
     {
+      "id": "auto-2026-b8275fc767ba1b0dbe34",
+      "category": "Roster Moves",
+      "title": "Around the league: roster activity",
+      "summary": "1 roster entries or departures recorded today.",
+      "body": [
+        "Kashyyyk Wookiees — Matthew Stafford: no longer on roster.",
+        "These are changes between reconciled league roster snapshots. The acquisition or release method, bid and timing are not established by these changes alone."
+      ],
+      "publishedAt": "2027-01-02T07:41:55Z",
+      "author": "Dynasty Elite Insider",
+      "source": "FFDL II live Google Sheets feed (ESPN-synced)",
+      "kind": "Roster activity",
+      "status": "published",
+      "breaking": false
+    },
+    {
       "id": "auto-2026-360ee912c09e3acee21c",
       "category": "Injuries",
       "title": "Injury report: Carnell Tate and 4 other notable updates",

@@ -3,7 +3,7 @@
   "season": 2026,
   "sheet": {
     "rosterComplete": true,
-    "updated": "2027-01-02T01:06:05Z",
+    "updated": "2027-01-02T07:36:06Z",
     "roster": {
       "4426348": {
         "name": "Jayden Daniels",
@@ -528,13 +528,6 @@
         "teamId": "4",
         "status": "ACTIVE",
         "salary": 9.6
-      },
-      "12483": {
-        "name": "Matthew Stafford",
-        "team": "Kashyyyk Wookiees",
-        "teamId": "4",
-        "status": "ACTIVE",
-        "salary": 13
       },
       "4361529": {
         "name": "Isiah Pacheco",
@@ -1874,6 +1867,7 @@
       "cee5c5d0c571d06e5f22",
       "cf2b1f0c57d808afd51d",
       "d462518b92710987fb9a",
+      "d5e7653e8865fcd7f7df",
       "d7178a35c065cc3642b2",
       "d8aef02dbe4d7f6280f8",
       "d9bd6a4f17282c056980",
@@ -2481,13 +2475,6 @@
         "teamId": "4",
         "status": "ACTIVE",
         "salary": 9.6
-      },
-      "12483": {
-        "name": "Matthew Stafford",
-        "team": "Kashyyyk Wookiees",
-        "teamId": "4",
-        "status": "ACTIVE",
-        "salary": 13
       },
       "4361529": {
         "name": "Isiah Pacheco",
@@ -3802,12 +3789,9 @@
   },
   "matchupFloor": 15,
   "rosterDigest": {
-    "day": "2026-12-31",
+    "day": "2027-01-02",
     "changes": {
-      "519f75a80173cfdf9476": "Ladd Zeppelin — Alvin Kamara: added to roster.",
-      "61047c9d5e8e240717bc": "Ladd Zeppelin — Jahan Dotson: added to roster.",
-      "b4f55266cf6dc41e8f33": "Ladd Zeppelin — AJ Barner: added to roster.",
-      "a540cb18c96c43dd16d5": "Kashyyyk Wookiees — Devaughn Vele: no longer on roster."
+      "1297e6773bd5fd5fbb87": "Kashyyyk Wookiees — Matthew Stafford: no longer on roster."
     }
   },
   "injuryDigest": {
