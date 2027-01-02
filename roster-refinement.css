@@ -221,3 +221,66 @@
 .de-ticker-winner strong{color:var(--gold);}
 .de-ticker-game small{font-size:10px;color:var(--muted);line-height:1;}
 @media(max-width:640px){.de-ticker-track{grid-auto-columns:minmax(155px,44%);gap:6px;}.de-ticker-game{padding:7px 8px;}.de-ticker-head{gap:4px 8px;}.de-ticker-source{order:3;flex-basis:100%;}}
+
+/* V18.6.8: mobile-only segmented roster planner; desktop retains existing flow. */
+.de-planner,.de-plan-panel,.de-plan-accounting,.de-planner div.de-plan-desktop{display:contents}
+#dynasty-tools .de-plan-mobile{display:none}
+@media(max-width:760px), (display-mode:standalone) and (max-width:1000px){
+ #dynasty-tools .de-planner{display:block;min-width:0;max-width:100%;--de-plan-red:#e96969;--de-plan-green:#65d58b}
+ :root[data-theme="light"] #dynasty-tools .de-planner{--de-plan-red:#b4232c;--de-plan-green:#14773a}
+ #dynasty-tools .de-plan-desktop,#dynasty-tools .de-plan-accounting,#dynasty-tools .de-plan-toolbar #de-reset,#dynasty-tools .de-plan-toolbar #de-csv{display:none}
+ #dynasty-tools .de-plan-mobile{display:block}
+ #dynasty-tools .de-plan-panel{display:none}
+ #dynasty-tools [data-planner-view="roster"] [data-planner-panel="roster"],
+ #dynasty-tools [data-planner-view="rfa"] [data-planner-panel="rfa"],
+ #dynasty-tools [data-planner-view="add"] [data-planner-panel="add"],
+ #dynasty-tools [data-planner-view="details"] [data-planner-panel="details"]{display:block}
+ #dynasty-tools .de-planner .de-heading{margin:0 0 10px}
+ #dynasty-tools .de-planner .de-heading h2{font-size:23px;margin:0 0 4px}
+ #dynasty-tools .de-planner .de-heading p{font-size:12px;margin:0}
+ #dynasty-tools .de-plan-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px;margin:10px 0}
+ #dynasty-tools .de-plan-toolbar label{min-width:0;gap:4px;font-size:12px}
+ #dynasty-tools .de-plan-toolbar select{width:100%;min-width:0;min-height:44px}
+ #dynasty-tools button.de-plan-reset{color:var(--de-plan-red);border-color:var(--de-plan-red);min-height:44px;padding:8px 12px;white-space:normal}
+ #dynasty-tools .de-plan-summary{background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:10px 8px;margin:10px 0 4px}
+ .de-plan-cap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;text-align:center;align-items:center}
+ .de-plan-cap-grid>div{min-width:0;padding:2px 4px}
+ .de-plan-cap-grid>div+div{border-left:1px solid var(--border)}
+ .de-plan-cap-grid small{display:block;font-size:11px;color:var(--muted);line-height:1.15}
+ .de-plan-cap-grid strong{display:block;font-size:clamp(15px,4.4vw,21px);color:var(--gold);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;margin-top:4px}
+ .de-plan-counts{display:flex;justify-content:space-around;flex-wrap:wrap;gap:5px;font-size:12px;padding-top:8px;margin-top:8px;border-top:1px solid var(--border)}
+ .de-plan-provisional,.de-plan-source,.de-plan-flash{font-size:12px;line-height:1.4;color:var(--muted);margin:5px 0 10px;overflow-wrap:anywhere}
+ .de-plan-alert{color:var(--de-plan-red);font-weight:600}
+ #dynasty-tools .de-plan-flash:empty{display:none}
+ #dynasty-tools .de-plan-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border:1px solid var(--border);background:var(--panel);border-radius:8px;margin:12px 0 15px}
+ #dynasty-tools .de-plan-tabs button{min-width:0;width:100%;min-height:44px;font-weight:600;font-size:13px;padding:6px 2px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--text);}
+ #dynasty-tools .de-plan-tabs button.active{color:#111;background:#d6b76e;border-color:#d6b76e}
+ #dynasty-tools .de-plan-panel h3{margin:10px 0 9px;font-size:18px;line-height:1.25}
+ #dynasty-tools .de-plan-player-list{display:grid;gap:6px}
+ .de-plan-player,.de-plan-pick{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px;min-width:0}
+ .de-plan-player-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ .de-plan-player-top strong{display:block;font-size:15px;overflow-wrap:anywhere}
+ .de-plan-player-top small{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+ .de-plan-player-top small.de-plan-player-source{font-size:11px}
+ #dynasty-tools button.de-plan-menu{min-width:44px;min-height:44px;font-size:21px;padding:3px 8px;color:var(--gold)}
+ .de-plan-player-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:9px}
+ .de-plan-player-actions[hidden]{display:none!important}
+ .de-plan-player-actions.de-plan-rfa-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #dynasty-tools .de-plan-player-actions button{width:100%;min-width:0;min-height:44px;font-size:13px;line-height:1.2;padding:6px 3px;white-space:normal;overflow-wrap:anywhere;font-weight:600}
+ #dynasty-tools .de-plan-player-actions button[data-remove]{color:var(--de-plan-red);border-color:var(--de-plan-red)}
+ #dynasty-tools .de-plan-player-actions button[data-retain]{color:var(--de-plan-green);border-color:var(--de-plan-green)}
+ #dynasty-tools #de-add,#dynasty-tools #de-min{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px;min-width:0}
+ #dynasty-tools #de-add label:first-child,#dynasty-tools #de-add label:last-of-type,#dynasty-tools #de-add button,#dynasty-tools #de-min button{grid-column:1/-1}
+ #dynasty-tools #de-add label,#dynasty-tools #de-min label{min-width:0}
+ #dynasty-tools #de-add input,#dynasty-tools #de-add select,#dynasty-tools #de-min input{width:100%;min-width:0;min-height:44px;box-sizing:border-box}
+ #dynasty-tools #de-add button,#dynasty-tools #de-min button,#dynasty-tools .de-plan-management button{min-height:44px;width:100%;white-space:normal}
+ #dynasty-tools #de-add button{color:#111;background:#d6b76e;border-color:#d6b76e}
+ #dynasty-tools .de-plan-panel .de-split{grid-template-columns:minmax(0,1fr);gap:8px}
+ #dynasty-tools .de-plan-panel .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #dynasty-tools .de-plan-panel .card{min-width:0;overflow-wrap:anywhere}
+ #dynasty-tools .de-plan-picks{display:grid;gap:6px}
+ .de-plan-pick{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center;font-size:12px;overflow-wrap:anywhere}
+ .de-plan-pick span{grid-column:1/-1;color:var(--muted)}
+ .de-plan-pick small{grid-column:2;grid-row:1;color:var(--muted)}
+ .de-plan-management{margin-top:12px}
+}
