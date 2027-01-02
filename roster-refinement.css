@@ -284,3 +284,28 @@
  .de-plan-pick small{grid-column:2;grid-row:1;color:var(--muted)}
  .de-plan-management{margin-top:12px}
 }
+
+/* V18.6.9: owned rookie picks are scenario assets, not league transactions. */
+.de-plan-draft{margin:16px 0 22px;min-width:0}
+.de-plan-draft-note{font-size:12px;margin:4px 0 10px;overflow-wrap:anywhere}
+.de-plan-draft-list{display:grid;gap:8px;min-width:0}
+.de-plan-draft-card{border:1px solid var(--border);border-radius:8px;background:var(--panel);padding:12px;min-width:0}
+.de-plan-draft-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
+.de-plan-draft-head>div{min-width:0;overflow-wrap:anywhere}
+.de-plan-draft-head strong,.de-plan-draft-head small{display:block}
+.de-plan-draft-head small{color:var(--muted);font-size:12px}
+#dynasty-tools .de-plan-sign-rookie{color:#65d58b;border-color:#65d58b;font-weight:600;min-height:44px;flex-shrink:0;white-space:normal}
+:root[data-theme="light"] #dynasty-tools .de-plan-sign-rookie{color:#14773a;border-color:#14773a}
+.de-plan-rookie-form[hidden]{display:none!important}
+.de-plan-rookie-form{border-top:1px solid var(--border);padding-top:12px;margin-bottom:0}
+@media(max-width:760px), (display-mode:standalone) and (max-width:1000px){
+ #dynasty-tools .de-plan-draft-card{padding:10px}
+ #dynasty-tools .de-plan-draft-head{gap:6px;align-items:center}
+ #dynasty-tools .de-plan-draft-head button{max-width:43%;min-width:0;font-size:13px;padding:7px 9px}
+ #dynasty-tools .de-plan-rookie-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
+ #dynasty-tools .de-plan-rookie-form label{min-width:0;font-size:12px;gap:4px}
+ #dynasty-tools .de-plan-rookie-form label:first-child,#dynasty-tools .de-plan-rookie-form button{grid-column:1/-1}
+ #dynasty-tools .de-plan-rookie-form input,#dynasty-tools .de-plan-rookie-form select{width:100%;min-width:0;min-height:44px;box-sizing:border-box}
+ #dynasty-tools .de-plan-rookie-form button{width:100%}
+ #dynasty-tools #de-add label:last-of-type{grid-column:auto}
+}
