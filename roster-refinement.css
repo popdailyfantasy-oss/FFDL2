@@ -180,3 +180,27 @@
 :root[data-theme="light"] .de-roster-game small.de-oprk-tough{color:#b4232c}
 :root[data-theme="light"] .de-roster-game small.de-oprk-favorable{color:#147a40}
 :root[data-theme="light"] .de-roster-game small.de-oprk-neutral{color:#5d6269}
+
+/* V18.6.6 — semantic action colors; keep layout and click handlers intact. */
+:root {
+ --de-action-red:#e96969;
+ --de-action-cyan:#54d9e9;
+ --de-action-gold:#d6b76e;
+}
+:root[data-theme="light"] {
+ --de-action-red:#b4232c;
+ --de-action-cyan:#126b77;
+ --de-action-gold:#795a1b;
+}
+:root #dynasty-tools button#de-close {
+ color:var(--de-action-red);border-color:var(--de-action-red);
+}
+:root #dynasty-tools button#de-profile-trade,
+:root .de-player-actions-body button.de-tb-action {
+ color:var(--de-action-cyan);border-color:var(--de-action-cyan);
+}
+:root #dynasty-tools button#de-watch-selected,
+:root #dynasty-tools button[data-watch],
+:root #dynasty-tools button#de-watch-retry {
+ color:var(--de-action-gold);border-color:var(--de-action-gold);
+}
