@@ -172,3 +172,11 @@
 .de-player-news-dialog::backdrop{background:#0009}
 .de-player-news-dialog button{display:block;margin-top:15px}
 .de-watchlist-notice{padding:10px 0}
+
+/* Positional opponent rank; keep existing placement and font dimensions. */
+.de-roster-game small.de-oprk-tough{color:#e96969}
+.de-roster-game small.de-oprk-favorable{color:#55c982}
+.de-roster-game small.de-oprk-neutral{color:#a9a9a9}
+:root[data-theme="light"] .de-roster-game small.de-oprk-tough{color:#b4232c}
+:root[data-theme="light"] .de-roster-game small.de-oprk-favorable{color:#147a40}
+:root[data-theme="light"] .de-roster-game small.de-oprk-neutral{color:#5d6269}
