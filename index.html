@@ -98,9 +98,10 @@ iframe{display:block;max-width:100%;background:#151515}
 <script defer src="de-app.js?v=18.5"></script>
 <link rel="stylesheet" href="de-session.css?v=18.5">
 <link rel="stylesheet" href="mobile-tables.css?v=18.6">
+<link rel="stylesheet" href="roster-refinement.css?v=18.6.1">
 </head>
 <body>
-<header class="league-brand-header"><a class="league-brand-home" href="#news" aria-label="Dynasty Elite Insider home"><img class="league-brand-logo" src="dynasty-logo.png?v=18.6" alt="Dynasty Elite crown logo" width="104" height="104"></a><div class="league-brand-copy"><h1>Dynasty Elite</h1><p>Fantasy Football · 2026 Season · League Headquarters / V18.6 Beta</p><small id="status" role="status">Loading league data…</small><small id="de-owner-header" role="status"></small><small id="sessionHeader" role="status">ESPN connection not checked</small></div><div class="de-header-actions"><button type="button" id="de-install-app" hidden>Install app</button><a id="de-alert-link" href="compliance.html" hidden>Notifications</a><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><div id="de-account-control"><button type="button" id="de-account-toggle" aria-expanded="false" aria-controls="de-account-menu">Sign in ▾</button><div id="de-account-menu" hidden><small id="de-account-status" role="status">Checking account…</small><a id="de-sign-in" href="auth-pilot/">Sign in</a><a id="de-account-link" href="auth-pilot/" hidden>My account / settings</a><a id="de-notifications-link" href="auth-pilot/?view=notifications" hidden>Notification preferences</a><button id="de-my-franchise" type="button" hidden>My franchise</button><a id="de-lineup-link" href="lineup.html" hidden>Standalone lineup backup</a><a id="de-password-link" href="auth-pilot/?view=password" hidden>Change password</a><a id="de-commissioner-link" href="commissioner.html" hidden>Commissioner Center</a><a id="de-settlement-link" href="settlement.html" hidden>Settlement rehearsal</a><button id="de-sign-out" type="button" hidden>Sign out</button></div></div></div></header>
+<header class="league-brand-header"><a class="league-brand-home" href="#news" aria-label="Dynasty Elite Insider home"><img class="league-brand-logo" src="dynasty-logo.png?v=18.6" alt="Dynasty Elite crown logo" width="104" height="104"></a><div class="league-brand-copy"><h1>Dynasty Elite</h1><p>Fantasy Football · 2026 Season · League Headquarters / V18.6.1 Beta</p><small id="status" role="status">Loading league data…</small><small id="de-owner-header" role="status"></small><small id="sessionHeader" role="status">ESPN connection not checked</small></div><div class="de-header-actions"><button type="button" id="de-install-app" hidden>Install app</button><a id="de-alert-link" href="compliance.html" hidden>Notifications</a><button type="button" class="theme-toggle" data-theme-toggle>Light mode</button><div id="de-account-control"><button type="button" id="de-account-toggle" aria-expanded="false" aria-controls="de-account-menu">Sign in ▾</button><div id="de-account-menu" hidden><small id="de-account-status" role="status">Checking account…</small><a id="de-sign-in" href="auth-pilot/">Sign in</a><a id="de-account-link" href="auth-pilot/" hidden>My account / settings</a><a id="de-notifications-link" href="auth-pilot/?view=notifications" hidden>Notification preferences</a><button id="de-my-franchise" type="button" hidden>My franchise</button><a id="de-lineup-link" href="lineup.html" hidden>Standalone lineup backup</a><a id="de-password-link" href="auth-pilot/?view=password" hidden>Change password</a><a id="de-commissioner-link" href="commissioner.html" hidden>Commissioner Center</a><a id="de-settlement-link" href="settlement.html" hidden>Settlement rehearsal</a><button id="de-sign-out" type="button" hidden>Sign out</button></div></div></div></header>
 <section id="de-install-panel" aria-label="Install Dynasty Elite" hidden><div><strong>Install Dynasty Elite</strong><p id="de-install-instructions"></p><p class="small">Use your existing account. Your first launch from the home screen may require sign-in.</p></div><button type="button" id="de-install-close">Close</button></section>
 <nav id="nav" class="primary" aria-label="Main sections"></nav>
 <nav id="contextnav" aria-label="Section pages" hidden></nav>
@@ -122,9 +123,9 @@ const sections=[
   {title:'Dynasty Elite Insider',views:[['League News','Newsroom','news']]},
   {title:'My Team',views:[['My Franchise','Franchise overview','franchise'],['Franchise Planner','Roster planner','planner']]},
   {title:'League Central',views:[['League Central','Standings','standings'],['Opposing Teams','Opposing Teams','opposing-teams'],['Matchup Center','Matchups','matchups'],['Playoff Center','Playoffs','playoffs'],['Awards & History','Awards & History','awards'],['Salary Cap','Salary cap','salary-cap'],['League Calendar','Calendar','calendar'],['Compliance Center','Compliance','compliance'],['Rules','Rules','rules']]},
-  {title:'Players',views:[['Player Database','Add players','players'],['Player Research','Player research','research'],['Transaction Requests','Pending moves','transaction-requests'],['Transactions','Transaction history','transactions']]},
+  {title:'Players',views:[['Player Database','Add players','players'],['Player Research','All players & research','research'],['Transaction Requests','My claims','transaction-requests'],['Waiver Priority','Waiver priority','waiver-priority'],['Transactions','Transaction history','transactions']]},
   {title:'Trades',views:[['Trade Center','Trade proposals','trade-center'],['Trade Block','Trade block','trade-block'],['Trade Calculator','Trade calculator','trade-calculator']]},
-  {title:'Draft & Offseason',views:[['Offseason Headquarters','Offseason HQ','offseason'],['Annual Valuations','Valuation preview','annual-valuations'],['Opponent Buying Power','Buying power','buying-power'],['Free Agency','Free agency','free-agency'],['Rookie Draft Center','Rookie draft center','rookie-draft'],['Draft & Archives','Draft history','draft']]}
+  {title:'Draft & Offseason',views:[['Offseason Headquarters','Offseason HQ','offseason'],['Annual Valuations','Valuation preview','annual-valuations'],['Opponent Buying Power','Buying power','buying-power'],['Free Agency','Free agency','free-agency'],['Rookie Draft Center','Rookie draft center','rookie-draft'],['Rookie Research','Rookie research','rookie-research'],['Draft & Archives','Draft history','draft']]}
 ];
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -215,7 +216,7 @@ let availMode='available',positionFilter='',playerSort='points',playerPool=[],po
 const fmtStat=x=>typeof x==='number'&&Number.isFinite(x)?x.toFixed(2):'—';
 function option(value,label,chosen){return '<option value="'+esc(value)+'" '+(value===chosen?'selected':'')+'>'+esc(label)+'</option>'}
 function playersView(){
- return '<div class="card manager-card"><div><h3>Add players</h3><p>Click Add beside any available player to submit a rehearsal waiver claim. Official claims still go through ESPN.</p><p id="bridgeStatus" role="status"></p><p id="de-quick-claim-status" role="status" aria-live="polite"></p></div><div class="manager-actions"><a class="action-link" href="#transaction-requests">Pending moves</a><a class="action-link" id="espn-add-link" href="'+addURL()+'" target="_blank" rel="noopener">Open ESPN Add Players</a></div></div>'
+ return '<div class="card manager-card"><div><h3>Add players</h3><p>Click Add beside any available player to submit a rehearsal waiver claim. Official claims still go through ESPN.</p><p id="bridgeStatus" role="status"></p><p id="de-quick-claim-status" role="status" aria-live="polite"></p></div><div class="manager-actions"><a class="action-link" href="#transaction-requests">My claims</a><a class="action-link" id="espn-add-link" href="'+addURL()+'" target="_blank" rel="noopener">Open ESPN Add Players</a></div></div>'
  +'<div class="player-controls"><label for="availability">Player pool <select id="availability">'+[['available','Available players'],['rostered','Rostered players'],['all','All players']].map(([v,l])=>option(v,l,availMode)).join('')+'</select></label>'
  +'<label for="position-filter">Position <select id="position-filter">'+[['','All positions'],['QB','QB'],['RB','RB'],['WR','WR'],['TE','TE']].map(([v,l])=>option(v,l,positionFilter)).join('')+'</select></label>'
  +'<label for="player-sort">Sort by <select id="player-sort">'+[['points','2026 points'],['projection','This week projection'],['avg','Points per game'],['last','Last week points'],['owned','% rostered'],['name','Player name']].map(([v,l])=>option(v,l,playerSort)).join('')+'</select></label>'
@@ -486,6 +487,12 @@ function mountDynastyTools(){
 function render(){
  renderNavigation();
  if(dynastyViews[page]){mountDynastyTools();if(['Player Research','Annual Valuations'].includes(page)&&!poolReady&&!poolFlight&&!poolLast)loadPlayerPool();return}
+ if(page==='Waiver Priority'){
+  $('main').innerHTML='<h2>Waiver priority</h2><section class="card"><h3>Rolling league priority</h3><p>Highest eligible bid wins. Equal bids use league priority; after every successful award the winning franchise moves to the bottom. Unsuccessful or cancelled claims do not change priority.</p><p class="muted">The live priority order and automatic awards are not yet enabled. No ranks are assumed. Your own claim preferences remain available below.</p><a class="action-link" href="#transaction-requests">Manage my claim order →</a></section>';return;
+ }
+ if(page==='Rookie Research'){
+  $('main').innerHTML='<h2>Rookie research</h2><section class="card"><h3>KeepTradeCut · Devy Rankings</h3><p>Research college prospects and compare dynasty outlooks before the rookie draft.</p><a class="action-link" href="https://keeptradecut.com/devy-rankings" target="_blank" rel="noopener noreferrer">Open Devy Rankings ↗</a></section><section class="card"><h3>Dynasty Elite draft</h3><a class="action-link" href="#rookie-draft">Rookie draft center</a> <a class="action-link" href="draft-order.html">2027 draft order</a><p class="muted">External research is separate from official Dynasty Elite salary and contract values.</p></section>';return;
+ }
  if(page==='Free Agency'){
   const url=window.FFDLAuctionPilotURL;
   let valid=false;try{const u=new URL(url);valid=u.protocol==='https:'&&u.hostname==='script.google.com'&&/^\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(u.pathname)&&!u.search&&!u.hash&&!u.username&&!u.password}catch(e){}
@@ -539,7 +546,8 @@ function render(){
   return;
  }
  let h='<h2>'+esc(page==='League Central'?'League Central':page==='Draft & Archives'?'Draft & Offseason':page==='My Franchise'?'My Team':page==='Player Database'?'Players':page==='Transaction Requests'?'Pending moves':page)+'</h2>';
- if(page==='My Franchise'){h+=(deIdentity&&!deStored?'<p class="muted">'+(deStoredState==='unpublished'?'No independent roster snapshot has been published yet.':deStoredState==='unavailable'?'Independent roster service unavailable; fallback data below.':'Checking independent roster snapshot…')+'</p>':'')+sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a> '+(deIdentity&&['owner','commissioner'].includes(deIdentity.role)?'<a class="action-link" href="#transaction-requests">Transaction requests →</a> ':'')+'<a class="action-link" href="#offseason">Offseason preview →</a> <a class="action-link" href="#planner">Plan 2027 roster →</a></p>'+unifiedFranchise()}
+ if(page==='My Franchise'&&deIdentity&&deStored){h='<div class="de-team-page">'+unifiedFranchise()+'</div>'}
+ else if(page==='My Franchise'){h+=(deIdentity&&!deStored?'<p class="muted">'+(deStoredState==='unpublished'?'No independent roster snapshot has been published yet.':deStoredState==='unavailable'?'Independent roster service unavailable; fallback data below.':'Checking independent roster snapshot…')+'</p>':'')+sessionControls()+'<p><a class="action-link" href="#opposing-teams">Browse all team rosters →</a> '+(deIdentity&&['owner','commissioner'].includes(deIdentity.role)?'<a class="action-link" href="#transaction-requests">Transaction requests →</a> ':'')+'<a class="action-link" href="#offseason">Offseason preview →</a> <a class="action-link" href="#planner">Plan 2027 roster →</a></p>'+unifiedFranchise()}
  else if(page==='Player Database'){h+=playersView()}
  else if(page==='Transaction Requests'){h+='<div id="de-transaction-requests"></div>'}
  else if(page==='Trade Calculator'){h+='<div class="section-top"><p class="muted">Experimental asset values · Existing valuation model unchanged</p><a href="trade-lab.html" target="_blank" rel="noopener">Open full screen</a></div><iframe id="trade-lab-frame" title="Trade Calculator" src="trade.html" style="width:100%;height:1600px;border:0"></iframe>'}
@@ -642,9 +650,10 @@ setInterval(()=>{if(!document.hidden&&$('matches'))window.FFDLMatches?.refreshLi
 <script defer src="auth-guard.js?v=18.5"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0"></script>
 <script defer src="de-session.js?v=18.5"></script>
-<script defer src="independent-rosters.js?v=17.6.2"></script>
-<script defer src="my-team-inline.js?v=18.6"></script>
-<script defer src="transaction-requests.js?v=18.2"></script>
+<script defer src="independent-rosters.js?v=18.6.1"></script>
+<script defer src="roster-game-context.js?v=18.6.1"></script>
+<script defer src="my-team-inline.js?v=18.6.1"></script>
+<script defer src="transaction-requests.js?v=18.6.1"></script>
 <script defer src="account-menu.js?v=18.5"></script>
 </body>
 </html>

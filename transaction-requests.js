@@ -50,7 +50,7 @@ function render(){
  const parts=[head];
  const groups=rankGroups(state.requests,identity.franchiseId);
  if(groups.length){
-  const priorities=el('section',null,'card');priorities.append(el('h3','My waiver priorities'),el('p','Move claims up or down to set the order you prefer. New claims are added to the bottom of their waiver window. This is your order, not league-wide waiver priority.','muted'));
+  const priorities=el('section',null,'card');priorities.append(el('h3','My waiver priorities'),el('p','Move claims up or down to set the order you prefer. New claims are added to the bottom of their waiver window. This is your own claim order. League-wide rolling priority is separate.','muted'));
   for(const [window,rs] of groups){
    const group=el('div',null,'de-priority-group');const closed=Date.parse(window)<=Date.now();group.append(el('h4',date(window)+(closed?' · window passed':'')));
    rs.forEach((r,i)=>{
@@ -86,11 +86,14 @@ function render(){
   }
   box.append(pv);if(dropMode)parts.push(box);else{const detail=el('details',null,'card');detail.open=manualOpen||!!preview;detail.ontoggle=()=>{manualOpen=detail.open};detail.append(el('summary','Manual rehearsal tools (commissioner)'),box);parts.push(detail)}
  }
- const hist=el('section',null,'card');hist.append(el('h3',state.commissioner?'Commissioner request queue':'My requests'),el('p',state.commissioner?'Review or decline requests from all franchises. Reviewed does not mean approved, awarded or executed.':'Only your franchise and the commissioner can see your requests.','muted'));
+ const hist=el('section',null,'card');hist.append(el('h3',state.commissioner?'Commissioner request queue':'My requests'),el('p',state.commissioner?'Review or decline requests from all franchises. Review is optional and does not award or execute claims. Automated settlement is not active yet.':'Only your franchise and the commissioner can see your requests.','muted'));
  const history=state.requests.filter(r=>!(r.kind==='waiver'&&r.status==='pending'&&r.franchise_id===identity.franchiseId));
  if(!history.length)hist.append(el('p','No requests yet.','muted'));
  else for(const r of history){
-  const item=el('article',null,'de-tx-request'),row=el('div',null,'section-top'), title=el('strong',r.kind==='drop'?'Drop '+(r.preview?.dropName||'player'):'Waiver: '+r.target_name+' · '+money(r.bid));row.append(title,el('span',r.status==='reviewed'?'Reviewed · not executed':r.status,'de-tx-status'));item.append(row,el('p',r.franchise_name+' · #'+r.request_id+' · '+date(r.created_at),'muted'));
+  const item=el('article',null,'de-tx-request'),row=el('div',null,'section-top'), title=el('strong',r.kind==='drop'?'Drop '+(r.preview?.dropName||'player'):'Waiver: '+r.target_name+' · '+money(r.bid));row.append(title,el('span',r.status==='reviewed'?'Reviewed · not executed':r.status,'de-tx-status'));item.append(row,el('p',r.franchise_name+' · #'+r.request_id+' · Submitted '+date(r.created_at),'muted'));
+  if(r.status!=='pending'&&!r.resolved_at)item.append(el('p','Resolution time unavailable; refresh requests for the recorded time.','muted'));
+  if(r.resolved_at)item.append(el('p',(r.status==='cancelled'?'Cancelled':r.status==='declined'?'Declined':'Resolved')+' '+date(r.resolved_at),'muted'));
+  if(r.status==='pending'&&r.waiver_window_at&&Date.parse(r.waiver_window_at)<=Date.now())item.append(el('p','Waiver window passed · awaiting rehearsal settlement (not awarded automatically).','muted'));
   if(r.waiver_window_at)item.append(el('p','Waiver window: '+date(r.waiver_window_at),'muted'));
   if(r.kind==='waiver'&&dropNames(r))item.append(el('p','Conditional drops: '+dropNames(r)));
   if(r.kind==='waiver'&&r.status==='pending'&&r.claim_priority!=null)item.append(el('p','Owner priority: '+r.claim_priority,'muted'));
@@ -218,7 +221,7 @@ async function previewQuick(q){
   q.feedback.textContent=issues.join(' ');q.feedback.className='de-claim-feedback'+(ok?'':' de-inline-error');
   const metrics=el('div',null,'de-claim-metrics');
   for(const [label,value] of [['Cap after claim (at bid)',capLabel(v.capAtBid)],['Roster after claim',v.rosterAfter+' / 22'],['Net cap savings from drops',money((v.dropSalary??0)-(v.dropRelief??0))]]){const card=el('div',null,'de-tx-metric');card.append(el('small',label),el('strong',value,label.startsWith('Cap after')&&v.capAtBid<0?'de-inline-error':''));metrics.append(card)}
-  q.summary.replaceChildren(metrics,el('small','At your bid; other pending claims and any newly available IR relief are not counted. Window: '+date(v.waiverWindowAt),'muted'));
+  q.summary.replaceChildren(metrics,el('small','At your bid; other pending claims are not counted. '+(v.irReliefRecomputed?'IR relief is recalculated from the remaining eligible roster. ':'IR relief estimate uses existing sheet credits only. ')+'Window: '+date(v.waiverWindowAt),'muted'));
  }catch(e){if(activeQuick(q)&&serial===q.serial){q.feedback.textContent=err(e);q.refresh.hidden=false}}
  finally{q.checking=false;if(activeQuick(q)&&q.needs){q.needs=false;void previewQuick(q)}}
 }

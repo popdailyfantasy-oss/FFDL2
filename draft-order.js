@@ -1,15 +1,21 @@
 (function(root){
 'use strict';
+function knownFirstRoundLosers(teams){
+ const find=name=>{const matches=(teams||[]).filter(t=>String(t.name||'').trim().toLowerCase().replace(/^team\s+/,'')===name);return matches.length===1?matches[0].id:null};
+ const a=find('doso squad'),b=find('rip dart');return a&&b&&a!==b?[a,b]:[];
+}
 function projected(teams){
  if(!Array.isArray(teams)||teams.length!==12)return [];
  const seeded=teams.slice().sort((a,b)=>(b.wins+b.ties/2)-(a.wins+a.ties/2)||b.pf-a.pf);
  const bottom=seeded.slice(9).sort((a,b)=>b.pf-a.pf);
  const rows=bottom.map((t,i)=>({slot:i+1,originalId:bottom.filter(x=>x.pf===t.pf).length===1?t.id:null,reason:'Projected bottom-three PF; official seeds not verified'}));
  for(let i=4;i<=6;i++)rows.push({slot:i,originalId:seeded[12-i].id,reason:'Projected reverse standings'});
- for(let i=7;i<=12;i++)rows.push({slot:i,originalId:null,reason:'Await verified playoff results'});
+ const confirmed=knownFirstRoundLosers(teams);
+ for(const row of rows)if(confirmed.includes(row.originalId)){row.originalId=null;row.reason='Projected standings conflict with commissioner-reported playoff result';}
+ for(let i=7;i<=12;i++)rows.push({slot:i,originalId:i<=8?(confirmed[i-7]??null):null,reason:i<=8&&confirmed.length?'Commissioner-reported original pick; not locked':'Await verified playoff results'});
  return rows;
 }
-if(typeof module==='object'&&module.exports){module.exports={projected};return}
+if(typeof module==='object'&&module.exports){module.exports={projected,knownFirstRoundLosers};return}
 const $=id=>document.getElementById(id),n=(tag,text,cls)=>{let a=document.createElement(tag);if(text!=null)a.textContent=String(text);if(cls)a.className=cls;return a};
 let client=null,data=null,busy=false,epoch=0,entries=[],pairs=[],play={};
 const roleLabels={firstLoserA:'First-round loser A',firstLoserB:'First-round loser B',thirdLoser:'Third-place matchup loser',thirdWinner:'Third-place matchup winner',runnerUp:'Championship runner-up',champion:'Champion'};
@@ -24,6 +30,7 @@ function renderBoard(){
  const round=Number($('round').value)||1,slots=data.result?.slots||projected(data.teams);
  $('order-label').textContent=data.locked?'Locked official order':data.result?'Commissioner proposal · not locked':'Projected order · not official';
  $('source').textContent=(data.result?'Source: '+data.sourceNote+' · Reviewed release #'+data.sourceRelease:'Latest validated standings estimate; no final playoff outcome is inferred.')+' · Ownership release #'+(data.releaseId??'—');
+ const known=knownFirstRoundLosers(data.teams);if(known.length&&data.result&&[7,8].some((slot,i)=>slots.find(x=>x.slot===slot)?.originalId!==known[i]))$('source').textContent+=' · Correction needed: commissioner reported Doso Squad at 7 and RIP Dart at 8. Existing saved order is unchanged until corrected.';
  $('order').replaceChildren(table(['Pick','Original franchise','Current pick owner','Basis'],slots.map(x=>{
   const pick=x.originalId&&data.picks.find(p=>p.round===round&&p.originalId===x.originalId);
   return [round+'.'+String(x.slot).padStart(2,'0'),x.originalId?name(x.originalId):'TBD',pick?name(pick.ownerId):'TBD',x.reason];
@@ -45,7 +52,7 @@ function editor(){
  const s=data.inputs?.standings||data.teams;
  entries=s.map(t=>({team:teamSelect(t.id),w:input(t.wins),l:input(t.losses),t:input(t.ties),pf:input(t.pf,'.01')}));
  $('standings').replaceChildren(table(['Official seed','Franchise','Wins','Losses','Ties','Points For'],entries.map((e,i)=>[i+1,e.team,e.w,e.l,e.t,e.pf])));
- renderPairs(data.inputs?.h2h||[]);play={};$('playoffs').replaceChildren(...Object.entries(roleLabels).map(([k,v])=>{let l=n('label',v),s=teamSelect(data.inputs?.playoffs?.[k],true);play[k]=s;l.append(s);return l}));
+ renderPairs(data.inputs?.h2h||[]);play={};const known=knownFirstRoundLosers(data.teams);$('playoffs').replaceChildren(...Object.entries(roleLabels).map(([k,v])=>{let l=n('label',v),s=teamSelect(data.inputs?.playoffs?.[k]??(k==='firstLoserA'?known[0]:k==='firstLoserB'?known[1]:null),true);play[k]=s;l.append(s);return l}));
  $('note').value=data.sourceNote||'';
 }
 function render(full=true){$('workspace').hidden=false;renderBoard();if(full)editor();for(const id of ['save','lock','reopen','refresh'])$(id).disabled=busy}
