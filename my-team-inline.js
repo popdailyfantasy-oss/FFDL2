@@ -70,11 +70,12 @@ const showTeam=(n,data)=>{
    const badge=(text,href,cls,description)=>{const a=el('a',text,'de-player-badge '+cls);a.href=href;a.title=description;a.setAttribute('aria-label',description);return a};
    if(root.DEFranchiseTags?.tagged(p.tag))line.append(badge('FT','#franchise-tags','de-ft-badge','Franchise tagged: '+p.name+' · View franchise tags'));
    if(p.tradeBlock)line.append(badge('TB','#trade-block','de-tb-badge','On trade block: '+p.name+' · View trade block'));
-   const injury=(p.injury||'').toUpperCase(),flag=!['','ACTIVE','HEALTHY'].includes(injury)?' · '+injury.replaceAll('_',' '):'';
-   const contract=el('small',money(p.salary)+' · '+(p.years??'—')+'Y · '+p.position+flag,'de-roster-contract');
-   pc.append(line,contract);
+   const contract=el('small',money(p.salary)+' · '+(p.years??'—')+'Y · '+p.position,'de-roster-contract'),designation=el('span','','de-injury-text');
+   const updateInjury=value=>{const q=root.DEPlayerSignals?.injury(value);if(!q)return;designation.textContent=q.text?' · '+q.text:'';designation.className='de-injury-text'+(q.alert?' de-injury-alert':'');designation.title=q.title};
+   if(root.DEPlayerSignals)updateInjury(p.injury);else{const v=String(p.injury||'').toUpperCase();designation.textContent=!['','ACTIVE','HEALTHY'].includes(v)?' · '+v.replaceAll('_',' '):''}
+   contract.append(designation);pc.append(line,contract);
    if(slot===21&&!eligible(p,21))pc.append(el('small','No longer IR eligible · move out','de-inline-warning'));tr.append(pc);
-   const gc=el('td',null,'de-roster-game'),opp=el('strong','—'),time=el('small','Schedule unavailable'),rank=el('small','OPRK —');gc.append(opp,time,rank);gameNodes.push({id:p.id,nfl,opp,time,rank});tr.append(gc);
+   const gc=el('td',null,'de-roster-game'),opp=el('strong','—'),time=el('small','Schedule unavailable'),rank=el('small','OPRK —');gc.append(opp,time,rank);gameNodes.push({id:p.id,name:p.name,line,nfl,opp,time,rank,updateInjury});tr.append(gc);
    for(const x of [money(p.salary),p.years??'—',p.injury||'—',p.tag||'—',stat(p.projection)])tr.append(el('td',x));
    const pts=el('td',null,'de-roster-points');pts.setAttribute('aria-label','Fantasy points '+stat(p.points)+'; projection '+stat(p.projection));pts.append(el('strong',stat(p.points)),el('small',stat(p.projection),'de-roster-projection'));tr.append(pts,el('td',p.relief>0?money(p.relief):'—'));
    const mc=el('td',null,'de-roster-action'),menu=el('div',null,'de-player-actions'),toggle=el('button','⋯','de-actions-toggle');toggle.type='button';toggle.setAttribute('aria-label','Actions for '+p.name);toggle.setAttribute('aria-expanded','false');const actionBody=el('div',null,'de-player-actions-body');actionBody.id='de-actions-'+p.id;toggle.setAttribute('aria-controls',actionBody.id);
@@ -106,7 +107,7 @@ const showTeam=(n,data)=>{
  const details=el('details',null,'de-source-details');details.append(el('summary','Lineup source & IR details'),note,...(warning?[warning]:[]),...(irInfo?[irInfo]:[]));
  n.replaceChildren(bar,...(mismatch?[mismatch]:[]),...(compliance?[compliance]:[]),msg,scroll,details);
  if(root.DERosterGames)root.DERosterGames.get(data.season,data.week).then(context=>{
-   for(const g of gameNodes){const x=context.get(g.id);if(!x)continue;g.nfl.textContent=x.nfl;g.opp.textContent=x.opponent||'—';g.time.textContent=[root.DERosterGames.kickoffText(x),x.status].filter(Boolean).join(' · ')||'—';g.rank.textContent=x.opponentRank==null?'OPRK —':'OPRK '+x.opponentRank}
+   for(const g of gameNodes){const x=context.get(g.id);if(!x)continue;g.nfl.textContent=x.nfl;g.opp.textContent=x.opponent||'—';g.time.textContent=[root.DERosterGames.kickoffText(x),x.status].filter(Boolean).join(' · ')||'—';g.rank.textContent=x.opponentRank==null?'OPRK —':'OPRK '+x.opponentRank;if(root.DEPlayerSignals?.injury(x.injury).known)g.updateInjury(x.injury);const news=root.DEPlayerSignals?.button(x.news,g.name);if(news)g.line.append(news)}
  }).catch(()=>{});
 
 };

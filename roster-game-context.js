@@ -28,7 +28,7 @@ function normalize(league,scoreboard,season,week){
    const g=ambiguous.has(team)?null:games.get(team);
    // Positional opponent ranks are not published in the verified sources.
    // Never substitute overall defensive rankings or invent a rank.
-   players.set(id,{nfl:teams[team],opponent:g?.opponent||null,kickoff:g?.kickoff||null,status:g?.status||null,opponentRank:null});
+   players.set(id,{nfl:teams[team],opponent:g?.opponent||null,kickoff:g?.kickoff||null,status:g?.status||null,opponentRank:null,injury:p.injuryStatus||null,news:root.DEPlayerSignals?.news(p)||null});
   }
  }
  return players;

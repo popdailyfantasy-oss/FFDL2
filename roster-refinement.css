@@ -160,3 +160,15 @@
  .de-profile-actions{flex-direction:column;align-items:stretch;gap:6px}
  .de-profile-actions button{width:100%}
 }
+
+/* Preserve the existing injury text location, inherited font and size. */
+.de-roster-contract .de-injury-text{display:inline;font:inherit;color:inherit}
+.de-roster-contract .de-injury-alert{color:#e96969}
+:root[data-theme="light"] .de-roster-contract .de-injury-alert{color:#b4232c}
+.de-player-news{display:inline-flex!important;align-items:center;justify-content:center;font-size:10px!important;min-height:22px!important;min-width:0!important;padding:2px 5px!important;line-height:1.2;margin:0!important;width:auto!important;border-color:var(--gold);color:var(--gold)}
+.de-player-news-breaking{color:#e96969;border-color:#e96969}
+:root[data-theme="light"] .de-player-news-breaking{color:#b4232c;border-color:#b4232c}
+.de-player-news-dialog{max-width:min(480px,calc(100vw - 24px));padding:20px;color:var(--text);background:var(--panel);border:1px solid var(--gold);border-radius:10px}
+.de-player-news-dialog::backdrop{background:#0009}
+.de-player-news-dialog button{display:block;margin-top:15px}
+.de-watchlist-notice{padding:10px 0}

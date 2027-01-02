@@ -35,7 +35,7 @@ const publish=(identity,state)=>{
  if(!identity)publishRoster(null,'signedout');
  if(!identity||alertTeam!==identity.franchiseId)showInbox(null,identity);
  const next=JSON.stringify(identity);
- if(next!==signature){signature=next;window.dispatchEvent(new CustomEvent('de-account-change',{detail:identity}));}
+ if(next!==signature){signature=next;window.DEWatchlist?.account(identity);window.dispatchEvent(new CustomEvent('de-account-change',{detail:identity}));}
 };
 function toggle(open){menu.hidden=!open;button.setAttribute('aria-expanded',String(open))}
 button.onclick=()=>{toggle(menu.hidden)};
@@ -100,6 +100,7 @@ if(!c||!window.supabase?.createClient||location.protocol!=='https:'){publish(nul
 try{
  client=window.DESession.create(c.url,c.key,{});
 }catch{publish(null,'unavailable');return}
+if(window.DEWatchlist)window.DEWatchlist.connect({read:()=>client.rpc('de_v1864_watchlist'),set:args=>client.rpc('de_v1864_set_watch',args)});
 if(window.DEInlineTeam){window.DEInlineTeam.connect({
  read:team=>client.rpc('de_v1762_team',{p_team:team}),
  save:args=>client.rpc('de_v176_save_lineup',args),
