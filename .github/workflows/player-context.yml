@@ -1,0 +1,27 @@
+name: Dynasty Elite player matchup context
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: dynasty-player-context
+  cancel-in-progress: false
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect verified ESPN positional ranks
+        run: node scripts/player-context.cjs
+      - name: Publish anonymous NFL player context
+        run: |
+          git add player-context.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update NFL player matchup context"
+            git pull --rebase
+            git push
+          fi
