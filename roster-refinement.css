@@ -262,7 +262,6 @@
  .de-plan-player-top strong{display:block;font-size:15px;overflow-wrap:anywhere}
  .de-plan-player-top small{display:block;color:var(--muted);font-size:12px;margin-top:3px;overflow-wrap:anywhere}
  .de-plan-player-top small.de-plan-player-source{font-size:11px}
- #dynasty-tools button.de-plan-menu{min-width:44px;min-height:44px;font-size:21px;padding:3px 8px;color:var(--gold)}
  .de-plan-player-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:9px}
  .de-plan-player-actions[hidden]{display:none!important}
  .de-plan-player-actions.de-plan-rfa-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -308,4 +307,10 @@
  #dynasty-tools .de-plan-rookie-form input,#dynasty-tools .de-plan-rookie-form select{width:100%;min-width:0;min-height:44px;box-sizing:border-box}
  #dynasty-tools .de-plan-rookie-form button{width:100%}
  #dynasty-tools #de-add label:last-of-type{grid-column:auto}
+}
+
+/* V18.6.10: one visible signed-roster action, aligned to the right. */
+@media(max-width:760px), (display-mode:standalone) and (max-width:1000px){
+ #dynasty-tools .de-plan-player-top:has(.de-plan-remove-direct){grid-template-columns:minmax(0,1fr) minmax(86px,108px);gap:8px}
+ #dynasty-tools button.de-plan-remove-direct{color:var(--de-plan-red);border-color:var(--de-plan-red);font-size:12px;font-weight:600;line-height:1.2;min-width:0;min-height:44px;width:100%;padding:6px 5px;white-space:normal;overflow-wrap:anywhere;justify-self:end;align-self:center}
 }

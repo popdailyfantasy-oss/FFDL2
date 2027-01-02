@@ -56,7 +56,7 @@ const table=(h,rows)=>rows.length?'<div class="scroll"><table><thead><tr>'+h.map
 const metric=(t,v)=>'<div class="card"><small>'+escape(t)+'</small><div class="big">'+escape(v)+'</div></div>';
 const cards=arr=>'<div class="cards">'+arr.map(r=>metric(...r)).join('')+'</div>';
 const heading=(t,sub)=>'<div class="de-heading"><h2>'+escape(t)+'</h2><p class="muted">'+escape(sub)+'</p></div>';
-let plannerTab='roster',plannerOpenId='',plannerRookieKey='',plannerAccountId='';
+let plannerTab='roster',plannerRookieKey='',plannerAccountId='';
 let plannerTeam='',plannerChosen=false,researchId='',filter='',researchPos='',watchOnly=false,calendarEdit=false,flash='',researchSort='points';
 let container,ctx,mode;
 function mount(el,view,context){if(view==='watchlist'&&mode!==view){filter='';researchPos='';researchId='';watchOnly=false}container=el;ctx=context;mode=view;draw()}
@@ -100,7 +100,7 @@ function planner(){
  if(!ctx.data){container.innerHTML=heading('Franchise planner','Waiting for league contracts.');return}
  const teams=ctx.data.teams||[];
  const account=String(ctx.franchiseId||ctx.session?.teamId||'');
- if(account&&account!==plannerAccountId){plannerAccountId=account;plannerChosen=false;plannerTab='roster';plannerOpenId='';plannerRookieKey='';}
+ if(account&&account!==plannerAccountId){plannerAccountId=account;plannerChosen=false;plannerTab='roster';plannerRookieKey='';}
  if(!plannerChosen&&account&&teams.some(t=>String(t[0])===account))plannerTeam=account;
  if(!teams.some(t=>String(t[0])===plannerTeam))plannerTeam=String(teams.find(t=>String(t[0])===account)?.[0]||teams[0]?.[0]||'');
  const plan=currentPlan(),minimums=getBands(),roster=plan?.roster||freshPlan().roster, a=assess(roster,minimums);
@@ -138,17 +138,15 @@ function planner(){
  function rosterTable(rows,isRfa){return '<div class="de-plan-desktop">'+(rows.length?'<div class="scroll"><table><thead><tr><th>Player</th><th>Pos</th><th>'+ (isRfa?'Previous salary':'2027 salary')+'</th><th>Years</th><th>Type</th><th>Scenario action</th></tr></thead><tbody>'+rows.map(p=>'<tr><td>'+escape(p.name)+'</td><td>'+escape(p.pos)+'</td><td>'+escape(dollars(p.salary))+'</td><td>'+p.years+'</td><td>'+escape(p.source+(p.rookiePick?' · '+pickLabel(p.rookiePick):''))+'</td><td>'+(isRfa?'<button data-retain="'+escape(p.id)+'">Plan retention</button> <button data-remove="'+escape(p.id)+'">Release rights</button>':'<button data-remove="'+escape(p.id)+'">Remove / trade out</button>')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="empty">None.</p>')+'</div>'}
  function mobileRoster(rows,isRfa){
   return '<div class="de-plan-mobile de-plan-player-list">'+(rows.length?rows.map(p=>{
-   const open=plannerOpenId===p.id, pid=escape(p.id), name=escape(p.name);
-   const action=isRfa?'<button type="button" data-retain="'+pid+'">Plan retention</button><button type="button" data-remove="'+pid+'">Renounce rights</button>':'<button type="button" data-remove="'+pid+'">Remove / trade out</button>';
-   return '<article class="de-plan-player" data-planner-player="'+pid+'"><div class="de-plan-player-top"><div><strong>'+name+'</strong><small>'+escape(p.pos)+' · '+(isRfa?'Prior: ':'')+escape(dollars(p.salary))+' · '+escape(p.years==null?'Years unknown':p.years+' yr')+'</small><small class="de-plan-player-source">'+escape(p.source+(p.rookiePick?' · '+pickLabel(p.rookiePick):''))+'</small></div>'+(!isRfa?'<button type="button" class="de-plan-menu" data-planner-menu="'+pid+'" aria-label="Actions for '+name+'" aria-expanded="'+open+'">&#8943;</button>':'')+'</div><div class="de-plan-player-actions'+(isRfa?' de-plan-rfa-actions':'')+'"'+(!isRfa&&!open?' hidden':'')+'>'+action+'</div></article>';
+   const pid=escape(p.id), name=escape(p.name);
+   const action=isRfa?'<button type="button" data-retain="'+pid+'">Plan retention</button><button type="button" data-remove="'+pid+'">Renounce rights</button>':'<button type="button" class="de-plan-remove-direct" data-remove="'+pid+'" aria-label="Remove / trade out '+name+'">Remove / trade out</button>';
+   return '<article class="de-plan-player" data-planner-player="'+pid+'"><div class="de-plan-player-top"><div><strong>'+name+'</strong><small>'+escape(p.pos)+' · '+(isRfa?'Prior: ':'')+escape(dollars(p.salary))+' · '+escape(p.years==null?'Years unknown':p.years+' yr')+'</small><small class="de-plan-player-source">'+escape(p.source+(p.rookiePick?' · '+pickLabel(p.rookiePick):''))+'</small></div>'+(isRfa?'':action)+'</div>'+(isRfa?'<div class="de-plan-player-actions de-plan-rfa-actions">'+action+'</div>':'')+'</article>';
   }).join(''):'<p class="empty">None.</p>')+'</div>';
  }
  function selectTab(key){
-  plannerTab=key;plannerOpenId='';plannerRookieKey='';syncRookieForms();const wrapper=container.querySelector('.de-planner');wrapper.dataset.plannerView=key;
+  plannerTab=key;plannerRookieKey='';syncRookieForms();const wrapper=container.querySelector('.de-planner');wrapper.dataset.plannerView=key;
   container.querySelectorAll('[data-planner-tab-button]').forEach(b=>{const selected=b.dataset.plannerTabButton===key;b.setAttribute('aria-pressed',String(selected));b.classList.toggle('active',selected)});
-  syncMenus();
  }
- function syncMenus(){container.querySelectorAll('[data-planner-menu]').forEach(b=>{const open=plannerOpenId===b.dataset.plannerMenu;b.setAttribute('aria-expanded',String(open));b.closest('.de-plan-player').querySelector('.de-plan-player-actions').hidden=!open})}
  function syncRookieForms(){
   container.querySelectorAll('[data-rookie-open]').forEach(b=>{const open=plannerRookieKey===b.dataset.rookieOpen;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Close':'Sign Rookie'});
   container.querySelectorAll('[data-rookie-form]').forEach(f=>{f.hidden=plannerRookieKey!==f.dataset.rookieForm});
@@ -162,12 +160,11 @@ function planner(){
   plannerRookieKey='';savePlan({...latest||freshPlan(),roster:[...latestRoster,result.player]});flash='Rookie signed in scenario. Pick '+pickLabel(pick)+' is now used.';draw();
  });
  container.querySelectorAll('[data-planner-tab-button]').forEach(b=>b.onclick=()=>selectTab(b.dataset.plannerTabButton));
- container.querySelectorAll('[data-planner-menu]').forEach(b=>b.onclick=()=>{plannerOpenId=plannerOpenId===b.dataset.plannerMenu?'':b.dataset.plannerMenu;syncMenus()});
  container.querySelectorAll('[data-planner-command]').forEach(b=>b.onclick=()=>container.querySelector('#'+b.dataset.plannerCommand)?.click());
- container.querySelector('#de-team').onchange=e=>{plannerTeam=e.target.value;plannerChosen=true;plannerOpenId='';plannerRookieKey='';flash='';draw()};
- container.querySelector('#de-reset').onclick=()=>{if(!plan||confirm('Replace this saved scenario with current contracts?')){plannerOpenId='';plannerRookieKey='';savePlan(freshPlan());draw()}};
+ container.querySelector('#de-team').onchange=e=>{plannerTeam=e.target.value;plannerChosen=true;plannerRookieKey='';flash='';draw()};
+ container.querySelector('#de-reset').onclick=()=>{if(!plan||confirm('Replace this saved scenario with current contracts?')){plannerRookieKey='';savePlan(freshPlan());draw()}};
  container.querySelector('#de-add').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),p={id:'sim-'+Date.now()+'-'+Math.random().toString(36).slice(2),name:String(f.get('player')??'').trim(),pos:f.get('pos'),salary:Number(f.get('salary')),years:Number(f.get('years')),source:'Signing'};if(!p.name||p.name.length>100||!POS.includes(p.pos)||!validNum(p.salary)||p.salary<=0||p.salary>350||!Number.isInteger(p.years)||p.years<1||p.years>4)return;if(roster.some(r=>r.name.toLowerCase()===p.name.toLowerCase())){flash='Player already exists; use Plan retention for an expiring contract.';draw();return}savePlan({...plan||freshPlan(),roster:[...roster,p]});draw()};
- container.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const p=roster.find(r=>r.id===b.dataset.remove);if(!p)return;if(confirm('Remove '+p.name+' from this simulation? '+(p.rookiePickKey?'The linked pick will return to your unused owned picks if still owned.':'A real release or trade may be restricted.'))){savePlan({...plan||freshPlan(),roster:roster.filter(r=>r.id!==p.id)});plannerOpenId='';if(p.rookiePickKey)flash='Rookie removed from the scenario; linked pick restored if still owned.';draw()}});
+ container.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const p=roster.find(r=>r.id===b.dataset.remove);if(!p)return;if(confirm('Remove '+p.name+' from this simulation? '+(p.rookiePickKey?'The linked pick will return to your unused owned picks if still owned.':'A real release or trade may be restricted.'))){savePlan({...plan||freshPlan(),roster:roster.filter(r=>r.id!==p.id)});if(p.rookiePickKey)flash='Rookie removed from the scenario; linked pick restored if still owned.';draw()}});
  container.querySelectorAll('[data-retain]').forEach(b=>b.onclick=()=>{const p=roster.find(r=>r.id===b.dataset.retain);if(!p)return;const value=prompt('Proposed annual salary for '+p.name, String(minimums[p.pos]||''));if(value===null)return;const y=prompt('Proposed contract years (1–4)','1');if(y===null)return;const salary=Number(value),years=Number(y);if(!value.trim()||!validNum(salary)||salary<minimums[p.pos]||salary>350||!Number.isInteger(years)||years<1||years>4){flash='Enter a salary at or above veteran minimum and 1–4 years.';draw();return}savePlan({...plan||freshPlan(),roster:roster.map(r=>r.id===p.id?{...r,salary,years,source:'Planned RFA retention'}:r)});draw()});
  container.querySelector('#de-min').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),m=Object.fromEntries(POS.map(p=>[p,Number(f.get(p))]));if(POS.every(p=>validNum(m[p])&&m[p]>0)){write('minimums',m);flash='Planning minimums saved; not official.';draw()}};
  container.querySelector('#de-csv').onclick=()=>download('Dynasty_Elite_2027_scenario.csv',[['Player','Position','Salary','Years','Type','Rookie pick'],...roster.map(p=>[p.name,p.pos,p.salary,p.years,p.source,p.rookiePick?pickLabel(p.rookiePick):''])]);
