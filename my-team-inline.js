@@ -58,7 +58,7 @@ const showTeam=(n,data)=>{
  const table=el('table'),thead=el('thead'),hr=el('tr');
  const heads=['Slot','Player','NFL matchup','Salary','Years','Injury','Tag','Proj.','FPTS','IR relief','Actions'];
  for(const h of heads){const th=el('th',h);th.scope='col';hr.append(th)}thead.append(hr);table.append(thead);
- const body=el('tbody'),gameNodes=[];
+ const body=el('tbody'),gameNodes=[];let opened=null;
  for(const slot of order){
   if([0,20,21].includes(slot)){const g=el('tr',null,'lineup-group'),group=slot===0?'Starting lineup':slot===20?'Bench':'Injured reserve',filled=data.slots.filter(s=>slot===0?![20,21].includes(s.slot):s.slot===slot).length,th=el('th',group+' · '+filled+' / '+(slot===0?8:counts[slot]));th.colSpan=heads.length;th.scope='rowgroup';th.append(el('small','PTS / PROJ','de-roster-group-score'));g.append(th);body.append(g)}
   const ps=data.slots.filter(s=>s.slot===slot).map(s=>pmap.get(s.id)).filter(Boolean);
@@ -66,17 +66,23 @@ const showTeam=(n,data)=>{
    const p=ps[j],tr=el('tr',null,p?'':'empty-lineup');tr.append(el('td',names[slot]));
    if(!p){const empty=el('td','Empty');tr.append(empty);for(let k=2;k<heads.length;k++)tr.append(el('td','—'));body.append(tr);continue}
    const pc=el('td',null,'de-roster-player'),line=el('div',null,'de-roster-playerline'),link=el('a',p.name,'de-inline-player'),nfl=el('span','','de-nfl-abbr');
-   link.href='https://www.espn.com/nfl/player/_/id/'+p.id;link.target='_blank';link.rel='noopener';line.append(link,nfl);
+   link.href='#research';link.onclick=()=>{if(root.DynastyTools&&typeof root.DynastyTools.openPlayer==='function')root.DynastyTools.openPlayer(String(p.id))};line.append(link,nfl);
+   const badge=(text,href,cls,description)=>{const a=el('a',text,'de-player-badge '+cls);a.href=href;a.title=description;a.setAttribute('aria-label',description);return a};
+   if(root.DEFranchiseTags?.tagged(p.tag))line.append(badge('FT','#franchise-tags','de-ft-badge','Franchise tagged: '+p.name+' · View franchise tags'));
+   if(p.tradeBlock)line.append(badge('TB','#trade-block','de-tb-badge','On trade block: '+p.name+' · View trade block'));
    const injury=(p.injury||'').toUpperCase(),flag=!['','ACTIVE','HEALTHY'].includes(injury)?' · '+injury.replaceAll('_',' '):'';
    const contract=el('small',money(p.salary)+' · '+(p.years??'—')+'Y · '+p.position+flag,'de-roster-contract');
-   pc.append(line,contract);if(p.tradeBlock)pc.append(el('small','Trade block','de-trade-chip'));
+   pc.append(line,contract);
    if(slot===21&&!eligible(p,21))pc.append(el('small','No longer IR eligible · move out','de-inline-warning'));tr.append(pc);
    const gc=el('td',null,'de-roster-game'),opp=el('strong','—'),time=el('small','Schedule unavailable'),rank=el('small','OPRK —');gc.append(opp,time,rank);gameNodes.push({id:p.id,nfl,opp,time,rank});tr.append(gc);
    for(const x of [money(p.salary),p.years??'—',p.injury||'—',p.tag||'—',stat(p.projection)])tr.append(el('td',x));
    const pts=el('td',null,'de-roster-points');pts.setAttribute('aria-label','Fantasy points '+stat(p.points)+'; projection '+stat(p.projection));pts.append(el('strong',stat(p.points)),el('small',stat(p.projection),'de-roster-projection'));tr.append(pts,el('td',p.relief>0?money(p.relief):'—'));
-   const mc=el('td',null,'de-roster-action'),menu=el('details',null,'de-player-actions'),toggle=el('summary','⋯');toggle.setAttribute('aria-label','Actions for '+p.name);const actionBody=el('div',null,'de-player-actions-body');menu.append(toggle,actionBody);mc.append(menu);
+   const mc=el('td',null,'de-roster-action'),menu=el('div',null,'de-player-actions'),toggle=el('button','⋯','de-actions-toggle');toggle.type='button';toggle.setAttribute('aria-label','Actions for '+p.name);toggle.setAttribute('aria-expanded','false');const actionBody=el('div',null,'de-player-actions-body');actionBody.id='de-actions-'+p.id;toggle.setAttribute('aria-controls',actionBody.id);
+   const close=()=>{menu.className='de-player-actions';toggle.setAttribute('aria-expanded','false');tr.className='';opened=null};
+   toggle.onclick=()=>{const wasOpen=opened===close;if(opened)opened();if(!wasOpen){opened=close;menu.className='de-player-actions de-actions-open';tr.className='de-actions-row-open';toggle.setAttribute('aria-expanded','true')}};
+   if(editable){menu.append(toggle,actionBody);mc.append(menu)}
    if(editable&&usable(data)){
-    const s=el('select');s.setAttribute('aria-label','Move '+p.name);s.append(opt('','Move…'));
+    const s=el('select');s.setAttribute('aria-label','Move '+p.name);s.append(opt('','Move / swap'));
     for(const to of order){if(to===slot||!eligible(p,to))continue;
      if(move(data.players,data.slots,p.id,to))s.append(opt(to+':','Move to '+names[to]));
      for(const target of data.slots.filter(x=>x.slot===to)){
@@ -85,16 +91,14 @@ const showTeam=(n,data)=>{
     }
     s.disabled=busy||s.options.length===1;if(s.options.length===1)s.setAttribute('title','No legal moves available with the current roster');
     s.onchange=()=>{const value=s.value;s.value='';if(!value)return;const [to,swap]=value.split(':'),next=move(data.players,data.slots,p.id,Number(to),swap?Number(swap):null);if(!next)return;const label=swap?'Swap '+p.name+' and '+pmap.get(Number(swap)).name+'?':'Move '+p.name+' to '+names[to]+'?';mutate(data,'save',next,label)};
-    actionBody.append(el('label','Move / swap','de-action-label'),s);
-   }else actionBody.append(el('span','Read-only lineup','muted'));
+    actionBody.append(s);
+   }else if(editable){const readOnly=el('span','Lineup read-only','muted de-action-unavailable');actionBody.append(readOnly)}
    tr.append(mc);
-   const status=el('small',p.tradeBlock?'On trade block':'Not on trade block',p.tradeBlock?'de-inline-onblock':'muted');actionBody.append(status);
    if(editable){
-    const b=button(p.tradeBlock?'Remove from trade block':'Add to trade block',()=>mutate(data,'trade',p),busy);b.setAttribute('aria-label',(p.tradeBlock?'Remove ':'Add ')+p.name+(p.tradeBlock?' from':' to')+' trade block');actionBody.append(b)
+    const b=button('',()=>mutate(data,'trade',p),busy);b.className+=' de-tb-action';b.append(el('span',p.tradeBlock?'Remove from trade block':'Add to trade block','de-action-long'),el('span',p.tradeBlock?'Remove from block':'Add to block','de-action-short'));b.setAttribute('aria-label',(p.tradeBlock?'Remove ':'Add ')+p.name+(p.tradeBlock?' from':' to')+' trade block');actionBody.append(b);
+    const canDrop=!!root.DETransactionRequests&&p.years===1&&['NOT TAGGED','NOT_TAGGED','NO','NONE'].includes(String(p.tag||'').trim().toUpperCase());
+    const drop=button('Drop',()=>{if(canDrop)root.DETransactionRequests.openDrop(p.id)},busy||!canDrop);drop.className+=' de-drop-action';drop.setAttribute('aria-label','Request drop of '+p.name);if(!canDrop)drop.title='Drop unavailable: only eligible one-year, non-tagged players can be requested for release.';actionBody.append(drop);
    }
-   if(p.tradeOverride)actionBody.append(el('small','Rehearsal · sheet '+(p.sourceTrade?'Yes':'No'),'muted'));
-   if(editable&&root.DETransactionRequests&&p.years===1&&['NOT TAGGED','NOT_TAGGED','NO','NONE'].includes(String(p.tag||'').trim().toUpperCase())){const b=button('Request drop',()=>root.DETransactionRequests.openDrop(p.id),busy);b.setAttribute('aria-label','Request drop of '+p.name);actionBody.append(b)}
-   const profile=el('a','View player research');profile.href='#research';profile.onclick=e=>{if(root.DynastyTools&&typeof root.DynastyTools.openPlayer==='function')root.DynastyTools.openPlayer(String(p.id))};actionBody.append(profile);
    body.append(tr);
   }
  }
