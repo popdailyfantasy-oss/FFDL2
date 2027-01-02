@@ -16,6 +16,17 @@ async function fetchSchedule(y){
   const v=await extension('schedule');if(v?.season!==y||v.teams?.length!==12||!Array.isArray(v.matches))throw Error('Invalid ESPN connection');return {v,src:'ESPN via Chrome extension'}
  }
 }
+// Share only current-season schedule requests with the Insider ticker. Historical
+// playoff browsing has its own state and cannot replace the current score feed.
+let currentScheduleCache=null,currentScheduleFlight=null;
+function getCurrentSchedule(force=false){
+ if(currentScheduleFlight)return currentScheduleFlight;
+ if(!force&&currentScheduleCache&&Date.now()-currentScheduleCache.checked<25000)return Promise.resolve(currentScheduleCache);
+ currentScheduleFlight=fetchSchedule(D.SEASON).then(result=>{
+  currentScheduleCache={...result,checked:Date.now()};return currentScheduleCache;
+ }).finally(()=>{currentScheduleFlight=null});
+ return currentScheduleFlight;
+}
 async function fetchBox(period,id,w,y,src){if(y===D.SEASON&&src==='ESPN via Chrome extension')return extension('box',{period,id,week:w});try{const b=D.box(await api(D.detailURL(w,period,y)),period,id,w,y);if(y===D.SEASON&&bridgeReady&&(!b.home.rows||!b.away.rows))try{const ext=await extension('box',{period,id,week:w});if(ext?.schema===D.BOX_SCHEMA)return ext}catch{}return b}catch(e){if(y===D.SEASON)return extension('box',{period,id,week:w});throw e}}
 const nflGames=async(w,y)=>{try{return D.gameMap(await api('https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates='+y+'&seasontype=2&week='+w),w,y)}catch{return {}}};
 const tm=id=>data?.teams.find(t=>t.id===id),name=id=>tm(id)?.name||'To be determined',weeks=p=>data?.periods?.[p]||[p],periodText=p=>'NFL '+(weeks(p).length===1?'week '+weeks(p)[0]:'weeks '+weeks(p).join('–'));
@@ -52,7 +63,7 @@ async function refresh(force=false){
  if(!force&&data&&Date.now()-checked<25000){draw();return}
  const y=season,epoch=seasonEpoch;refreshing=true;err='';draw();
  inflight=(async()=>{try{
-  const {v,src}=await fetchSchedule(y);if(epoch!==seasonEpoch)return;
+  const {v,src}=await (y===D.SEASON?getCurrentSchedule(force):fetchSchedule(y));if(epoch!==seasonEpoch)return;
   data=v;source=src;checked=Date.now();err='';
   const p=pickHash();if(p){const m=data.matches.find(x=>x.id===p.id&&x.period===p.period);if(m){boxErr='';const w=weeks(p.period).includes(p.week)?p.week:weeks(p.period).at(-1);void detailLoad(y+':'+p.period+':'+p.id+':'+w,true)
   }}
@@ -68,5 +79,5 @@ function mount(el,newMode){
  else{boxErr='';++sequence;boxFlight=''}
  draw();void refresh()
 }
-window.FFDLMatches={mount,refresh,refreshLive:()=>season===D.SEASON&&refresh(true),tests:{bracketGroup,selectedSeason,pickHash}};
+window.FFDLMatches={mount,refresh,getCurrentSchedule,refreshLive:()=>season===D.SEASON&&refresh(true),tests:{bracketGroup,selectedSeason,pickHash}};
 })();

@@ -204,3 +204,20 @@
 :root #dynasty-tools button#de-watch-retry {
  color:var(--de-action-gold);border-color:var(--de-action-gold);
 }
+
+/* V18.6.7 — compact current matchup strip, contained horizontally on phones. */
+#de-insider-scores{min-width:0;max-width:100%;margin:0 0 18px;padding:10px 0 12px;border-bottom:1px solid var(--border);}
+.de-ticker-head{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 8px;font-size:12px;}
+.de-ticker-head strong{font-size:13px;color:var(--gold);}
+.de-ticker-head a{margin-left:auto;color:var(--gold);white-space:nowrap;}
+.de-ticker-source,.de-ticker-note{font-size:11px;color:var(--muted);}
+.de-ticker-note{margin:0;}
+.de-ticker-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(177px,1fr);gap:8px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;padding:2px 2px 6px;max-width:100%;}
+.de-ticker-game{display:flex;flex-direction:column;justify-content:center;min-width:0;min-height:77px;gap:5px;padding:8px 10px;background:var(--panel);border:1px solid var(--border);border-radius:7px;scroll-snap-align:start;text-decoration:none;color:var(--text);}
+.de-ticker-game:hover,.de-ticker-game:focus-visible{border-color:var(--gold);outline:1px solid var(--gold);outline-offset:-1px;}
+.de-ticker-team{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:7px;font-size:12px;line-height:1.25;}
+.de-ticker-name{overflow-wrap:anywhere;}
+.de-ticker-team strong{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;}
+.de-ticker-winner strong{color:var(--gold);}
+.de-ticker-game small{font-size:10px;color:var(--muted);line-height:1;}
+@media(max-width:640px){.de-ticker-track{grid-auto-columns:minmax(155px,44%);gap:6px;}.de-ticker-game{padding:7px 8px;}.de-ticker-head{gap:4px 8px;}.de-ticker-source{order:3;flex-basis:100%;}}
