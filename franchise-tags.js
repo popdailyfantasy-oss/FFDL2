@@ -10,6 +10,13 @@ function yearOf(x){
  const [y,m,d]=(iso?iso.slice(1):[us[3],us[1],us[2]]).map(Number),t=new Date(Date.UTC(y,m-1,d));
  return y>=1900&&y<=2099&&t.getUTCFullYear()===y&&t.getUTCMonth()===m-1&&t.getUTCDate()===d?y:null;
 }
+// Commissioner-supplied archive; 2023 contract terms were not provided.
+const archive={
+ 2023:[['Justin Jefferson'],['Derrick Henry'],['Jalen Hurts'],['Josh Jacobs'],['George Kittle']],
+ 2024:[['David Njoku',1,23.3],['Sam LaPorta',1,23.3],['CeeDee Lamb',1,43.6],['Trey McBride',1,23.3],['Justin Herbert',1,43.4]],
+ 2025:[["Ja'Marr Chase",1,45.6],['Lamar Jackson',1,42]],
+ 2026:[['Lamar Jackson',1,38],['AJ Brown',1,46],['James Cook',1,41.6]]
+};
 function collect(feed,stored){
  let current=[],unknown=0,source=null;
  if(stored?.available===true&&stored.teams?.length===12&&stored.teams.every(t=>Array.isArray(t.players))&&stored.teams.every(t=>t.players.every(p=>tagged(p.tag)||negative(p.tag)))){
@@ -23,17 +30,17 @@ function collect(feed,stored){
   }
  }
  current.sort((a,b)=>String(a.franchise).localeCompare(String(b.franchise))||String(a.name).localeCompare(String(b.name)));
- const history=[],seen=new Set();
+ const history=Object.entries(archive).flatMap(([year,rows])=>rows.map(([name,years,salary])=>({year:Number(year),name,years:years??null,salary:salary??null,date:null,source:"commissioner"}))),seen=new Set();
  for(const r of Array.isArray(feed?.events)?feed.events:[]){
   if(!Array.isArray(r)||!eventAward(r[3])||!r[2])continue;
-  const year=yearOf(r[0]);if(year==null)continue;
+  const year=yearOf(r[0]);if(year==null||Object.hasOwn(archive,year))continue;
   // The recorded destination is the recipient for an award; never infer the
   // historical franchise from the player's current roster.
   const fid=Number(r[5]),franchise=Number.isInteger(fid)&&fid>=1&&fid<=12?'Franchise '+fid:'Not recorded';
   const key=JSON.stringify([year,r[0],r[2],fid,r[6]]);if(seen.has(key))continue;seen.add(key);
-  history.push({year,date:String(r[0]),name:r[2],franchise,salary:r[6]});
+  history.push({year,date:String(r[0]),name:r[2],franchise,salary:r[6],years:null,source:"event"});
  }
- history.sort((a,b)=>b.year-a.year||b.date.localeCompare(a.date)||String(a.name).localeCompare(String(b.name)));
+ history.sort((a,b)=>b.year-a.year);
  return {current,unknown,source,history,historyAvailable:Array.isArray(feed?.events)};
 }
 const el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=String(txt);if(cls)n.className=cls;return n};
@@ -50,13 +57,13 @@ function render(n,feed,stored){
  if(x.unknown)cur.append(el('p',x.unknown+' active contracts have unrecognized tag status; list may be incomplete.','warn'));
  if(x.current.length)cur.append(table(['Player','Franchise','Pos','Salary','Years remaining'],x.current.map(p=>[p.name,p.franchise,p.position,salary(p.salary),p.years])));
  else cur.append(el('p',!x.source?'Current tags cannot be verified.':x.unknown?'No confirmed tags in the available records.':'No active franchise tags reported by this source.','muted'));
- hist.append(el('h3','Franchise tag history'),el('p','Award history by recorded calendar year. Only explicit, dated tag-award events are included; older records may not be available. Current tags are not assumed to be historical awards.','muted'));
+ hist.append(el('h3','Franchise tag history'),el('p','2023–2026 commissioner-supplied history. Other years appear when explicit, dated tag awards are recorded. Unreported contract terms are not inferred.','muted'));
  const years=[...new Set(x.history.map(r=>r.year))],results=el('div');
  if(years.length){
   const label=el('label','Award year '),select=el('select');select.setAttribute('aria-label','Franchise tag award year');
   for(const y of years){const o=el('option',y);o.value=String(y);select.append(o)}
   if(!years.includes(selected))selected=years[0];select.value=String(selected);label.append(select);hist.append(label);
-  const show=()=>results.replaceChildren(table(['Date recorded','Player','Award recipient (ID)','Salary'],x.history.filter(r=>r.year===selected).map(r=>[r.date,r.name,r.franchise,salary(r.salary)])));
+  const show=()=>{const rows=x.history.filter(r=>r.year===selected);results.replaceChildren(selected===2023?table(['Player'],rows.map(r=>[r.name])):table(['Player','Contract length','Value'],rows.map(r=>[r.name,r.years==null?'—':r.years+' yr',salary(r.salary)])))};
   select.onchange=()=>{selected=Number(select.value);show()};show();hist.append(results);
  }else hist.append(el('p',x.historyAvailable?'No dated franchise-tag awards are present in the available event feed. Historical years need verified records before they can be displayed.':'Historical contract events unavailable.','muted'));
  n.replaceChildren(el('h2','Franchise Tags'),cur,hist);

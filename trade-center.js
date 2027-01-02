@@ -40,6 +40,13 @@ function buildCatalog(data){
  }
  return {season,teamMap,capMap,assets,rosters,allowedYears};
 }
+function profileStart(data,mine,id){
+ const cat=buildCatalog(data),key='p:'+String(id);
+ if(!teamId(mine)||!cat.teamMap.has(mine)||!validKey(key))return null;
+ const a=cat.assets.get(key);
+ if(!a?.valid||!cat.teamMap.has(a.owner))return null;
+ return {mine,owner:a.owner,key,name:a.name};
+}
 function totals(rows){
  if(rows.some(a=>a.kind!=='player'||!a.valid))return null;
  const gross=rows.reduce((n,a)=>n+a.salary,0);
@@ -125,9 +132,10 @@ function journal(){
 function remember(p){
  try{const old=journal().filter(x=>x.id!==p.id);old.unshift({id:p.id,code:encode(p),stage:p.stage,revision:p.revision,created:p.created,teams:p.sides.map(s=>s.team)});localStorage.setItem(STORE,JSON.stringify(old.slice(0,25)))}catch{}
 }
+let pendingStart=null,awaitingPartner=false;
 let root=null,ctx={},importText='',teams=[0,0],selected=[[],[]],search=['',''],filters=['all','all'],sorts=['name','name'],note='',imported=null,locked=false,counter=false,manualTeams=false,lastHash='',message='',shareValue='',shareText='';
-const teamName=id=>ctx.catalog?.teamMap.get(id)?.name||'Team '+id;
-const actor=()=>teamId(ctx.session?.teamId)&&typeof ctx.session.observedAt==='number'&&Math.abs(Date.now()-ctx.session.observedAt)<=120000?ctx.session.teamId:null;
+const teamName=id=>ctx.catalog?.teamMap.get(id)?.name||(id===0?'Choose trade partner':'Team '+id);
+const actor=()=>ctx.identity?(['owner','commissioner'].includes(ctx.identity.role)&&teamId(ctx.identity.franchiseId)?ctx.identity.franchiseId:null):teamId(ctx.session?.teamId)&&typeof ctx.session.observedAt==='number'&&Math.abs(Date.now()-ctx.session.observedAt)<=120000?ctx.session.teamId:null;
 const source=()=>({live:!!ctx.live,updated:ctx.data?.sourceUpdated});
 const $=id=>root?.querySelector('#'+id);
 function defaultTeams(){
@@ -136,7 +144,7 @@ function defaultTeams(){
   teams=[actor(),teams[1]!==actor()&&cat.teamMap.has(teams[1])?teams[1]:0];selected=[[],[]];
  }
  if(!cat.teamMap.has(teams[0]))teams[0]=cat.teamMap.keys().next().value;
- if(!cat.teamMap.has(teams[1])||teams[0]===teams[1])teams[1]=[...cat.teamMap.keys()].find(t=>t!==teams[0])||0;
+ if(!awaitingPartner&&(!cat.teamMap.has(teams[1])||teams[0]===teams[1]))teams[1]=[...cat.teamMap.keys()].find(t=>t!==teams[0])||0;
 }
 function proposalSummary(p){
  const status={draft:'Planning draft',offer:'Offer',counter:'Counteroffer',agreement:'Agreement for commissioner review',declined:'Declined offer'}[p.stage];
@@ -170,7 +178,7 @@ function optionsHTML(i){
  return list.map(a=>'<label class="tc-asset'+(!a.valid?' tc-disabled':'')+'"><input id="tc-asset-'+i+'-'+E(a.key.replace(/:/g,'-'))+'" type="checkbox" data-key="'+E(a.key)+'" data-side="'+i+'" '+(selected[i].includes(a.key)?'checked':'')+' '+(locked||!a.valid?'disabled':'')+'><span class="tc-asset-info"><strong>'+E(a.name)+'</strong><small>'+E(assetDetails(a))+'</small>'+(!a.valid?'<small class="tc-warn">'+E(a.reason)+'</small>':'')+'</span><span class="tc-asset-kind">'+E(a.kind==='pick'?'PICK':a.pos||'PLAYER')+'</span></label>').join('');
 }
 function teamPanel(i){
- const t=teams[i],options=[...ctx.catalog.teamMap.values()].map(x=>'<option value="'+x.id+'" '+(x.id===t?'selected':'')+'>'+E(x.name)+'</option>').join('');
+ const t=teams[i],options=(i===1&&awaitingPartner?'<option value="0" selected disabled>Choose trade partner</option>':'')+[...ctx.catalog.teamMap.values()].map(x=>'<option value="'+x.id+'" '+(x.id===t?'selected':'')+'>'+E(x.name)+'</option>').join('');
  const assets=selected[i].map(k=>ctx.catalog.assets.get(k)).filter(Boolean),players=assets.filter(a=>a.kind==='player'),picks=assets.filter(a=>a.kind==='pick');
  const opt=(values,current)=>values.map(([v,l])=>'<option value="'+E(v)+'" '+(v===current?'selected':'')+'>'+E(l)+'</option>').join('');
  return '<section class="card tc-side"><div class="tc-side-head"><label for="tc-team-'+i+'">Franchise '+(i===0?'A':'B')+' <select id="tc-team-'+i+'" '+(locked||counter?'disabled':'')+'>'+options+'</select></label><h3>'+E(teamName(t))+' sends</h3><span class="tc-count">'+players.length+' players · '+picks.length+' picks</span></div><div id="tc-selected-'+i+'" class="tc-package">'+selectedHTML(i)+'</div><div class="tc-picker"><label for="tc-search-'+i+'">Search assets <input id="tc-search-'+i+'" value="'+E(search[i])+'" placeholder="Find player or pick"></label><div class="tc-filters"><label>Asset type <select id="tc-filter-'+i+'">'+opt([['all','All assets'],['players','Players'],['QB','QB'],['RB','RB'],['WR','WR'],['TE','TE'],['picks','Draft picks'],['block','Trade block']],filters[i])+'</select></label><label>Sort players <select id="tc-sort-'+i+'">'+opt([['name','Name'],['salary','Salary'],['years','Contract length']],sorts[i])+'</select></label></div></div><div class="tc-assets" id="tc-assets-'+i+'">'+optionsHTML(i)+'</div></section>';
@@ -207,8 +215,8 @@ function actionsHTML(v){
   if(stage==='agreement')h+='<button type="button" class="tc-primary" id="tc-summary">Copy commissioner summary</button>';
  }
  h+='<button type="button" id="tc-refresh">Refresh league data</button></div>';
- if(!participant)h+='<p class="tc-muted">Connect ESPN My Team to create an owner offer or respond as one of the two franchises. Public visitors can prepare and share planning drafts.</p>';
- else if(locked&&['offer','counter'].includes(stage)&&!respond)h+='<p class="tc-muted">The indicated recipient must open this link with their ESPN franchise detected to respond. This is a navigation check, not a signed identity.</p>';
+ if(!participant)h+='<p class="tc-muted">Sign in to Dynasty Elite (or connect ESPN My Team) to create an owner offer or respond as one of the two franchises. Public visitors can prepare and share planning drafts.</p>';
+ else if(locked&&['offer','counter'].includes(stage)&&!respond)h+='<p class="tc-muted">The indicated recipient must open this link with their Dynasty Elite account or ESPN franchise detected to respond. The proposal link itself is not a signed acceptance.</p>';
  return h;
 }
 function journalHTML(){
@@ -226,7 +234,7 @@ function draw(){
  const focus=document.activeElement?.id,selection=focus&&root.contains(document.activeElement)&&typeof document.activeElement.selectionStart==='number'?[document.activeElement.selectionStart,document.activeElement.selectionEnd]:null;
  root.innerHTML='<div class="tc-top"><div><h2>Trade proposals</h2><p class="tc-muted">Build a package, review its impact, then share with the other owner. Official trades stay with ESPN and the commissioner.</p></div><div class="tc-actions"><a class="tc-link" href="#trade-calculator">Trade calculator</a><button type="button" id="tc-new">New trade</button></div></div>'
  +'<details id="tc-import-panel" class="card tc-disclosure"'+(openDetails.has('tc-import-panel')?' open':'')+'><summary>Open a received proposal</summary><div class="tc-import"><label for="tc-import">Proposal link or code</label><textarea id="tc-import" rows="2" placeholder="Paste a link or FFDL135 code">'+E(importText)+'</textarea><button id="tc-open" type="button">Open proposal</button></div><p id="tc-import-error" role="status" class="tc-warn"></p></details>'
- +'<p class="tc-identity">'+E(me?'Detected ESPN franchise: '+teamName(me):'Public planning mode')+' · '+E(ctx.live?'Live sheet connected':'Snapshot / no live sheet')+'</p>'
+ +'<p class="tc-identity">'+E(me?(ctx.identity?'Dynasty Elite franchise: ':'Detected ESPN franchise: ')+teamName(me):'Public planning mode')+' · '+E(ctx.live?'Live sheet connected':'Snapshot / no live sheet')+'</p>'
  +reviewLabel()+'<div class="tc-stage-head"><h3>Trade package</h3><span class="tc-muted">Assets each team sends</span></div><div class="tc-grid tc-package-grid">'+teamPanel(0)+teamPanel(1)+'</div>'
  +'<label class="tc-note" for="tc-note">Offer note (optional)<textarea id="tc-note" maxlength="600" rows="2" '+(locked?'readonly':'')+'>'+E(note)+'</textarea></label>'
  +'<div class="tc-stage-head"><h3>Projected trade impact</h3><span class="tc-muted">After exchange</span></div>'+capHTML(v)+'<section class="card tc-action-panel"><h3>'+(locked?'Proposal response':'Create proposal')+'</h3>'+actionsHTML(v)+'</section>'
@@ -244,10 +252,12 @@ async function copyText(value,field){
  catch{const el=$(field);if(el){el.focus();el.select()}publishStatus('Clipboard unavailable. Select and copy the displayed text manually.')}
 }
 function reset(){
+ awaitingPartner=false;pendingStart=null;
  imported=null;locked=false;counter=false;manualTeams=false;importText='';selected=[[],[]];search=['',''];filters=['all','all'];sorts=['name','name'];note='';message='';shareValue='';shareText='';teams=[0,0];
  if(location.hash!=='#trade-center')history.replaceState(null,'','#trade-center');lastHash=location.hash;draw()
 }
 function openProposal(p,changeHash=true){
+ awaitingPartner=false;pendingStart=null;
  validate(p);if(ctx.catalog.teamMap.size&&p.season!==ctx.catalog.season)throw Error('This proposal belongs to a different season.');imported=p;
  importText='';teams=p.sides.map(s=>s.team);selected=p.sides.map(s=>s.assets.map(a=>a.key));note=p.note;search=['',''];filters=['all','all'];sorts=['name','name'];locked=true;counter=false;manualTeams=true;message='';shareValue='';shareText='';
  if(changeHash)history.replaceState(null,'','#trade-proposal/'+encode(p));
@@ -271,7 +281,7 @@ function make(stage){
 }
 function bind(v){
  for(let i=0;i<2;i++){
-  $('tc-team-'+i).onchange=e=>{const value=Number(e.target.value);if(value===teams[1-i]){publishStatus('Select two different franchises.');draw();return}teams[i]=value;selected[i]=[];manualTeams=true;shareValue='';shareText='';draw()};
+  $('tc-team-'+i).onchange=e=>{const value=Number(e.target.value);if(value===teams[1-i]){publishStatus('Select two different franchises.');draw();return}teams[i]=value;selected[i]=[];if(i===1)awaitingPartner=false;manualTeams=true;shareValue='';shareText='';draw()};
   const updateOptions=()=>{$('tc-assets-'+i).innerHTML=optionsHTML(i);$('tc-assets-'+i).scrollTop=0;bindAssets()};
   $('tc-search-'+i).oninput=e=>{search[i]=e.target.value;updateOptions()};
   $('tc-filter-'+i).onchange=e=>{filters[i]=e.target.value;updateOptions()};
@@ -300,13 +310,30 @@ function bindAssets(){
  for(const b of root.querySelectorAll('[data-key]'))b.onchange=()=>{if(locked)return;const i=Number(b.dataset.side),key=b.dataset.key;if(b.checked&&!selected[i].includes(key)){if(selected[i].length>=48){publishStatus('Maximum 48 assets per franchise.');draw();return}selected[i].push(key);manualTeams=true}else selected[i]=selected[i].filter(k=>k!==key);shareValue='';shareText='';draw()};
  for(const b of root.querySelectorAll('[data-remove]'))b.onclick=()=>{if(locked)return;const i=Number(b.dataset.side);selected[i]=selected[i].filter(k=>k!==b.dataset.remove);shareValue='';shareText='';draw()};
 }
+function queuePlayer(data,mine,id){
+ const a=profileStart(data,mine,id);if(!a)return false;
+ if((selected.some(x=>x.length)||imported||note)&&!window.confirm('Start a new trade for '+a.name+'? This replaces the current open trade draft; saved proposals are kept.'))return false;
+ pendingStart={...a,id:String(id)};return true;
+}
+function applyPlayerStart(context){
+ if(!pendingStart)return;
+ const p=pendingStart;pendingStart=null;
+ const a=profileStart(context.data,context.myFranchise,p.id);
+ if(!a||a.mine!==p.mine||a.owner!==p.owner){message='Player ownership changed; select the player again from research.';return}
+ imported=null;locked=false;counter=false;manualTeams=true;importText='';search=['',''];filters=['all','all'];sorts=['name','name'];note='';shareValue='';shareText='';
+ awaitingPartner=a.owner===a.mine;
+ teams=[a.mine,awaitingPartner?0:a.owner];
+ selected=awaitingPartner?[[a.key],[]]:[[],[a.key]];
+ message=awaitingPartner?'Selected '+a.name+'. Choose the franchise you want to trade with.':'Selected '+a.name+' on the opposing franchise. Add assets from your team.';
+}
 function mount(el,context){
  root=el;ctx={...context,catalog:buildCatalog(context.data)};
  const hash=location.hash;
+ if(hash==='#trade-center'&&pendingStart){applyPlayerStart(context);lastHash=hash;draw();return}
  if(hash.startsWith('#trade-proposal/')&&hash!==lastHash){
   try{const p=decode(hash);if(!ctx.catalog.teamMap.size){draw();return}openProposal(p,false);return}catch(e){message=e.message;lastHash=hash}
  }
  lastHash=hash;draw();
 }
-window.FFDLTrade={mount,tests:{buildCatalog,totals,check,encode,decode,validate,snapshot}};
+window.FFDLTrade={mount,profileStart,queuePlayer,tests:{buildCatalog,totals,check,encode,decode,validate,snapshot}};
 })();

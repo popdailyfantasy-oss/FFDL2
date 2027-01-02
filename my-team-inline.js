@@ -17,7 +17,7 @@ function move(players,slots,id,to,swap=null){
 if(typeof module==='object'&&module.exports){module.exports={counts,eligible,valid,move};return}
 const $=id=>document.getElementById(id), el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=String(text);if(cls)n.className=cls;return n};
 const opt=(v,t)=>{const n=el('option',t);n.value=String(v);return n}, money=x=>typeof x==='number'?'$'+x.toFixed(2):'—', stat=x=>typeof x==='number'?x.toFixed(2):'—';
-let mobileFull=false,api=null,identity=null,unsub=null,cache=new Map(),inflight=new Map(),epoch=0,busy=false,blockCache=null,blockFlight=null,notice='',bad=false,remoteTimer=null;
+let api=null,identity=null,unsub=null,cache=new Map(),inflight=new Map(),epoch=0,busy=false,blockCache=null,blockFlight=null,notice='',bad=false,remoteTimer=null;
 const teamNode=()=>document.querySelector('[data-de-inline-team]'),blockNode=()=>$('de-pilot-trade-block');
 function message(text,error=false){notice=text;bad=error;const n=$('de-inline-feedback');if(n){n.textContent=text;n.className=error?'de-inline-error':'de-inline-success'}}
 function connect(bridge){api=bridge;mount()}
@@ -54,7 +54,7 @@ const showTeam=(n,data)=>{
  const ir=data.irOptimization;
  const irInfo=ir?el('p','Automatic IR · highest-salary eligible bench/IR players. '+(Number.isFinite(ir.irSalary)?'Eligible IR slot salary: '+money(ir.irSalary)+'. ':'')+(Number.isFinite(ir.sheetRelief)?'Official sheet relief: '+money(ir.sheetRelief)+'. ':'')+(Number.isFinite(ir.topTwoEligible)&&ir.irSalary!==ir.topTwoEligible?'Top-two eligible roster total: '+money(ir.topTwoEligible)+' (may include a starter). ':'')+(ir.warning||'')+' '+(ir.changes?.length?'Automatic moves: '+ir.changes.map(x=>x.name+' → '+names[x.to]).join(', '):''),'muted'):null;
  const compliance=issues.length?el('p','Review: '+issues.join(' · '),'de-inline-warning'):null;
- const scroll=el('div',null,'scroll de-inline-scroll de-roster-refined'+(mobileFull?' de-mobile-full':''));const view=button(mobileFull?'Compact view':'Full stats',()=>{mobileFull=!mobileFull;scroll.className='scroll de-inline-scroll de-roster-refined'+(mobileFull?' de-mobile-full':'');view.textContent=mobileFull?'Compact view':'Full stats';view.setAttribute('aria-pressed',String(mobileFull))});view.className+=' de-roster-view-toggle';view.setAttribute('aria-pressed',String(mobileFull));actions.append(view);scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Roster lineup and trade block');
+ const scroll=el('div',null,'scroll de-inline-scroll de-roster-refined');scroll.tabIndex=0;scroll.setAttribute('role','region');scroll.setAttribute('aria-label','Roster lineup and trade block');
  const table=el('table'),thead=el('thead'),hr=el('tr');
  const heads=['Slot','Player','NFL matchup','Salary','Years','Injury','Tag','Proj.','FPTS','IR relief','Actions'];
  for(const h of heads){const th=el('th',h);th.scope='col';hr.append(th)}thead.append(hr);table.append(thead);
@@ -97,7 +97,7 @@ const showTeam=(n,data)=>{
    if(editable){
     const b=button('',()=>mutate(data,'trade',p),busy);b.className+=' de-tb-action';b.append(el('span',p.tradeBlock?'Remove from trade block':'Add to trade block','de-action-long'),el('span',p.tradeBlock?'Remove from block':'Add to block','de-action-short'));b.setAttribute('aria-label',(p.tradeBlock?'Remove ':'Add ')+p.name+(p.tradeBlock?' from':' to')+' trade block');actionBody.append(b);
     const canDrop=!!root.DETransactionRequests&&p.years===1&&['NOT TAGGED','NOT_TAGGED','NO','NONE'].includes(String(p.tag||'').trim().toUpperCase());
-    const drop=button('Drop',()=>{if(canDrop)root.DETransactionRequests.openDrop(p.id)},busy||!canDrop);drop.className+=' de-drop-action';drop.setAttribute('aria-label','Request drop of '+p.name);if(!canDrop)drop.title='Drop unavailable: only eligible one-year, non-tagged players can be requested for release.';actionBody.append(drop);
+    const drop=button('Drop',()=>{if(canDrop&&root.confirm('Are you sure you want to drop '+p.name+'? This opens a release request for review; no official roster change will occur yet.'))root.DETransactionRequests.openDrop(p.id)},busy||!canDrop);drop.className+=' de-drop-action';drop.setAttribute('aria-label','Request drop of '+p.name);if(!canDrop)drop.title='Drop unavailable: only eligible one-year, non-tagged players can be requested for release.';actionBody.append(drop);
    }
    body.append(tr);
   }
